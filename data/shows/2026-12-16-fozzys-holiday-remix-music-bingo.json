@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-16",
+  "startTime": "19:00",
+  "venue": "fozzys-bar-and-grill",
+  "category": "bingo",
+  "title": "Holiday Remix Music Bingo",
+  "artists": [],
+  "cover": null,
+  "checked": "2026-11-28",
+  "source": {
+    "type": "manual",
+    "file": "venues/fozzys-bar-and-grill/2026-12_holiday-remix-music-bingo.png"
+  }
+}

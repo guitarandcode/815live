@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-08",
+  "startTime": "18:00",
+  "endTime": "19:30",
+  "venue": "fozzys-bar-and-grill",
+  "category": "trivia",
+  "title": "Christmas Movie Trivia Part 1",
+  "artists": [],
+  "checked": "2026-11-28",
+  "source": {
+    "type": "manual",
+    "file": "venues/fozzys-bar-and-grill/2026-12_christmas-movie-trivia-part-1.png"
+  }
+}

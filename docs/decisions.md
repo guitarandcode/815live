@@ -1765,3 +1765,40 @@ in this run, so small print was read from the full-size images.
   Race", Sat Nov 28 (food times only, no music or other listable event).
 - **Waiting:** Best Dam Bar Sat Nov 28: a new flyer says GR3 (Guitar Ronnie
   Trio) at 8 PM where we list The Mystery Dates.
+
+## 2026-11-28: Inbox run (scheduled)
+
+19 files (3 flyers, 16 Facebook screenshots). Every stated weekday checks
+out for 2026.
+
+- **Added:** Fozzy's December events from the bar's own Facebook events
+  (none are in the `fozzys` adapter's data yet; hand-entered ones win over it
+  on the same date): Battle Of The Boy Bands Ladies Night Music Bingo Wed
+  Dec 2, 7–9 PM; DJ Visio Fri Dec 4, 9 PM; Christmas Movie Trivia Part 1
+  Tue Dec 8, 6–7:30 PM; Nashville Giants Music Bingo Wed Dec 9, 7–9 PM;
+  VJ Eddiemix Fri Dec 11, 9 PM; Naughty Or Nice Party with DJ Dez Sat
+  Dec 12, 9 PM; Holiday Remix Music Bingo Wed Dec 16, 7 PM ("Free To Play",
+  so `cover: null`); New Year's Eve Bash with DJ Dez Thu Dec 31, 9 PM–1:30 AM.
+  Music bingo is `bingo` (games are other). Prizes and contests left out.
+  Murphy's 16th Anniversary Party with DJ Visio, Sat Dec 5, 9 PM–close (`dj`;
+  giveaways and drink specials left out). Plant Bingo at The GOAT Pub &
+  Grill, Thu Dec 3, 6–8 PM, free (new venue `the-goat-pub-and-grill`,
+  1428 N Main St, Rockford 61103 from the venue's own flyer, Census
+  geocoded).
+- **Updated:** Redwood at The Music Box, Sat Nov 28 (Stroll on State): 7–10 PM
+  instead of 6:30 PM. The venue's own Stroll on State flyer and the band's
+  post both say 7–10; the old 6:30 came from the venue website on Oct 24.
+- **Re-confirmed, `checked` bumped:** Jupiter Sky at Hot Rod Nellie's Nov 28,
+  McKenna Faith Winters with Leinaala & Dave at Legends Nov 28, Mother Of All
+  Duos at Tipsy Hog Nov 28, Whiskey's Christmas Onesie Party Dec 19 (fourth
+  copy of the flyer). Copies filed in the venue folders.
+- **No change:** Murphy's Thanksgiving Karaoke Thu Nov 26 (past; the weekly
+  Thursday karaoke rule covers it), filed in the venue folder. A cropped CJ's
+  Public House "Plaid Friday" post below The GOAT's post shows no date, time
+  or act (Plaid Friday was Nov 27, past). A post from Jim Thomas says he
+  won't be at The Music Box on Tuesday (Dec 1) and Riley Kelly Sanders will
+  be there instead. Our Dec 1 Karaoke & Open Mic Night listing names no
+  performer or host, so nothing changes; filed under the venue as
+  `2026-12_jim-thomas-tuesday-change.jpg`.
+- **Waiting:** a second copy of Rollin' Whiskey at Rascals Nov 28 (tagged
+  Loves Park, still no street address).

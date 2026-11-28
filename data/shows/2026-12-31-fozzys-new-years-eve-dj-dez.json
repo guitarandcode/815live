@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-31",
+  "startTime": "21:00",
+  "endTime": "01:30",
+  "venue": "fozzys-bar-and-grill",
+  "category": "dj",
+  "title": "New Year's Eve Bash",
+  "artists": [
+    "dj-dez"
+  ],
+  "checked": "2026-11-28",
+  "source": {
+    "type": "manual",
+    "file": "venues/fozzys-bar-and-grill/2026-12_new-years-eve-bash-dj-dez.png"
+  }
+}

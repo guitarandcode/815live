@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-05",
+  "startTime": "21:00",
+  "venue": "murphys-pub-and-grill",
+  "category": "dj",
+  "title": "16th Anniversary Party",
+  "artists": [
+    "dj-visio"
+  ],
+  "checked": "2026-11-28",
+  "source": {
+    "type": "manual",
+    "file": "venues/murphys-pub-and-grill/2026-12_16th-anniversary-party.jpg"
+  }
+}

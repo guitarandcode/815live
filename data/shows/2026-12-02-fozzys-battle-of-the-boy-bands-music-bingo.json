@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-02",
+  "startTime": "19:00",
+  "endTime": "21:00",
+  "venue": "fozzys-bar-and-grill",
+  "category": "bingo",
+  "title": "Battle Of The Boy Bands - Ladies Night Music Bingo",
+  "artists": [],
+  "checked": "2026-11-28",
+  "source": {
+    "type": "manual",
+    "file": "venues/fozzys-bar-and-grill/2026-12_boy-bands-music-bingo.png"
+  }
+}

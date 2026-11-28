@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-03",
+  "startTime": "18:00",
+  "endTime": "20:00",
+  "venue": "the-goat-pub-and-grill",
+  "category": "bingo",
+  "title": "Plant Bingo",
+  "artists": [],
+  "cover": null,
+  "checked": "2026-11-28",
+  "source": {
+    "type": "manual",
+    "file": "venues/the-goat-pub-and-grill/2026-12_plant-bingo.png"
+  }
+}

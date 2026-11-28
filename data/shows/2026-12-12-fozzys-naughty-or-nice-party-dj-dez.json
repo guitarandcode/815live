@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-12",
+  "startTime": "21:00",
+  "venue": "fozzys-bar-and-grill",
+  "category": "dj",
+  "title": "Naughty Or Nice Party",
+  "artists": [
+    "dj-dez"
+  ],
+  "checked": "2026-11-28",
+  "source": {
+    "type": "manual",
+    "file": "venues/fozzys-bar-and-grill/2026-12_naughty-or-nice-party-dj-dez.png"
+  }
+}

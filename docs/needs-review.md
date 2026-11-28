@@ -223,6 +223,12 @@ and Grill" with no town or address. Matches the line-up's Nov 28 entry.
 Still held on the venue. In `waiting/` as
 `2026-11_rascals-rollin-whiskey-nov-28.png`.
 
+Another screenshot of that event (2026-11-28 inbox): "Tomorrow at 8PM",
+"Rascals Bar and Grill", event by Rollin Whiskey, Facebook event 947848301593246.
+It's tagged "Loves Park, Illinois" but still gives no street address. Same
+facts, so it's held too. In `waiting/` as
+`2026-11_rascals-rollin-whiskey-nov-28-2.png`.
+
 ## RPL Nordlof Center: library times vs. Crossroads times
 
 The library calendar lists every Music Off the Rock show at 5 PM (Oct 28 at

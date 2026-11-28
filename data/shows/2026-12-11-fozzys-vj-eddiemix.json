@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-11",
+  "startTime": "21:00",
+  "venue": "fozzys-bar-and-grill",
+  "category": "dj",
+  "artists": [
+    "vj-eddiemix"
+  ],
+  "checked": "2026-11-28",
+  "source": {
+    "type": "manual",
+    "file": "venues/fozzys-bar-and-grill/2026-12_vj-eddiemix-dec-11.png"
+  }
+}
