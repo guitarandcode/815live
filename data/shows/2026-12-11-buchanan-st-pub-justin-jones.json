@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-11",
+  "startTime": "18:00",
+  "endTime": "21:00",
+  "venue": "buchanan-st-pub",
+  "category": "live-music",
+  "artists": [
+    "justin-jones"
+  ],
+  "notes": "Acoustic.",
+  "checked": "2026-11-29",
+  "source": {
+    "type": "manual",
+    "file": "waiting/2026-12_buchanan-st-pub-december-lineup.png"
+  }
+}

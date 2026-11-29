@@ -840,3 +840,25 @@ Saturday Nov 28, 8PM" (Nov 28, 2026 is a Saturday). Nothing changed. If
 GR3 replaced The Mystery Dates, swap the act (new artist `gr3`, "GR3 (Guitar
 Ronnie Trio)"); if both play, add it. In `waiting/` as
 `2026-11_best-dam-bar-gr3-guitar-ronnie-trio.jpg`.
+
+## Buchanan St Pub (Belvidere): December lineup, three unclear nights
+
+The pub's own Facebook post (screenshot 2026-11-29) lists five December
+dates. Published: Justin Jones acoustic, Fri Dec 11, 6–9 PM; "Feral &
+Festive Ugly Sweater Party" with DJ Turn 1, Fri Dec 18, 8:30 PM (`dj`,
+existing artist `dj-turn-1`; the flyer spells it "DJTURN1"). Not published:
+
+- **Fri Dec 4, "Hometown Christmas"**: no time and no entertainment named
+  (it may just refer to Belvidere's town event). Publish if there's music or
+  another night we list, with a time.
+- **Sat Dec 5, "Brandy & Danny's 20th Anniversary Party", 7 PM**: no
+  entertainment named, and it may be a private party. Same call as the pub's
+  Halloween party.
+- **Fri Dec 25, "Bad Santa: Unclaimed Freight Christmas Party", 7 PM**: if
+  Unclaimed Freight is a band, publish as `live-music` (new artist
+  `unclaimed-freight`). A web search found an AllMusic artist entry by that
+  name but nothing tying it to the area.
+
+In `waiting/` as `2026-12_buchanan-st-pub-december-lineup.png`. The two
+published listings point there; update their `source.file` when it moves to
+`venues/buchanan-st-pub/`.

@@ -1825,3 +1825,19 @@ out for 2026.
   we don't" for his named act, not as a conflict.
 - **`misses.csv` lives in `data/`, so it must be committed** or the 9 AM / 5 PM
   runs skip. `npm run miss` offers to commit just that file when on `main`.
+
+## 2026-11-29: Inbox run (scheduled, afternoon)
+
+- **Maze Books, Diaper Drive Show, Fri Dec 4, 7–9 PM (acoustic).** Flyer
+  forwarded on Messenger (poster not shown). Dec 4, 2026 is a Friday. Acts:
+  Emily Wendy (existing artist, matched by name), Beth & Kyle (Super Brick)
+  and Fish (FH&TB, Fishhead and the Bones), both new artists. `live-music`;
+  `cover` omitted (donations asked, no cover stated). The flyer's info site,
+  fishheadandthebones.com, is `source.url` (`presenter`; not fetched). New
+  venue `maze-books`: 406 E State St, Rockford 61104 (Rock River Current,
+  MapQuest and Enjoy Illinois agree; the flyer says "in downtown Rockford"),
+  Census match 42.26820, -89.08847.
+- **Buchanan St Pub December lineup (the pub's own post).** Published Justin
+  Jones Dec 11 and DJ Turn 1 Dec 18. "DJTURN1" is the existing `dj-turn-1`
+  (on a DJ night the DJ is the act, as at Shattered Dec 26). The other three
+  nights are in needs-review; the file is in `waiting/`.

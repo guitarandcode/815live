@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-04",
+  "startTime": "19:00",
+  "endTime": "21:00",
+  "venue": "maze-books",
+  "category": "live-music",
+  "title": "Diaper Drive Show",
+  "artists": [
+    "emily-wendy",
+    "beth-and-kyle",
+    "fish-fishhead-and-the-bones"
+  ],
+  "notes": "Acoustic. Bring diapers or a money donation.",
+  "checked": "2026-11-29",
+  "source": {
+    "type": "manual",
+    "url": "https://fishheadandthebones.com",
+    "kind": "presenter",
+    "file": "venues/maze-books/2026-12_diaper-drive-show.jpg"
+  }
+}
