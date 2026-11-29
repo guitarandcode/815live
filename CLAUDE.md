@@ -68,6 +68,20 @@ area. Astro static site; data is one JSON file per record in `data/`
 - Before pushing: `npm test` and `npm run build` must pass. The daily bot
   also pushes, so `git pull --rebase` if a push is rejected.
 
+## Listing health
+
+Checks in scripts/*.mjs, all read-only except `miss` (`npm run check` runs the first three, plus
+`kevin` when a Kevin post for today is in the inbox):
+
+- `npm run stale [-- --days 3 --max-age 14]`: upcoming listings not re-checked lately.
+- `npm run gaps [-- --days 14]`: venues with nothing coming up.
+- `npm run recurring [-- --max-age 30]`: weekly rules with old checks or `months` running out.
+- `npm run kevin -- file.txt [--date YYYY-MM-DD]`: Kevin's post vs our listings
+  (helper for step 1-2 of the cross-check below; leads only). Add his venue
+  spellings to `data/aliases.json` (his name -> our slug).
+- `npm run miss` / `npm run miss-report`: the miss log, `data/misses.csv`. It's in
+  `data/`, so commit it right away (the script offers) or the scheduled runs skip.
+
 ## Processing the inbox
 
 "Process the inbox" means: turn the files in `~/815live-sources/inbox/`
