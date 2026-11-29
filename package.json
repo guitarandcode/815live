@@ -16,7 +16,8 @@
     "social:brand": "node scripts/social/brand-images.mjs",
     "social:handles": "node scripts/social/handles.mjs",
     "social:archive": "node scripts/social/archive.mjs",
-    "listings": "node scripts/listings.mjs"
+    "listings": "node scripts/listings.mjs",
+    "stale": "node scripts/stale.mjs"
   },
   "dependencies": {
     "astro": "^7.4.2"
