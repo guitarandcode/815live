@@ -12,64 +12,21 @@
 // old, or missing. One line per listing, sorted by date and time: day, time,
 // venue, acts, days since checked, where to look (source url and/or file,
 // files are under ~/815live-sources/), and the data file. Then a count.
-import { readdirSync, readFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
-import { dedupeRecurring, recurringDates } from '../src/lib/shows.ts';
 import { addDays, chicagoDate, formatShortDay, formatTime } from '../src/lib/time.ts';
+import { DATA_DIR, DATE, daysBetween, intFlag, listingsBetween, loadData } from './lib/listings.mjs';
 
-const DATE = /^\d{4}-\d{2}-\d{2}$/;
-const ROOT = join(import.meta.dirname, '..');
-
-const load = (dataDir, sub) =>
-  Object.fromEntries(
-    readdirSync(join(dataDir, sub))
-      .filter((f) => f.endsWith('.json'))
-      .map((f) => [f.slice(0, -5), JSON.parse(readFileSync(join(dataDir, sub, f), 'utf8'))]),
-  );
-
-/** Whole days from `from` to `to` (YYYY-MM-DD). */
-const daysBetween = (from, to) => Math.round((Date.parse(`${to}T00:00Z`) - Date.parse(`${from}T00:00Z`)) / 86_400_000);
+const USAGE = 'npm run stale -- [--days N] [--max-age M]';
 
 /**
  * Listings dated today..today+days (inclusive) whose `checked` is more than
  * maxAge days before today, or missing (age null). Sorted by date, then time.
  */
-export function findStale({ dataDir, today, days = 3, maxAge = 14 }) {
+export function findStale({ dataDir = DATA_DIR, data = loadData(dataDir), today, days = 3, maxAge = 14 }) {
   if (!DATE.test(today)) throw new Error(`Bad today: ${today}`);
-  const end = addDays(today, days);
-  const inWindow = (d) => d >= today && d <= end;
-
-  const venues = load(dataDir, 'venues');
-  const artists = load(dataDir, 'artists');
-  const shows = Object.entries(load(dataDir, 'shows'))
-    .filter(([, s]) => !s.placeholder && inWindow(s.date))
-    .map(([id, s]) => ({ ...s, id: `shows/${id}`, venue: { id: s.venue } }));
-  const weeks = Math.ceil((days + 1) / 7) + 1;
-  const rules = Object.entries(load(dataDir, 'recurring')).flatMap(([id, r]) =>
-    recurringDates({ ...r, skip: r.skip ?? [] }, today, weeks)
-      .filter(inWindow)
-      .map((date) => ({ ...r, date, id: `recurring/${id}`, artists: [], venue: { id: r.venue } })),
-  );
-
-  return [...shows, ...dedupeRecurring(shows, rules)]
-    .filter((s) => (s.status ?? 'scheduled') !== 'cancelled')
-    .map((s) => {
-      const age = s.checked ? daysBetween(s.checked, today) : null;
-      const acts = (s.artists ?? []).map((a) => artists[a]?.name ?? a);
-      return {
-        id: s.id,
-        date: s.date,
-        startTime: s.startTime,
-        venueName: venues[s.venue.id]?.name ?? s.venue.id,
-        names: acts.length ? acts : [s.title ?? '(no title)'],
-        status: s.status ?? 'scheduled',
-        checked: s.checked ?? null,
-        age,
-        where: [s.source?.url, s.source?.file].filter(Boolean),
-      };
-    })
-    .filter((s) => s.age === null || s.age > maxAge)
-    .sort((a, b) => a.date.localeCompare(b.date) || a.startTime.localeCompare(b.startTime) || a.id.localeCompare(b.id));
+  return listingsBetween(data, today, addDays(today, days))
+    .filter((s) => s.status !== 'cancelled')
+    .map((s) => ({ ...s, age: s.checked ? daysBetween(s.checked, today) : null }))
+    .filter((s) => s.age === null || s.age > maxAge);
 }
 
 /** Report lines: a header, one line per item, then a count (or the fresh line). */
@@ -85,19 +42,13 @@ export function formatReport(items, { today, days, maxAge }) {
   return [header, ...lines, `${items.length} listing${items.length === 1 ? '' : 's'} to re-check.`];
 }
 
-const flag = (name, fallback) => {
-  const i = process.argv.indexOf(name);
-  if (i === -1) return fallback;
-  const n = Number(process.argv[i + 1]);
-  if (!Number.isInteger(n) || n < 0) {
-    console.error(`Usage: npm run stale -- [--days N] [--max-age M] (bad ${name}: ${process.argv[i + 1]})`);
-    process.exit(2);
-  }
-  return n;
-};
+export const staleOptions = (argv) => ({
+  today: chicagoDate(),
+  days: intFlag(argv, '--days', 3, USAGE),
+  maxAge: intFlag(argv, '--max-age', 14, USAGE),
+});
 
 if (import.meta.main) {
-  const opts = { today: chicagoDate(), days: flag('--days', 3), maxAge: flag('--max-age', 14) };
-  const dataDir = resolve(ROOT, process.env.SITE_DATA ?? 'data');
-  for (const line of formatReport(findStale({ dataDir, ...opts }), opts)) console.log(line);
+  const opts = staleOptions(process.argv);
+  for (const line of formatReport(findStale(opts), opts)) console.log(line);
 }

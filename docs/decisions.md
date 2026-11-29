@@ -1802,3 +1802,26 @@ out for 2026.
   `2026-12_jim-thomas-tuesday-change.jpg`.
 - **Waiting:** a second copy of Rollin' Whiskey at Rascals Nov 28 (tagged
   Loves Park, still no street address).
+
+## 2026-11-29: Listing-health scripts (user session)
+
+- **Added `npm run stale`, `gaps`, `recurring`, `kevin`, `check`, `miss`,
+  `miss-report`** after two Nov 28 cancellations (Rat Baxter at Benny's @
+  Nest, The Sensations at Grand Avenue Pub) went out unnoticed. All are
+  read-only except `miss`, which appends to `data/misses.csv`.
+- **`npm run check` now means the morning report.** The old `check`
+  (`astro check`) is `npm run check:types`; nothing called it, and
+  `npm run build` runs `astro check` itself.
+- **Windows.** `stale --days N` covers today through today + N; age counts
+  from today; "more than" is strict (checked exactly 14 days ago is fresh).
+  `recurring` flags a `months` list missing this month *or* next month, so a
+  month-by-month schedule shows up before it runs out.
+- **`npm run kevin` is leads only.** It never writes to `data/`. Kevin's venue
+  names map to our slugs in `data/aliases.json`, then venue names/aliases,
+  then a fuzzy main-words match (ambiguous or no match = "Unknown venues").
+  Times are PM unless marked AM. A header weekday that doesn't fit the date
+  within six months is an error, never a silent jump to another year. A
+  series listing with no act named (Palace "Local Sounds") counts as "he has,
+  we don't" for his named act, not as a conflict.
+- **`misses.csv` lives in `data/`, so it must be committed** or the 9 AM / 5 PM
+  runs skip. `npm run miss` offers to commit just that file when on `main`.
