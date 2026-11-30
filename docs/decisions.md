@@ -1857,3 +1857,35 @@ out for 2026.
 - **Shattered Bar, Don't Tell Mom, Sat Dec 19.** Already listed from the
   December flyer; the event page confirms 8 PM and adds an 11 PM end.
   Artist name corrected to "Don't Tell Mom". Guest drummer name left out.
+
+## 2026-11-30: Inbox run (scheduled, evening)
+
+- **Grand Avenue Pub December calendar.** 11 listings published (see the
+  needs-review section for the list); Dec 12 "Date Night" and the Dec 16
+  BMHS jazz band are open, so the file is in `waiting/`. One-off Thursday
+  blues listings name the featured player, as in November; the weekly rule
+  skips Dec 24 (closed) and Dec 31. "Chucked featuring Krank Daddis" is
+  listed by title only. Unnamed Dec 26 DJ listed as "DJ Night", `dj`.
+  New artists: Giles Corey, Perry Webber, "Looper" Lucas, Paolo Apuli,
+  Nauti-Nauti.
+- **Emily Wendy's December schedule (her own post).** New: Abreo, Wed Dec 9,
+  6–8 PM, and Hard Rock Casino Rockford, Thu Dec 31, 6–8 PM (no stage given;
+  manual listing, so watch for a duplicate if the Hard Rock adapter picks it
+  up). Maze Books Dec 4 re-checked. Wolfden Brewing, Bloomingdale, Dec 5:
+  out of area. New venue `abreo`, 515 E State St, Rockford 61104 (address
+  from the post and our venue-sources notes), Census match 42.26732,
+  -89.08691. This is the public post the 2026-10 note asked for before
+  adding Abreo.
+- **Whiskey's Open Stage, Fri Dec 4.** Event page (shown in GMT: Dec 5,
+  2–6 AM = Dec 4, 8 PM–midnight CST); kept 7:30 PM sign-up start, added the
+  midnight end and the featured player (Kenny Tindle of Osiris) in notes,
+  as with November's.
+- **That Gurl at Louie's Tap House, Sat Dec 5.** Louie's own post confirms
+  12/5 at 7 PM (the event card's "Sun, Dec 6" is the UTC date). Filed under
+  `venues/louies-tap-house/`; no data change (checked already today).
+- **Skipped:** Toys for Tots metal show at Trademark Events Center,
+  Woodstock IL, Sat Dec 12 (out of area); Lola Blu, Dec 1, Nashville TN
+  (cropped story, out of area).
+- **Waiting:** The Rat Pack Review NYE at "The Lombardi Club" (weekday
+  doesn't match 2026, no address); the newer Whiskey's Toys for Tots flyer
+  (Gilded Cages replaced by Rock & Roll Institute).

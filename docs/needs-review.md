@@ -862,3 +862,56 @@ existing artist `dj-turn-1`; the flyer spells it "DJTURN1"). Not published:
 In `waiting/` as `2026-12_buchanan-st-pub-december-lineup.png`. The two
 published listings point there; update their `source.file` when it moves to
 `venues/buchanan-st-pub/`.
+
+## The Rat Pack Review, New Year's Eve at "The Lombardi Club": weekday and venue
+
+A flyer shared in Rockford's Local Music Scene (marked "AI content" by
+Facebook; screenshot 2026-11-30) says "The Rat Pack Review, New Year's Eve,
+live at The Lombardi Club, Wednesday, December 31, 3:00–6:00 PM, with special
+guest Jenny Winterland". Dec 31, 2026 is a Thursday; Dec 31 was a Wednesday
+in 2025, so this may be last year's flyer. We also have no venue record for
+a Lombardi Club and the flyer gives no town or address. Not published.
+If it's this year (Thu Dec 31, 2026) and the club is in the 815 area,
+publish as `live-music` with a new venue (confirmed address, Census
+coordinates) and new artist `the-rat-pack-review` (Jenny Winterland as a
+second act). In `waiting/` as `2026-12_rat-pack-review-lombardi-club-nye.jpg`.
+
+## Grand Avenue Pub, December calendar: two unclear nights
+
+The pub's December 2026 calendar (its own post, screenshot 2026-11-30;
+Dec 1 sits under Tuesday, so the year checks out) is published except:
+
+- **Sat Dec 12, "DATE NIGHT 8pm"**: could be a band called Date Night or a
+  couples' night. If it's a band, publish as `live-music` at 8 PM (new
+  artist `date-night`).
+- **Wed Dec 16, "BMHS Highschool & Middle School Jazz Band"**: no time.
+  Publish as `live-music` once there's a start time (new artist, e.g.
+  `bmhs-jazz-band`; BMHS is presumably Beloit Memorial High School).
+
+Published from it: Blues Night Dec 3 (Giles Corey), Dec 10 (Perry Webber &
+"Looper" Lucas), Dec 17 (Paolo Apuli), 7–9 PM; "Chucked featuring Krank
+Daddis" Fri Dec 4, 8 PM (title only, no artist record, since it's not clear
+which name is the act); DJ Proper Sat Dec 5, 9 PM–1 AM; Jack Farina Band Sun
+Dec 6, 2–5 PM; Nauti-Nauti Fri Dec 11, 8 PM; Sunset Strip Sat Dec 19, 8 PM;
+unnamed DJ Sat Dec 26, 9 PM–1 AM; New Year's Celebration Thu Dec 31 with The
+Boom Boom Room 2–6 PM and DJ Audiboi 9 PM–1 AM. The Mystery Dates Dec 18 was
+already listed (re-checked). The weekly Blues Night rule now skips Dec 24
+(closed) and Dec 31 (New Year's events instead). Thursday bingo and Sunday
+specials/meat raffles are left out as before. In `waiting/` as
+`2026-12_grand-avenue-pub-december-calendar.jpg`; the published listings
+point there, so update their `source.file` when it moves to
+`venues/grand-avenue-pub/`.
+
+## Whiskey's Roadhouse Toys for Tots, Dec 12: lineup changed on a newer flyer?
+
+Our listing (`data/shows/2026-12-12-whiskeys-roadhouse-toys-for-tots.json`)
+comes from the earlier flyer, which shows Gilded Cages. A newer copy of the
+flyer (shared by STEREOtype Band from Zach Jacoby Music's post, screenshot
+2026-11-30) has the same date, 2–10 PM and admission, but Gilded Cages' logo
+is replaced by a "Rock & Roll Institute" logo; the other acts (McKenna Faith
+Winters, Jackson Strong, EJ Kane, Stereotype, Austin Karr & the Rock River
+Revival Band, and the pink logo that still isn't readable) are unchanged.
+Nothing changed in `data/`. If Gilded Cages is off the bill, remove
+`gilded-cages`; if Rock & Roll Institute (likely a music school's student
+showcase) is an act, add it. In `waiting/` as
+`2026-12_whiskeys-toys-for-tots-flyer-v2.png`.

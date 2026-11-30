@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-31",
+  "startTime": "14:00",
+  "endTime": "18:00",
+  "venue": "grand-avenue-pub",
+  "category": "live-music",
+  "title": "New Year's Celebration",
+  "artists": [
+    "the-boom-boom-room"
+  ],
+  "checked": "2026-11-30",
+  "source": {
+    "type": "manual",
+    "url": "https://www.grandavenuebeloit.com/",
+    "kind": "venue",
+    "file": "waiting/2026-12_grand-avenue-pub-december-calendar.jpg"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-31",
+  "startTime": "18:00",
+  "endTime": "20:00",
+  "venue": "hard-rock-casino-rockford",
+  "category": "live-music",
+  "artists": [
+    "emily-wendy"
+  ],
+  "checked": "2026-11-30",
+  "source": {
+    "type": "manual",
+    "file": "bands/emily-wendy/2026-12_emily-wendy-december.jpg"
+  }
+}

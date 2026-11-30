@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-03",
+  "startTime": "19:00",
+  "endTime": "21:00",
+  "venue": "grand-avenue-pub",
+  "category": "live-music",
+  "title": "Blues Night",
+  "artists": [
+    "giles-corey"
+  ],
+  "checked": "2026-11-30",
+  "source": {
+    "type": "manual",
+    "url": "https://www.grandavenuebeloit.com/",
+    "kind": "venue",
+    "file": "waiting/2026-12_grand-avenue-pub-december-calendar.jpg"
+  }
+}
