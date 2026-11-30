@@ -1841,3 +1841,19 @@ out for 2026.
   Jones Dec 11 and DJ Turn 1 Dec 18. "DJTURN1" is the existing `dj-turn-1`
   (on a DJ night the DJ is the act, as at Shattered Dec 26). The other three
   nights are in needs-review; the file is in `waiting/`.
+
+## 2026-11-30: Inbox run (scheduled, morning)
+
+- **Pig Minds, The Opry Jamboree All Acoustic Open Mic, Tue Dec 1.** Desktop
+  screenshot showed "11 PM – 2 AM GMT" (browser set to GMT); converted to
+  5–8 PM Chicago (CST, UTC-6), matching the stated 3-hour duration.
+  `open-mic`: the event says "All acoustic Jam and Open Mic", i.e. for
+  musicians. One-off listing; nothing in the post says it repeats.
+- **Louie's Tap House, That Gurl, Sat Dec 5, 7–10 PM.** New venue
+  `louies-tap-house`, 5689 Elevator Rd, Roscoe 61073 (address from the event
+  page), Census match 42.42760, -89.00549.
+- **Neighbors, Mehgan Williamson Acoustic-Causing Chaos, Sat Dec 12, 8 PM.**
+  New artist under the event's co-host name.
+- **Shattered Bar, Don't Tell Mom, Sat Dec 19.** Already listed from the
+  December flyer; the event page confirms 8 PM and adds an 11 PM end.
+  Artist name corrected to "Don't Tell Mom". Guest drummer name left out.

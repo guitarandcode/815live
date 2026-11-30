@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-12",
+  "startTime": "20:00",
+  "venue": "neighbors-bar-and-grill",
+  "category": "live-music",
+  "artists": [
+    "mehgan-williamson-acoustic-causing-chaos"
+  ],
+  "checked": "2026-11-30",
+  "source": {
+    "type": "manual",
+    "file": "venues/neighbors-bar-and-grill/2026-12_acoustic-causing-chaos-dec-12.jpg"
+  }
+}
