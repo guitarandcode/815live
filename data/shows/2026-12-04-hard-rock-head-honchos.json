@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-04",
+  "startTime": "21:00",
+  "endTime": "00:00",
+  "venue": "hard-rock-casino-rockford",
+  "category": "live-music",
+  "artists": [
+    "head-honchos"
+  ],
+  "notes": "On the Hard Rock Cafe stage.",
+  "checked": "2026-12-01",
+  "source": {
+    "type": "manual",
+    "file": "waiting/2026-12_hard-rock-december-cafe-stage.jpg"
+  }
+}

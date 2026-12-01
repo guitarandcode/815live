@@ -928,3 +928,30 @@ Nothing changed in `data/`. If Gilded Cages is off the bill, remove
 `gilded-cages`; if Rock & Roll Institute (likely a music school's student
 showcase) is an act, add it. In `waiting/` as
 `2026-12_whiskeys-toys-for-tots-flyer-v2.png`.
+
+## Hard Rock Casino Rockford: December lounge lineup (Emily Wendy Dec 31 time; adapter duplicates)
+
+A Facebook repost (2026-12-01) of the casino's December graphics: Hard Rock
+Cafe stage, Council Oak, and the Hard Rock Live lineup. The `hard-rock-rockford`
+adapter has added nothing for December, and the first sets are Fri Dec 4, so
+the 26 lounge sets not already listed were hand-entered as `manual` (as the
+November item above suggested), with ids in the adapter's pattern
+(`YYYY-MM-DD-hard-rock-<act>`, `-cafe`/`-council-oak` for the three acts
+playing both stages the same night: Michael Paterson Dec 11, Jon Allegretto
+Dec 18, Carson Hall Dec 19). If the adapter later picks these up under a
+different casino slug, a duplicate will appear; delete the manual one.
+Open points:
+- **Emily Wendy, Thu Dec 31:** our listing
+  (`data/shows/2026-12-31-hard-rock-emily-wendy.json`, from her own post) says
+  6–8 PM, no stage; the casino graphic says 7–9 PM on the Hard Rock Cafe
+  stage. Not changed. Which time stands?
+- **New artist records, names as printed:** "The Real Deal Band" was kept
+  separate from our `the-real-deal` (Best Dam Bar, Kings Bar & Grill) and
+  "Abram Collier" separate from `abram-collier-quintet`/`-nonet`; merge if
+  they're the same act. "Alika Arylnn Band" is spelled as on the graphic
+  (possibly "Arlynn").
+
+The Cafe-stage screenshot is in `waiting/` as
+`2026-12_hard-rock-december-cafe-stage.jpg` (the Cafe-stage listings point
+there; update their `source.file` when it moves to
+`venues/hard-rock-casino-rockford/`).

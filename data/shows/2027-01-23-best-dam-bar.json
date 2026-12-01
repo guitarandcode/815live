@@ -1,0 +1,14 @@
+{
+  "date": "2027-01-23",
+  "startTime": "19:30",
+  "venue": "best-dam-bar",
+  "category": "live-music",
+  "artists": [
+    "the-straight-8s"
+  ],
+  "checked": "2026-12-01",
+  "source": {
+    "type": "manual",
+    "file": "bands/the-straight-8s/2027-01_straight-8s-best-dam-bar.png"
+  }
+}

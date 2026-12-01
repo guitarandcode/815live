@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-31",
+  "startTime": "22:00",
+  "endTime": "01:00",
+  "venue": "hard-rock-casino-rockford",
+  "category": "live-music",
+  "artists": [
+    "7th-heaven"
+  ],
+  "notes": "On the Hard Rock Cafe stage.",
+  "checked": "2026-12-01",
+  "source": {
+    "type": "manual",
+    "file": "waiting/2026-12_hard-rock-december-cafe-stage.jpg"
+  }
+}

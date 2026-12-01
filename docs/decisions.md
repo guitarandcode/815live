@@ -1914,3 +1914,20 @@ out for 2026.
   Stroll on State DJ (Nov 28, past).
 - **Waiting:** Mullarkey's December lineup (Mount Morris; the area call is
   still open, added to the existing Mullarkey's needs-review item).
+
+## Inbox run (scheduled, 2026-12-01, evening)
+
+4 files.
+
+- **Hard Rock Casino Rockford December lineup** (3 screenshots of a repost of
+  the casino's graphics). 26 lounge sets hand-entered (14 Cafe stage, 12
+  Council Oak), since the adapter has posted nothing for December and the
+  month starts Dec 4; ids follow the adapter's pattern to limit duplicates
+  (see needs-review). Danny Grams Dec 5 already listed (matches). Diamonds
+  with The Nielsen Trust, Dec 17, re-checked. Emily Wendy Dec 31 time differs
+  from her own post (left as is; needs-review). Left out as touring Hard Rock
+  Live shows: Gary Owen (Dec 11), Chris Isaak (Dec 18), Derek Hough (Dec 19),
+  Righteous Brothers (Dec 31). 19 new artists.
+- **The Straight 8's at Best Dam Bar, Davis, Sat Jan 23, 2027, 7:30 PM** (the
+  band's Facebook event; Jan 23, 2027 is a Saturday). New artist.
+- **Waiting:** the Cafe-stage screenshot (Emily Wendy time question).

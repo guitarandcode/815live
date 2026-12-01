@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-18",
+  "startTime": "18:00",
+  "endTime": "20:30",
+  "venue": "hard-rock-casino-rockford",
+  "category": "live-music",
+  "artists": [
+    "amanee-avery"
+  ],
+  "notes": "In the Council Oak lounge.",
+  "checked": "2026-12-01",
+  "source": {
+    "type": "manual",
+    "file": "venues/hard-rock-casino-rockford/2026-12_hard-rock-december-council-oak.jpg"
+  }
+}
