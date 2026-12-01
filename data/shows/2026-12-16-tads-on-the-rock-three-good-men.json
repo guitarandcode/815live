@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-16",
+  "startTime": "18:00",
+  "endTime": "21:00",
+  "venue": "tads-on-the-rock",
+  "category": "live-music",
+  "title": "Holiday Customer Appreciation Party",
+  "artists": [
+    "three-good-men"
+  ],
+  "checked": "2026-12-01",
+  "source": {
+    "type": "manual",
+    "url": "https://www.facebook.com/p/Tads-on-the-Rock-100063764283176/",
+    "kind": "venue",
+    "file": "venues/tads-on-the-rock/2026-12_three-good-men-dec-16.jpg"
+  }
+}

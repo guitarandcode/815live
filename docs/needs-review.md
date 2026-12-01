@@ -333,6 +333,16 @@ Morris is just north of Oregon, about 35 minutes from downtown Rockford,
 so it's a borderline area call even if it's the same bar. Publish (new venue
 and artist) if both check out. In `waiting/`.
 
+**Update 2026-12-01:** the bar's own "December Lineup" post confirms the
+address: 12 W Main St, Mount Morris, IL. So only the area call is left. If
+Mount Morris is in, add the venue (Census coordinates) and these
+music nights (weekdays all match): Burn N Bush, Sat Dec 5, 2 PM ("Flannel
+Party"); Runaway Classic, Sat Dec 12, 7 PM; The Killer B's, Sat Dec 19, 2 PM
+("Ugly Sweater Party"); Chris Lewis, Fri Jan 1 2027, 1 PM (New Year's Day).
+Left off either way: Fri Dec 11 Stella chalice engraving and fish fry (not a
+show). If Mount Morris is out, move both Mullarkey's files to `skipped/`.
+In `waiting/` as `2026-12_mullarkeys-december-lineup.jpg`.
+
 ## Mustang's Bar & Grill: Halloween Bash with a DJ, Sat Oct 31 (no time)
 
 The bar's flyer (2026-10-29 inbox) gives October 31, "Sounds by" a DJ,
@@ -900,7 +910,10 @@ already listed (re-checked). The weekly Blues Night rule now skips Dec 24
 specials/meat raffles are left out as before. In `waiting/` as
 `2026-12_grand-avenue-pub-december-calendar.jpg`; the published listings
 point there, so update their `source.file` when it moves to
-`venues/grand-avenue-pub/`.
+`venues/grand-avenue-pub/`. (2026-12-01: the Dec 4, Dec 6 and Dec 31 Boom
+Boom Room listings now point at their own Facebook-event screenshots in
+`venues/grand-avenue-pub/`. The Dec 4 event is titled "Chucked with the
+Krank Daddies", so the listing's title now says that.)
 
 ## Whiskey's Roadhouse Toys for Tots, Dec 12: lineup changed on a newer flyer?
 

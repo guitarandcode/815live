@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-12",
+  "startTime": "20:00",
+  "endTime": "23:00",
+  "venue": "broadway-joes",
+  "category": "live-music",
+  "title": "Christmas Unplugged",
+  "artists": [
+    "nathan-fry"
+  ],
+  "notes": "Acoustic. Jordyn Jenkins plays before, 6–8 PM.",
+  "checked": "2026-12-01",
+  "source": {
+    "type": "manual",
+    "url": "https://facebook.com/broadwayjoes815",
+    "kind": "venue",
+    "file": "venues/broadway-joes/2026-12_christmas-unplugged-dec-12.jpg"
+  }
+}

@@ -1889,3 +1889,28 @@ out for 2026.
 - **Waiting:** The Rat Pack Review NYE at "The Lombardi Club" (weekday
   doesn't match 2026, no address); the newer Whiskey's Toys for Tots flyer
   (Gilded Cages replaced by Rock & Roll Institute).
+
+## Inbox run (scheduled, 2026-12-01)
+
+16 files. Facebook event times shown in GMT were converted to Chicago time
+(GMT-6). Weekdays checked against the 2026/2027 dates.
+
+- **Added:** District "Wet Wednesday", Wed Dec 2, doors 9 PM, DJ Tydal Wave,
+  `dj` (the "Finish the Lyrics" game is a segment of a DJ night, like the
+  contests at District's earlier Tsunami Ent. nights; noted, not split out);
+  Danny Grams acoustic, Hard Rock Café Stage, Sat Dec 5, 6–8 PM; Broadway
+  Joe's "Christmas Unplugged", Sat Dec 12: Jordyn Jenkins 6–8 PM and Nathan
+  Fry 8–11 PM (two listings, new artists); Three Good Men at Tad's on the
+  Rock's holiday customer appreciation party, Wed Dec 16, 6–9 PM; Land of
+  Linkin and Polly Wants Nirvana, Whiskey's Roadhouse, Sat Jan 30 2027,
+  8 PM (event shows Sun Jan 31, 2 AM GMT).
+- **Re-confirmed** (`checked` bumped): Grand Avenue Pub Chucked Dec 4 (title
+  corrected to "Chucked with the Krank Daddies" from the event), Jack Farina
+  Dec 6, Mystery Dates Dec 18, Boom Boom Room Dec 31; Pig Minds Christmas
+  Music Bingo Dec 5 and Opry Jamboree open mic Dec 1; That Gurl at Louie's
+  Dec 5.
+- **Skipped:** Rusty Fox amateur comedy contest (Sterling, out of area);
+  Tipsy's Tavern DJ Graves, Sat Nov 28 (past); Sheila's Daiquiri Lounge
+  Stroll on State DJ (Nov 28, past).
+- **Waiting:** Mullarkey's December lineup (Mount Morris; the area call is
+  still open, added to the existing Mullarkey's needs-review item).

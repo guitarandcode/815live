@@ -1,0 +1,16 @@
+{
+  "date": "2027-01-30",
+  "startTime": "20:00",
+  "venue": "whiskeys-roadhouse",
+  "category": "live-music",
+  "title": "Suicide Awareness Show",
+  "artists": [
+    "land-of-linkin",
+    "polly-wants-nirvana"
+  ],
+  "checked": "2026-12-01",
+  "source": {
+    "type": "manual",
+    "file": "bands/land-of-linkin/2027-01_land-of-linkin-polly-wants-nirvana-whiskeys.jpg"
+  }
+}

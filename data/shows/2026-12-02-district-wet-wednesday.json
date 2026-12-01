@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-02",
+  "startTime": "21:00",
+  "venue": "district",
+  "category": "dj",
+  "title": "Wet Wednesday",
+  "artists": [
+    "dj-tydal-wave"
+  ],
+  "notes": "Doors 9 PM. Includes a \"Finish the Lyrics\" game.",
+  "checked": "2026-12-01",
+  "source": {
+    "type": "manual",
+    "file": "venues/district/2026-12_wet-wednesday-dec-2.jpg"
+  }
+}
