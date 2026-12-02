@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-05",
+  "startTime": "18:00",
+  "venue": "apollo-night-club",
+  "category": "live-music",
+  "title": "X-Mas Eve Part 2",
+  "artists": [
+    "jackyl",
+    "cody-parks-and-the-dirty-south",
+    "dark-sun",
+    "modifire"
+  ],
+  "ticketUrl": "https://www.etix.com/ticket/p/68007258/xmas-eve-part-2-jackyl-belvidere-apollo-theatre",
+  "checked": "2026-12-02",
+  "source": {
+    "type": "manual",
+    "file": "venues/apollo-night-club/2026-12_jackyl-xmas-eve-part-2-dec-5.png"
+  }
+}

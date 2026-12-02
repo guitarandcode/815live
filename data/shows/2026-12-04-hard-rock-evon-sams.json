@@ -4,11 +4,12 @@
   "endTime": "21:00",
   "venue": "hard-rock-casino-rockford",
   "category": "live-music",
+  "title": "Evon J. Sams Trio Farewell Performance",
   "artists": [
     "evon-sams"
   ],
-  "notes": "In the Council Oak lounge.",
-  "checked": "2026-12-01",
+  "notes": "In the Council Oak lounge. The trio's last scheduled Hard Rock date for 2026.",
+  "checked": "2026-12-02",
   "source": {
     "type": "manual",
     "file": "venues/hard-rock-casino-rockford/2026-12_hard-rock-december-council-oak.jpg"

@@ -1,14 +1,16 @@
 {
   "date": "2026-12-12",
   "startTime": "20:00",
+  "endTime": "00:00",
   "venue": "best-dam-bar",
   "category": "live-music",
+  "title": "Christmas Bash",
   "artists": [
     "rat-baxter"
   ],
-  "checked": "2026-11-08",
+  "checked": "2026-12-02",
   "source": {
     "type": "manual",
-    "file": "venues/best-dam-bar/2026-10_facebook-events.txt"
+    "file": "venues/best-dam-bar/2026-12_rat-baxter-christmas-bash-dec-12.png"
   }
 }

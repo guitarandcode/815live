@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-03",
+  "startTime": "18:30",
+  "venue": "bennys-bourbon-tequila-slots",
+  "category": "trivia",
+  "title": "Classic Trivia Night",
+  "artists": [],
+  "notes": "Motorcycle and classic-car themed trivia.",
+  "checked": "2026-12-02",
+  "source": {
+    "type": "manual",
+    "file": "venues/bennys-bourbon-tequila-slots/2026-12_classic-trivia-night-dec-3.png"
+  }
+}

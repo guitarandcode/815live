@@ -885,6 +885,9 @@ If it's this year (Thu Dec 31, 2026) and the club is in the 815 area,
 publish as `live-music` with a new venue (confirmed address, Census
 coordinates) and new artist `the-rat-pack-review` (Jenny Winterland as a
 second act). In `waiting/` as `2026-12_rat-pack-review-lombardi-club-nye.jpg`.
+(2026-12-02: another copy of the same flyer arrived, still "Wednesday,
+December 31" with no address; in `waiting/` as
+`2026-12_rat-pack-review-lombardi-club-nye-2.jpg`.)
 
 ## Grand Avenue Pub, December calendar: two unclear nights
 
@@ -955,3 +958,35 @@ The Cafe-stage screenshot is in `waiting/` as
 `2026-12_hard-rock-december-cafe-stage.jpg` (the Cafe-stage listings point
 there; update their `source.file` when it moves to
 `venues/hard-rock-casino-rockford/`).
+
+## Sunset Strip at Grand Avenue Pub, Sat Dec 19: 8 PM or 8:30 PM?
+
+Our listing (`data/shows/2026-12-19-grand-avenue-pub-sunset-strip.json`,
+from the pub's December calendar) says 8 PM. The band's own Facebook event
+(screenshot 2026-12-01, shown in GMT: Dec 20, 2:30–5:30 AM) works out to
+Sat Dec 19, 8:30–11:30 PM Chicago time. Not changed. If 8:30 stands, set
+`startTime` "20:30" and `endTime` "23:30". In `waiting/` as
+`2026-12_sunset-strip-grand-avenue-pub-dec-19-event.png`.
+
+## Disco Chicken "Jungle Fowl" drum & bass night, Sat Dec 12: cropped lineup
+
+The event screenshot (2026-12-01; GMT Dec 13, 3–8 AM = Sat Dec 12,
+9 PM–2 AM Chicago) shows the flyer with its top cut off: the visible names
+are "+ Waveform, + Fugue State, + Wolfman", so at least one more act is
+above them. Published as `dj` with those three in `notes` and
+`lineupPartial: true` (`data/shows/2026-12-12-disco-chicken-jungle-fowl.json`).
+Fill in the full lineup (and artist records) from an uncropped copy. In
+`waiting/` as `2026-12_disco-chicken-jungle-fowl-dec-12.png`; the listing
+points there, so update `source.file` when it moves to `venues/disco-chicken/`.
+
+## Intimate Affairs (Beloit), "Soul, Sip & Sing Sundays", Sun Dec 6: what kind of night?
+
+Upper Echelon Entertainment flyer: "Soul, Sip & Sing" Sundays at Intimate
+Affairs, 2723 Prairie Ave, Beloit; Sunday December 6 (a Sunday in 2026),
+4–8 PM, music by a DJ, no cover. "Sing" may mean karaoke or an open mic
+for singers, so `dj` vs `karaoke`/`open-mic` isn't clear, and "Sundays"
+suggests a weekly night but only Dec 6 is given. Not published. If it's a
+DJ night, publish Dec 6 as `dj` (cover `null`) with a new venue
+`intimate-affairs` (geocode 2723 Prairie Ave, Beloit WI with Census); if
+it repeats, a Sunday rule. In `waiting/` as
+`2026-12_intimate-affairs-beloit-soul-sip-sing-dec-6.jpg`.

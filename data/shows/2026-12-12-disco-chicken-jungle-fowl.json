@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-12",
+  "startTime": "21:00",
+  "endTime": "02:00",
+  "venue": "disco-chicken",
+  "category": "dj",
+  "title": "Jungle Fowl: A Drum & Bass Takeover",
+  "artists": [],
+  "notes": "DJs include Waveform, Fugue State and Wolfman.",
+  "lineupPartial": true,
+  "checked": "2026-12-02",
+  "source": {
+    "type": "manual",
+    "file": "waiting/2026-12_disco-chicken-jungle-fowl-dec-12.png"
+  }
+}

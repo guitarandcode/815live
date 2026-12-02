@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-05",
+  "startTime": "19:00",
+  "venue": "tads-on-the-rock",
+  "category": "karaoke",
+  "title": "Karaoke",
+  "artists": [],
+  "checked": "2026-12-02",
+  "source": {
+    "type": "manual",
+    "url": "https://www.facebook.com/p/Tads-on-the-Rock-100063764283176/",
+    "kind": "venue",
+    "file": "venues/tads-on-the-rock/2026-12_karaoke-dec-5.jpg"
+  }
+}

@@ -1931,3 +1931,45 @@ out for 2026.
 - **The Straight 8's at Best Dam Bar, Davis, Sat Jan 23, 2027, 7:30 PM** (the
   band's Facebook event; Jan 23, 2027 is a Saturday). New artist.
 - **Waiting:** the Cafe-stage screenshot (Emily Wendy time question).
+
+## Inbox run (scheduled, 2026-12-02)
+
+21 files (16 Facebook screenshots, 5 flyers). Event times shown in GMT
+converted to Chicago (GMT-6); weekdays checked against 2026/2027.
+
+- **Added:** Jackyl "X-Mas Eve Part 2" with Cody Parks and the Dirty South,
+  Dark Sun and Modifire, Sat Dec 5, 6 PM, Etix ticket link. "The Apollo
+  Theatre AC" is our `apollo-night-club` (same address, 104 N State St,
+  Belvidere; Apollo Activity Center), so its names were added as aliases.
+  A theatre show, not an arena tour, so it's in. Four new artists.
+- **Added, new venue Disco Chicken** (212 E State St, Rockford 61104;
+  address from Enjoy Illinois/MapQuest listings and local news, Census match
+  42.26923, -89.09047): "Woo's Winter Wonderland", Fri Dec 4, 9 PM–late,
+  `dj` (JLatin, Nonsense, King Woo; new artists; the closing "Holiday B3B"
+  is noted, not an act) and "Jungle Fowl" drum & bass, Sat Dec 12,
+  9 PM–2 AM (cropped lineup; needs-review).
+- **Added, new venue Benny's Bourbon Tequila Slots** (7125 Harrison Ave,
+  Rockford 61112, address from the event; Census match 42.24015,
+  -88.97897; not the same as Benny's Roscoe or Benny's @ Nest): Classic
+  Trivia Night, Thu Dec 3, 6:30 PM, `trivia`, one-off (nothing says it
+  repeats).
+- **Added:** The Rocksurfers, Mill Saloon New Year's Eve, Thu Dec 31,
+  8 PM–12:30 AM; Tad's on the Rock karaoke, Sat Dec 5, 7 PM (one-off; host
+  name left out).
+- **Re-confirmed** (`checked` bumped): That Gurl at Louie's Dec 5; Chucked
+  with the Krank Daddies Dec 4; Mystery Dates Dec 18; Three Good Men at
+  Tad's Dec 16 (second copy of the flyer); Land of Linkin/Polly Wants
+  Nirvana at Whiskey's Jan 30; Evon J. Sams Trio Dec 4 (the trio's own
+  flyer: "Farewell Performance", Council Oak, 6–9 PM; title added); Rat
+  Baxter at Best Dam Bar Sat Dec 12 (event adds "Christmas Bash" and a
+  midnight end; `source.file` now the event screenshot); Murphy's Wednesday
+  open mic, 7 PM (December headliner post; per-week headliners not split
+  out).
+- **Skipped (out of area):** Sunset Strip at Leisure Lanes, Monroe WI
+  (Dec 18) and Bowl-A-Vard Lanes, Madison (Dec 4); Polly Says at Winner's
+  Circle, Virgil IL (Dec 6); KaBoom Acoustic Tunes at The Bears Den, Amboy
+  IL (Dec 5).
+- **Waiting:** Sunset Strip at Grand Avenue Pub Dec 19 (band's event says
+  8:30 vs the pub's 8 PM); Jungle Fowl cropped lineup; Intimate Affairs
+  "Soul, Sip & Sing" (Beloit, DJ or singing night?); a second copy of the
+  Rat Pack Review Lombardi Club NYE flyer.

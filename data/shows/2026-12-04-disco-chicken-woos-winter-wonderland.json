@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-04",
+  "startTime": "21:00",
+  "venue": "disco-chicken",
+  "category": "dj",
+  "title": "Woo's Winter Wonderland",
+  "artists": [
+    "jlatin",
+    "nonsense",
+    "king-woo"
+  ],
+  "notes": "Bass-music holiday night, 9 PM to late, ending with a holiday back-to-back set. Part of First Fridays in Downtown Rockford.",
+  "checked": "2026-12-02",
+  "source": {
+    "type": "manual",
+    "file": "venues/disco-chicken/2026-12_woos-winter-wonderland-dec-4.png"
+  }
+}

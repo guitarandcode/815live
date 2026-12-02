@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-31",
+  "startTime": "20:00",
+  "endTime": "00:30",
+  "venue": "mill-saloon",
+  "category": "live-music",
+  "title": "New Year's Eve Party",
+  "artists": [
+    "the-rocksurfers"
+  ],
+  "checked": "2026-12-02",
+  "source": {
+    "type": "manual",
+    "file": "venues/mill-saloon/2026-12_rocksurfers-nye.png"
+  }
+}
