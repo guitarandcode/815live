@@ -1973,3 +1973,16 @@ converted to Chicago (GMT-6); weekdays checked against 2026/2027.
   8:30 vs the pub's 8 PM); Jungle Fowl cropped lineup; Intimate Affairs
   "Soul, Sip & Sing" (Beloit, DJ or singing night?); a second copy of the
   Rat Pack Review Lombardi Club NYE flyer.
+
+## Inbox run (scheduled, 2026-12-02, evening)
+
+- **Chris Lewis December schedule** (his own post, screenshot): six dates.
+  Added Inkwell Books & Threads, Rockton, Sat Dec 5, 1-3 PM (new venue,
+  106A W Main St; address from Roscoe News and NewPages, Census match on
+  106 W Main St); Tipsy Hog, Oregon, Sat Dec 12, 2-5 PM; The Hunt Club,
+  Oregon, Sat Dec 26, 1-4 PM (new venue, 101 S 1st St, from Visit Northwest
+  Illinois and the city directory, Census match). New artist `chris-lewis`.
+  Katie's Cup open mic Thu Dec 3, 7-8:30 PM matches our listing (re-checked;
+  host name not added). Boar's Nest, Darien WI, Dec 4: out of area, not
+  listed. Mullarkey's (Mt. Morris) Jan 1: noted under the existing
+  Mullarkey's needs-review entry (area call still open).

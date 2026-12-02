@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-05",
+  "startTime": "13:00",
+  "endTime": "15:00",
+  "venue": "inkwell-books-and-threads",
+  "category": "live-music",
+  "artists": [
+    "chris-lewis"
+  ],
+  "checked": "2026-12-02",
+  "source": {
+    "type": "manual",
+    "file": "bands/chris-lewis/2026-12_december-schedule.jpg"
+  }
+}

@@ -341,6 +341,10 @@ Party"); Runaway Classic, Sat Dec 12, 7 PM; The Killer B's, Sat Dec 19, 2 PM
 ("Ugly Sweater Party"); Chris Lewis, Fri Jan 1 2027, 1 PM (New Year's Day).
 Left off either way: Fri Dec 11 Stella chalice engraving and fish fry (not a
 show). If Mount Morris is out, move both Mullarkey's files to `skipped/`.
+**Update 2026-12-02:** Chris Lewis's own December schedule
+(`bands/chris-lewis/2026-12_december-schedule.jpg`) also lists Mullarkey's
+(Mt. Morris), 1/1/27, 1-4 PM, so that one would run 1 to 4 PM. Chris Lewis
+is now an artist (`chris-lewis`).
 In `waiting/` as `2026-12_mullarkeys-december-lineup.jpg`.
 
 ## Mustang's Bar & Grill: Halloween Bash with a DJ, Sat Oct 31 (no time)
