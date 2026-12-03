@@ -1986,3 +1986,14 @@ converted to Chicago (GMT-6); weekdays checked against 2026/2027.
   host name not added). Boar's Nest, Darien WI, Dec 4: out of area, not
   listed. Mullarkey's (Mt. Morris) Jan 1: noted under the existing
   Mullarkey's needs-review entry (area call still open).
+
+## Inbox run (scheduled, 2026-12-03, morning)
+
+- **Wired Cafe "Wired After Dark" First Friday** (venue's own post,
+  screenshot): one event. Fri Dec 4, 5-7 PM, Naomi Patten & Monaleto
+  Iverson, holiday jazz, no cover. New venue `wired-cafe`, 414 E State St,
+  Rockford (address from the flyer, Census match). New artists
+  `naomi-patten`, `monaleto-iverson`. The other posts in the screenshot
+  (a video, a meme) had no event.
+- **The Black Freighter / Dead Drugs / The Wretched Refuse / Heavy Toll**,
+  7th Street Space, DeKalb, Dec 4: out of area, skipped.

@@ -1,0 +1,18 @@
+{
+  "title": "Wired After Dark: Holiday Jazz",
+  "date": "2026-12-04",
+  "startTime": "17:00",
+  "endTime": "19:00",
+  "venue": "wired-cafe",
+  "category": "live-music",
+  "artists": [
+    "naomi-patten",
+    "monaleto-iverson"
+  ],
+  "cover": null,
+  "checked": "2026-12-03",
+  "source": {
+    "type": "manual",
+    "file": "venues/wired-cafe/2026-12_wired-after-dark-first-friday.jpg"
+  }
+}
