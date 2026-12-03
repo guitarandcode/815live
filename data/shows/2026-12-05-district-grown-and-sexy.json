@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-05",
+  "startTime": "21:30",
+  "venue": "district",
+  "category": "dj",
+  "title": "Grown & Sexy",
+  "artists": [
+    "dj-hype-em-up"
+  ],
+  "notes": "Doors 9:30 PM. Free before 10:30 PM.",
+  "checked": "2026-12-03",
+  "source": {
+    "type": "manual",
+    "file": "venues/district/2026-12_grown-and-sexy-dec-5.jpeg"
+  }
+}

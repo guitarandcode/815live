@@ -1,0 +1,15 @@
+{
+  "date": "2027-07-10",
+  "startTime": "20:00",
+  "venue": "sheilas-daiquiri-lounge",
+  "category": "live-music",
+  "artists": [
+    "the-real-deal"
+  ],
+  "checked": "2026-12-03",
+  "source": {
+    "type": "manual",
+    "kind": "artist",
+    "file": "waiting/2026-12_the-real-deal-schedule-2026-12-01.png"
+  }
+}

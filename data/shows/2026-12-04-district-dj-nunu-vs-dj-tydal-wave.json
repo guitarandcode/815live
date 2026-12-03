@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-04",
+  "startTime": "21:30",
+  "venue": "district",
+  "category": "dj",
+  "title": "DJ NuNu vs DJ Tydal Wave",
+  "artists": [
+    "dj-nunu",
+    "dj-tydal-wave"
+  ],
+  "notes": "Doors 9:30 PM. 21+.",
+  "checked": "2026-12-03",
+  "source": {
+    "type": "manual",
+    "kind": "venue",
+    "file": "venues/district/2026-12_dj-nunu-vs-dj-tydal-wave-dec-4.png"
+  }
+}

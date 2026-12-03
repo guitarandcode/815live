@@ -1,0 +1,15 @@
+{
+  "date": "2027-03-20",
+  "startTime": "19:00",
+  "venue": "shattered-saloon",
+  "category": "live-music",
+  "artists": [
+    "the-real-deal"
+  ],
+  "checked": "2026-12-03",
+  "source": {
+    "type": "manual",
+    "kind": "artist",
+    "file": "waiting/2026-12_the-real-deal-schedule-2026-12-01.png"
+  }
+}

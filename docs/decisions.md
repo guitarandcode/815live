@@ -1997,3 +1997,50 @@ converted to Chicago (GMT-6); weekdays checked against 2026/2027.
   (a video, a meme) had no event.
 - **The Black Freighter / Dead Drugs / The Wretched Refuse / Heavy Toll**,
   7th Street Space, DeKalb, Dec 4: out of area, skipped.
+
+## Inbox run (scheduled, 2026-12-03, afternoon)
+
+- **Added (December):** Andrew Robinson at Poison Ivy Pub, Roscoe, Thu Dec 3,
+  5:30-8:30 PM (the pub's own post); new venue `poison-ivy-pub`, 5765
+  Elevator Rd (address from MapQuest/roadtrippers/Roscoe News, Census match).
+  That also settles the old "Poison Ivy" venue question (Ryan V Music, Nov 12,
+  past). Sheila's Daiquiri Lounge: Ladies Night Pt. 2 with DJ Solow Dolo, Fri
+  Dec 4, 8 PM-midnight; Sunday R&B Day Party with new artist
+  `dj-finemindzpolo` (name as printed, stylised script), Sun Dec 6, 4-8 PM,
+  no cover; Redwood Band, Fri Dec 11, 8-11 PM. District: DJ NuNu vs DJ Tydal
+  Wave, Fri Dec 4, doors 9:30 (new artist `dj-nunu`); Grown & Sexy with new
+  artist `dj-hype-em-up`, Sat Dec 5, doors 9:30 ("free before 10:30" goes in
+  notes, cover after that unknown, so no `cover`). DJ Slick at Benny's @
+  Nest, Sat Dec 5, 9 PM-1 AM, no cover. The Magtones sing-along at JR Finally
+  Art during the Rockton Christmas Walk, Sat Dec 5, 1-3 PM; new venue
+  `jr-finally-art`, 210 W Main St, Rockton (Visit Beloit listing, Census
+  match). The ornament make-and-take and stocking giveaway were left out.
+- **The Steepwater Band album release at the Music Box, Fri Dec 4:
+  postponed.** The notice doesn't name the venue, but it's "The Steepwater
+  Band's album release show for this Friday 12/4", which is only our Music
+  Box listing. Set `status: "postponed"` (the site shows it as postponed)
+  rather than deleting it; move it when the new date is posted.
+- **The Real Deal's schedule (band's own post, updated 12-1-2026):** 18
+  dates, all Saturdays except Hard Rock Fri Dec 18 and Kings NYE Thu Dec 31
+  (weekdays checked). Published 15: Kings Bar & Grill Dec 31 (9 PM), Apr 3,
+  Sep 25 and Dec 18 2027; Best Dam Bar Jan 9, Apr 17, Jun 12, Sep 11;
+  Shattered Bar Mar 20 (7 PM); Sheila's Mar 27, Jul 10; Screw City Tavern
+  May 8; Grand Avenue Pub May 15, Aug 28; Mulligan's Jun 19 (Juneteenth);
+  8 PM unless noted. Hard Rock Dec 18, 9 PM was already listed under "The
+  Real Deal Band"; the band listing it on its own schedule shows they're the
+  same act, so the listing now uses `the-real-deal`. Rascals (May 1, Aug 7)
+  held with the other Rascals items.
+- **Re-checked, `checked` bumped:** Whiskey's Christmas Onesie Party Dec 19;
+  The Synergy Band at Sheila's Dec 12 (now has its flyer as `source.file`);
+  District's Thursday Hideaway rule; Tad's karaoke Dec 5; Broadway Joe's
+  Christmas Unplugged Dec 12 (both sets); Maze Books Diaper Drive Dec 4; Best
+  Dam Bar's December band nights (BCT Dec 5 now points to the bar's own
+  post).
+- **Skipped:** Mark from Wait, What? at Fatty's Pub & Grille, Fri Dec 4 (same
+  call as Nov 13: the only Fatty's Pub & Grille found is in DeKalb).
+- **Waiting:** Fozzy's VJ Eddiemix "this Saturday" (no date); Tad's Dec 9
+  birthday party with Robert Dean and karaoke (no set times); Austin Karr at
+  "Grand Avenue Pub" Jan 22, 2027 (event says Rockford); Sheez-It at The
+  Idle Hour, Mount Morris (area call); Buchanan St Pub anniversary party Dec 5
+  (now names a DJ; still a private celebration); Hometown Holiday (still no
+  times); another copy of Best Dam Bar's December graphic (karaoke time).

@@ -6,9 +6,10 @@
   "artists": [
     "bct"
   ],
-  "checked": "2026-11-08",
+  "checked": "2026-12-03",
   "source": {
     "type": "manual",
-    "file": "venues/best-dam-bar/2026-10_facebook-events.txt"
+    "kind": "venue",
+    "file": "venues/best-dam-bar/2026-12_bct-dec-5.png"
   }
 }

@@ -229,6 +229,16 @@ It's tagged "Loves Park, Illinois" but still gives no street address. Same
 facts, so it's held too. In `waiting/` as
 `2026-11_rascals-rollin-whiskey-nov-28-2.png`.
 
+New (2026-12-03): The Real Deal's own schedule (updated 12-1-2026) prints
+"Rascals Bar & Grill, 5223 Torque Rd, Loves Park, IL" for Sat May 1 and Sat
+Aug 7, 2027, 8 PM. That's the first source with the street address, but
+it's the band's, not the bar's. The schedule's other dates were published;
+these two are held with the rest of Rascals. If this settles it, create
+`rascals-bar-and-grill` (Census geocode) and publish everything above. The
+schedule is in `waiting/` as `2026-12_the-real-deal-schedule-2026-12-01.png`
+(its 15 published listings point there; update `source.file` when it moves
+to `bands/the-real-deal/`).
+
 ## RPL Nordlof Center: library times vs. Crossroads times
 
 The library calendar lists every Music Off the Rock show at 5 PM (Oct 28 at
@@ -346,6 +356,11 @@ show). If Mount Morris is out, move both Mullarkey's files to `skipped/`.
 (Mt. Morris), 1/1/27, 1-4 PM, so that one would run 1 to 4 PM. Chris Lewis
 is now an artist (`chris-lewis`).
 In `waiting/` as `2026-12_mullarkeys-december-lineup.jpg`.
+**Also waiting on the Mount Morris call (2026-12-03):** The Idle Hour (Mount
+Morris) posted Sheez-It "this Saturday @ 6PM" (posted Dec 2, so Sat Dec 5);
+a share of it says 6–9 PM. If Mount Morris is in, add the venue (address
+needed, Census geocode) and list it as `live-music` with `sheez-it`. In
+`waiting/` as `2026-12_idle-hour-mount-morris-sheez-it.png`.
 
 ## Mustang's Bar & Grill: Halloween Bash with a DJ, Sat Oct 31 (no time)
 
@@ -574,6 +589,10 @@ In `waiting/` as `2026-11_district-hunks-bingo.png`.
   8 PM at Best Dam Bar. That's one night's flyer, so it isn't applied to the
   December Fridays yet; if the host confirms 8 PM is regular, publish them
   at 8 PM. Flyer in `venues/best-dam-bar/2026-11_stix-karaoke-nov-20.jpg`.
+  Update 2026-12-03: another copy of the December graphic (same items, still
+  no karaoke time) is in `waiting/` as
+  `2026-12_best-dam-bar-december-events-2.png`; the band nights were
+  re-checked. The bar's own BCT post gives Sat Dec 5 at 8 PM (matches).
 - **Broadway Joe's: DJ Marshun, "Tonight", date unknown.** The bar's graphic
   ("Tonight at Broadway Joe's! Featuring DJ Marshun") has no date or time.
   It was saved Sun Nov 8 at 9:12 AM, so "tonight" was probably Sat Nov 7
@@ -684,11 +703,11 @@ In `waiting/` as `2026-11_district-hunks-bingo.png`.
   run), Black Friday ladies' night Nov 27 (giveaways, no music named).
   Nov 13 and 14 are past. In `waiting/` as
   `2026-11_murphys-november-events-2.jpg`.
-- **Poison Ivy: Ryan V Music, Thu Nov 12, 5:30–8:30 PM.** The act's own
-  graphic ("Poison Ivy, Thursday 11/12"). No venue record and no town or
-  address on the graphic, so not published (and it's past after tonight).
-  If Poison Ivy is a bar in the area, add the venue (Census geocode) for
-  future dates. In `waiting/` as `2026-11_poison-ivy-ryan-v-music.jpg`.
+- ~~**Poison Ivy: Ryan V Music, Thu Nov 12, 5:30–8:30 PM.**~~ Resolved
+  2026-12-03: Poison Ivy Pub, Roscoe posted its own Thursday music graphic
+  (same 5:30–8:30 slot), so venue `poison-ivy-pub` (5765 Elevator Rd,
+  Roscoe; Census coordinates) now exists. Nov 12 is past; the flyer is in
+  `venues/poison-ivy-pub/2026-11_ryan-v-music-nov-12.jpg`.
 - **Top Dollar Slots Windsor: karaoke, Wednesdays 7–11 PM (schedule
   unclear).** Facebook event by the host (name left out), "Top Dollar
   Karaoke!! Every other Wednesday!" The description lists Oct 14, Oct 28,
@@ -757,6 +776,12 @@ Shawn Wallace and J.R. Sullivan's cast. "Get your tickets now", but no
 show times, price or ticket link are shown, and a web search found no event
 page. Publish as `live-music` (two listings) once the times are known. In
 `waiting/` as `2026-12_nordlof-hometown-holiday.png`.
+**Update 2026-12-03:** the show's own page posted again: Dec 11 and 12 at the
+Sullivan Theater, $35 general admission, tickets on Eventbrite (link cut off
+in the screenshot) and in cash at the J. R. Kortman Center for Design. Still
+no show times. A web search found 2025's times (Fri 7:30 PM) but nothing for
+2026, so nothing published. In `waiting/` as
+`2026-12_nordlof-hometown-holiday-2.png`.
 
 ## District, Sun Nov 22: Tony Loya's special guest
 
@@ -868,6 +893,12 @@ existing artist `dj-turn-1`; the flyer spells it "DJTURN1"). Not published:
 - **Sat Dec 5, "Brandy & Danny's 20th Anniversary Party", 7 PM**: no
   entertainment named, and it may be a private party. Same call as the pub's
   Halloween party.
+  Update 2026-12-03: the Facebook event (by the pub and one of the couple;
+  public; "Date Changed"; shown as Dec 6, 1 AM GMT = Sat Dec 5, 7 PM
+  Chicago) now names a DJ (DJ Scuba). It's still a couple's anniversary
+  party, so it isn't published. If you want it listed, add it as `dj` at
+  `buchanan-st-pub`, 7 PM. In `waiting/` as
+  `2026-12_buchanan-anniversary-party-dec-5-event.png`.
 - **Fri Dec 25, "Bad Santa: Unclaimed Freight Christmas Party", 7 PM**: if
   Unclaimed Freight is a band, publish as `live-music` (new artist
   `unclaimed-freight`). A web search found an AllMusic artist entry by that
@@ -953,7 +984,11 @@ Open points:
   6–8 PM, no stage; the casino graphic says 7–9 PM on the Hard Rock Cafe
   stage. Not changed. Which time stands?
 - **New artist records, names as printed:** "The Real Deal Band" was kept
-  separate from our `the-real-deal` (Best Dam Bar, Kings Bar & Grill) and
+  separate from our `the-real-deal` (Best Dam Bar, Kings Bar & Grill)
+  (resolved 2026-12-03: The Real Deal's own schedule lists Hard Rock Dec 18,
+  9 PM, so the Dec 18 listing now uses `the-real-deal`. The scheduled run
+  couldn't delete `data/artists/the-real-deal-band.json`; it has no shows
+  left, so please delete it) and
   "Abram Collier" separate from `abram-collier-quintet`/`-nonet`; merge if
   they're the same act. "Alika Arylnn Band" is spelled as on the graphic
   (possibly "Arlynn").
@@ -994,3 +1029,29 @@ DJ night, publish Dec 6 as `dj` (cover `null`) with a new venue
 `intimate-affairs` (geocode 2723 Prairie Ave, Beloit WI with Census); if
 it repeats, a Sunday rule. In `waiting/` as
 `2026-12_intimate-affairs-beloit-soul-sip-sing-dec-6.jpg`.
+
+## Inbox 2026-12-03 (scheduled): held items
+
+- **Fozzy's: VJ Eddiemix "This Saturday Night", 9 PM.** A Fozzy's graphic
+  with no date, only "this Saturday". Saved Dec 3, so it would mean Sat
+  Dec 5, but the Fozzy's adapter (fozzys.net, run today) has nothing on
+  Dec 5 and lists VJ Eddiemix on Fri Dec 11; the same graphic style was used
+  for Sat Nov 21, so this may be an old post. Not published. If Fozzy's
+  confirms Sat Dec 5, add as `dj`, 9 PM, `vj-eddiemix`. In `waiting/` as
+  `2026-12_fozzys-vj-eddiemix-this-saturday.jpg`.
+- **Tad's on the Rock, Wed Dec 9: Robert Dean and karaoke.** Tad's own
+  Facebook event for a staff member's birthday party (4–10 PM on the
+  graphic; the event shows 11 PM GMT = 5 PM Chicago) says "live music from
+  Robert Dean and karaoke until we close". No set times, so it isn't clear
+  when Robert Dean plays or when karaoke starts. Not published. Once
+  times are known: Robert Dean as `live-music` (new artist `robert-dean`)
+  and karaoke as a separate `karaoke` listing. In `waiting/` as
+  `2026-12_tads-robert-dean-dec-9.png`.
+- **Austin Karr & The Rock River Revival Band, "Grand Avenue Pub", Fri
+  Jan 22, 2027, 8–11 PM.** The band's own Facebook event (shown as Jan 23,
+  2–5 AM GMT, 3 hr, which is Fri Jan 22, 8–11 PM Chicago) is titled "Grand
+  Avenue Pub", but its location says only "Rockford, IL". Our only Grand
+  Avenue Pub is in Beloit (132 W Grand Ave). Not published. If it's the
+  Beloit pub, publish as `live-music` at `grand-avenue-pub` with
+  `austin-karr-and-the-rock-river-revival-band`. In `waiting/` as
+  `2027-01_grand-avenue-pub-austin-karr-jan-22.png`.

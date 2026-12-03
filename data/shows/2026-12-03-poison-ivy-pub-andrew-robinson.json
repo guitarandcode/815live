@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-03",
+  "startTime": "17:30",
+  "endTime": "20:30",
+  "venue": "poison-ivy-pub",
+  "category": "live-music",
+  "artists": [
+    "andrew-robinson"
+  ],
+  "checked": "2026-12-03",
+  "source": {
+    "type": "manual",
+    "kind": "venue",
+    "file": "venues/poison-ivy-pub/2026-12_andrew-robinson-dec-3.png"
+  }
+}

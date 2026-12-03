@@ -6,8 +6,9 @@
   "artists": [
     "the-synergy-band"
   ],
-  "checked": "2026-10-30",
+  "checked": "2026-12-03",
   "source": {
-    "type": "manual"
+    "type": "manual",
+    "file": "venues/sheilas-daiquiri-lounge/2026-12_synergy-band-dec-12.jpg"
   }
 }

@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-05",
+  "startTime": "21:00",
+  "endTime": "01:00",
+  "venue": "bennys-at-nest",
+  "category": "dj",
+  "artists": [
+    "dj-slick"
+  ],
+  "cover": null,
+  "notes": "21+.",
+  "checked": "2026-12-03",
+  "source": {
+    "type": "manual",
+    "kind": "venue",
+    "file": "venues/bennys-at-nest/2026-12_dj-slick-dec-5.jpg"
+  }
+}

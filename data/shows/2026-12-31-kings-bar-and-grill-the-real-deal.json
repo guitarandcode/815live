@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-31",
+  "startTime": "21:00",
+  "venue": "kings-bar-and-grill",
+  "category": "live-music",
+  "title": "New Year's Eve",
+  "artists": [
+    "the-real-deal"
+  ],
+  "checked": "2026-12-03",
+  "source": {
+    "type": "manual",
+    "kind": "artist",
+    "file": "waiting/2026-12_the-real-deal-schedule-2026-12-01.png"
+  }
+}

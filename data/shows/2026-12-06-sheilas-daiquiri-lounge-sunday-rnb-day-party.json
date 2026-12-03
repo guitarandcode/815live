@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-06",
+  "startTime": "16:00",
+  "endTime": "20:00",
+  "venue": "sheilas-daiquiri-lounge",
+  "category": "dj",
+  "title": "Sunday R&B Day Party",
+  "artists": [
+    "dj-finemindzpolo"
+  ],
+  "cover": null,
+  "checked": "2026-12-03",
+  "source": {
+    "type": "manual",
+    "kind": "venue",
+    "file": "venues/sheilas-daiquiri-lounge/2026-12_sunday-rnb-day-party-dec-6.jpg"
+  }
+}

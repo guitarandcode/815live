@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-05",
+  "startTime": "13:00",
+  "endTime": "15:00",
+  "venue": "jr-finally-art",
+  "category": "live-music",
+  "title": "Rockton Christmas Walk sing-along",
+  "artists": [
+    "magtones"
+  ],
+  "notes": "Sing-along during the Rockton Christmas Walk.",
+  "checked": "2026-12-03",
+  "source": {
+    "type": "manual",
+    "kind": "venue",
+    "file": "venues/jr-finally-art/2026-12_rockton-christmas-walk-magtones.jpg"
+  }
+}

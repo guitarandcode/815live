@@ -1,0 +1,15 @@
+{
+  "date": "2027-04-03",
+  "startTime": "20:00",
+  "venue": "kings-bar-and-grill",
+  "category": "live-music",
+  "artists": [
+    "the-real-deal"
+  ],
+  "checked": "2026-12-03",
+  "source": {
+    "type": "manual",
+    "kind": "artist",
+    "file": "waiting/2026-12_the-real-deal-schedule-2026-12-01.png"
+  }
+}

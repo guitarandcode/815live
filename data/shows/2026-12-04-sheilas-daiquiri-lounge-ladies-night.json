@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-04",
+  "startTime": "20:00",
+  "endTime": "00:00",
+  "venue": "sheilas-daiquiri-lounge",
+  "category": "dj",
+  "title": "Ladies Night Pt. 2",
+  "artists": [
+    "dj-solow-dolo"
+  ],
+  "checked": "2026-12-03",
+  "source": {
+    "type": "manual",
+    "kind": "venue",
+    "file": "venues/sheilas-daiquiri-lounge/2026-12_ladies-night-pt-2-dec-4.jpg"
+  }
+}
