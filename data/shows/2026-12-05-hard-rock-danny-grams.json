@@ -1,16 +1,17 @@
 {
   "date": "2026-12-05",
   "startTime": "18:00",
-  "endTime": "20:00",
   "venue": "hard-rock-casino-rockford",
   "category": "live-music",
   "artists": [
     "danny-grams"
   ],
-  "notes": "Acoustic, on the Café Stage.",
-  "checked": "2026-12-01",
+  "notes": "On the Hard Rock Cafe stage.",
+  "checked": "2026-12-04",
   "source": {
-    "type": "manual",
-    "file": "bands/danny-grams/2026-12_danny-grams-hard-rock-dec-5.png"
+    "type": "venue-site",
+    "url": "https://casino.hardrock.com/rockford/entertainment/upcoming-events/danny-grams",
+    "kind": "venue",
+    "uid": "hard-rock-rockford:danny-grams:2026-12-05T18:00@cafe"
   }
 }

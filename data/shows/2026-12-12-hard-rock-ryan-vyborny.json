@@ -1,16 +1,17 @@
 {
   "date": "2026-12-12",
   "startTime": "18:00",
-  "endTime": "20:00",
   "venue": "hard-rock-casino-rockford",
   "category": "live-music",
   "artists": [
     "ryan-vyborny"
   ],
   "notes": "On the Hard Rock Cafe stage.",
-  "checked": "2026-12-01",
+  "checked": "2026-12-04",
   "source": {
-    "type": "manual",
-    "file": "waiting/2026-12_hard-rock-december-cafe-stage.jpg"
+    "type": "venue-site",
+    "url": "https://casino.hardrock.com/rockford/entertainment/upcoming-events/ryan-vyborny",
+    "kind": "venue",
+    "uid": "hard-rock-rockford:ryan-vyborny:2026-12-12T18:00@cafe"
   }
 }
