@@ -3,13 +3,14 @@
   "startTime": "14:00",
   "endTime": "17:00",
   "venue": "tipsy-hog",
+  "title": "Ugly Sweater Party",
   "category": "live-music",
   "artists": [
     "chris-lewis"
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-06",
   "source": {
     "type": "manual",
-    "file": "bands/chris-lewis/2026-12_december-schedule.jpg"
+    "file": "venues/tipsy-hog/2026-12_chris-lewis-ugly-sweater-party.jpg"
   }
 }
