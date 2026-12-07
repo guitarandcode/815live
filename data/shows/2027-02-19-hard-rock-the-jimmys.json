@@ -1,0 +1,16 @@
+{
+  "date": "2027-02-19",
+  "startTime": "21:00",
+  "endTime": "23:45",
+  "venue": "hard-rock-casino-rockford",
+  "category": "live-music",
+  "artists": [
+    "the-jimmys"
+  ],
+  "checked": "2026-12-07",
+  "source": {
+    "type": "manual",
+    "kind": "artist",
+    "file": "bands/the-jimmys/2027-02_hard-rock-feb-19-event.jpg"
+  }
+}

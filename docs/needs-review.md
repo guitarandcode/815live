@@ -1060,3 +1060,16 @@ it repeats, a Sunday rule. In `waiting/` as
   (Resolved 2026-12-07: the band's own post, 2026-12-06 inbox, says
   "Beloit, Wisconsin ... Grand Avenue Pub, 132 W Grand Ave", 8 PM. Published;
   both files now in `bands/austin-karr-and-the-rock-river-revival-band/`.)
+
+## PAINS and friends at Down Home Trading Post (Durand), Sat Dec 12: third act
+
+- The venue's own Facebook event (7-10 PM, 406 N Center St, Durand) has a
+  flyer naming PAINS and Shouldered, plus a third act in handwritten script
+  that reads something like "Love Blaster" / "Loveblaster"; I can't read it
+  for sure. Published as "PAINS and friends" with `pains` and `shouldered`,
+  `lineupPartial: true`. Once the third name is confirmed, add the artist,
+  drop `lineupPartial` if the bill is complete, and move the file to
+  `venues/down-home-trading-post/` (update `source.file`). Also new: venue
+  `down-home-trading-post` (Census address match; no website or socials
+  added). In `waiting/` as
+  `2026-12_pains-and-friends-down-home-trading-post-dec-12.jpg`.

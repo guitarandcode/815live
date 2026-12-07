@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-12",
+  "startTime": "19:00",
+  "endTime": "22:00",
+  "venue": "down-home-trading-post",
+  "category": "live-music",
+  "title": "PAINS and friends",
+  "artists": [
+    "pains",
+    "shouldered"
+  ],
+  "lineupPartial": true,
+  "checked": "2026-12-07",
+  "source": {
+    "type": "manual",
+    "kind": "venue",
+    "file": "waiting/2026-12_pains-and-friends-down-home-trading-post-dec-12.jpg"
+  }
+}

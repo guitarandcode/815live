@@ -2058,3 +2058,21 @@ converted to Chicago (GMT-6); weekdays checked against 2026/2027.
   (post says free, so `cover: null`).
 - **Not a show:** the cropped neighbouring post in the Fozzy's screenshot
   (a rental ad); part of the same file, nothing else to do.
+
+## Inbox run (scheduled, 2026-12-07, afternoon)
+
+- **Published:** Marques Morel at The Music Box, Fri Dec 11, 8 PM (venue's
+  event said "Friday at 8 PM", screenshot taken Mon Dec 7, so Dec 11;
+  tickets on the venue site, cover unknown); Long-Shot at Mary's Place,
+  Sat Dec 12, 8 PM, free (venue post "this Saturday", posted Mon Dec 7);
+  The Jimmys at Hard Rock Casino Rockford, Fri Feb 19, 2027, 9-11:45 PM
+  (band's own event; weekday checked); PAINS and friends at Down Home
+  Trading Post, Durand, Sat Dec 12, 7-10 PM (new venue, Census match; third
+  act unreadable, see needs-review).
+- **Re-checked:** The Mystery Dates at Grand Avenue Pub, Fri Dec 18 (event
+  says 8:01 PM; kept 20:00); The Real Deal at Hard Rock, Dec 18 (another
+  copy of the band's event, filed beside the first; already checked today).
+- **Past:** Murphy's DJ Shine, Fri Dec 4; filed under the venue, nothing
+  listed.
+- **Skipped (out of area):** Zazzle Band NYE at The Bohemian Lounge, Ottawa.
+- **Not a show:** cropped neighbouring post in the Mary's Place screenshot.

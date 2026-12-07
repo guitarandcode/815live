@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-11",
+  "startTime": "20:00",
+  "venue": "the-music-box",
+  "category": "live-music",
+  "artists": [
+    "marques-morel"
+  ],
+  "ticketUrl": "https://themusicboxrockford.com/",
+  "checked": "2026-12-07",
+  "source": {
+    "type": "manual",
+    "url": "https://themusicboxrockford.com/",
+    "kind": "venue",
+    "file": "venues/the-music-box/2026-12_marques-morel-dec-11-event.jpg"
+  }
+}
