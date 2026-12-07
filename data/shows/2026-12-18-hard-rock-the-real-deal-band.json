@@ -8,9 +8,10 @@
     "the-real-deal"
   ],
   "notes": "On the Hard Rock Cafe stage.",
-  "checked": "2026-12-03",
+  "checked": "2026-12-07",
   "source": {
     "type": "manual",
-    "file": "waiting/2026-12_hard-rock-december-cafe-stage.jpg"
+    "kind": "artist",
+    "file": "bands/the-real-deal/2026-12_hard-rock-cafe-stage-dec-18-event.jpg"
   }
 }

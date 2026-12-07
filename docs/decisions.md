@@ -2044,3 +2044,17 @@ converted to Chicago (GMT-6); weekdays checked against 2026/2027.
   Idle Hour, Mount Morris (area call); Buchanan St Pub anniversary party Dec 5
   (now names a DJ; still a private celebration); Hometown Holiday (still no
   times); another copy of Best Dam Bar's December graphic (karaoke time).
+
+## Inbox run (scheduled, 2026-12-07)
+
+- **Published:** Austin Karr & The Rock River Revival Band at Grand Avenue
+  Pub (Beloit), Fri Jan 22, 2027, 8-11 PM. The band's new post gives the
+  pub's Beloit address (132 W Grand Ave), which settles the waiting item
+  (its event had said only "Rockford, IL"). Both files moved to
+  `bands/austin-karr-and-the-rock-river-revival-band/`.
+- **Re-checked, `checked` bumped:** The Real Deal at the Hard Rock Cafe
+  stage, Fri Dec 18, 9 PM-12 AM (band's own event; now its `source.file`,
+  `kind: artist`); Fozzy's Nashville Giants Music Bingo, Wed Dec 9, 7-9 PM
+  (post says free, so `cover: null`).
+- **Not a show:** the cropped neighbouring post in the Fozzy's screenshot
+  (a rental ad); part of the same file, nothing else to do.

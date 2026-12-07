@@ -996,7 +996,9 @@ Open points:
 The Cafe-stage screenshot is in `waiting/` as
 `2026-12_hard-rock-december-cafe-stage.jpg` (the Cafe-stage listings point
 there; update their `source.file` when it moves to
-`venues/hard-rock-casino-rockford/`).
+`venues/hard-rock-casino-rockford/`). Exception since 2026-12-07: The Real
+Deal Dec 18 now points to the band's own event screenshot in
+`bands/the-real-deal/`.
 
 ## Sunset Strip at Grand Avenue Pub, Sat Dec 19: 8 PM or 8:30 PM?
 
@@ -1055,3 +1057,6 @@ it repeats, a Sunday rule. In `waiting/` as
   Beloit pub, publish as `live-music` at `grand-avenue-pub` with
   `austin-karr-and-the-rock-river-revival-band`. In `waiting/` as
   `2027-01_grand-avenue-pub-austin-karr-jan-22.png`.
+  (Resolved 2026-12-07: the band's own post, 2026-12-06 inbox, says
+  "Beloit, Wisconsin ... Grand Avenue Pub, 132 W Grand Ave", 8 PM. Published;
+  both files now in `bands/austin-karr-and-the-rock-river-revival-band/`.)

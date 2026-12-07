@@ -1,0 +1,16 @@
+{
+  "date": "2027-01-22",
+  "startTime": "20:00",
+  "endTime": "23:00",
+  "venue": "grand-avenue-pub",
+  "category": "live-music",
+  "artists": [
+    "austin-karr-and-the-rock-river-revival-band"
+  ],
+  "checked": "2026-12-07",
+  "source": {
+    "type": "manual",
+    "kind": "artist",
+    "file": "bands/austin-karr-and-the-rock-river-revival-band/2027-01_grand-avenue-pub-jan-22.jpg"
+  }
+}

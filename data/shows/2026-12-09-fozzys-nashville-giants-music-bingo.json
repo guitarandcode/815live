@@ -6,7 +6,8 @@
   "category": "bingo",
   "title": "Nashville Giants Music Bingo",
   "artists": [],
-  "checked": "2026-11-28",
+  "cover": null,
+  "checked": "2026-12-07",
   "source": {
     "type": "manual",
     "file": "venues/fozzys-bar-and-grill/2026-12_nashville-giants-music-bingo.png"
