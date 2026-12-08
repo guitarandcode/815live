@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-12",
+  "startTime": "20:00",
+  "endTime": "23:59",
+  "venue": "grand-avenue-pub",
+  "category": "live-music",
+  "artists": [
+    "date-night"
+  ],
+  "checked": "2026-12-08",
+  "source": {
+    "type": "manual",
+    "kind": "artist",
+    "file": "venues/grand-avenue-pub/2026-12_date-night-dec-12-event.png"
+  }
+}

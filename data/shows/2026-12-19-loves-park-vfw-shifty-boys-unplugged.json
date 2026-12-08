@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-19",
+  "startTime": "18:00",
+  "endTime": "21:00",
+  "venue": "loves-park-vfw-post-9759",
+  "category": "live-music",
+  "title": "Christmas Celebration",
+  "artists": [
+    "shifty-boys-unplugged"
+  ],
+  "checked": "2026-12-08",
+  "source": {
+    "type": "manual",
+    "kind": "artist",
+    "file": "venues/loves-park-vfw-post-9759/2026-12_shifty-boys-unplugged-dec-19.png"
+  }
+}

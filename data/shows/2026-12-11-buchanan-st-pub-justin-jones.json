@@ -8,9 +8,10 @@
     "justin-jones"
   ],
   "notes": "Acoustic.",
-  "checked": "2026-11-29",
+  "checked": "2026-12-08",
   "source": {
     "type": "manual",
-    "file": "waiting/2026-12_buchanan-st-pub-december-lineup.png"
+    "kind": "venue",
+    "file": "venues/buchanan-st-pub/2026-12_justin-jones-dec-11.png"
   }
 }

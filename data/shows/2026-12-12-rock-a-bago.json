@@ -1,15 +1,17 @@
 {
   "date": "2026-12-12",
   "startTime": "20:00",
+  "endTime": "23:00",
   "venue": "rock-a-bago",
   "category": "live-music",
   "artists": [
     "wait-what"
   ],
   "notes": "Solo set.",
-  "checked": "2026-10-26",
+  "checked": "2026-12-08",
   "source": {
     "type": "manual",
-    "file": "venues/rock-a-bago/2026-11_facebook-events.txt"
+    "kind": "artist",
+    "file": "venues/rock-a-bago/2026-12_wait-what-solo-dec-12-event.png"
   }
 }

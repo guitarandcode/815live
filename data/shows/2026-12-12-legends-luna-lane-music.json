@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-12",
+  "startTime": "19:00",
+  "endTime": "22:00",
+  "venue": "legends-bar-and-grill",
+  "category": "live-music",
+  "artists": [
+    "luna-lane-music"
+  ],
+  "checked": "2026-12-08",
+  "source": {
+    "type": "manual",
+    "kind": "artist",
+    "file": "venues/legends-bar-and-grill/2026-12_luna-lane-music-dec-12-event.png"
+  }
+}

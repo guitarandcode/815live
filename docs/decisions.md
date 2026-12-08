@@ -2089,3 +2089,41 @@ converted to Chicago (GMT-6); weekdays checked against 2026/2027.
   read "6:30 and 9 PM". No hashtags, tags, emojis, em-dashes or notes; "at",
   never "@" outside venue names. Venues missing `address` are printed in the
   terminal, never placeholders. Archived like the other `tonight-*` files.
+
+## Inbox run (scheduled, 2026-12-08)
+
+31 files.
+- **Published:** Legends Bar and Grill karaoke, Fri Dec 11, 8 PM–12 (host
+  company left out); Luna Lane Music at Legends, Sat Dec 12, 7–10 PM (new
+  artist); District: Ladies Night Winter Bash Edition, Fri Dec 11, 9 PM, DJ
+  Tydal Wave (ladies free before 10:30 in notes, cover otherwise unknown);
+  Juke Me Thru the Floor Vol. 3, Sat Dec 12, doors 9 PM, DJ Tydal Wave and DJ
+  Nunu; Los Razos, Nivel XV and Los 3 Aces, Sun Dec 13, doors 4 PM (listed at
+  doors like the Nov 8 show; the post's text says "Nivel X", the flyer "Nivel
+  XV", so the existing `nivel-xv`; tickets on BoletosGo); Hang Ten at
+  Rock-A-Bago Hall, Fri Dec 11, 8 PM–12 (the hall's undated "This Friday live
+  music" graphic filed beside it); Date Night at Grand Avenue Pub, Sat Dec 12,
+  8 PM–12 (the band's event settles the December-calendar question); The
+  Shifty Boys Unplugged at Loves Park VFW Post 9759, Sat Dec 19, 6–9 PM (new
+  venue: 2018 Windsor Rd from VFW directory and tax-filing listings, Census
+  match); Harlan Jefferson at Sheila's Daiquiri Lounge, Sat Dec 19, 9–11 PM
+  (venue flyer; live painter left out as on Nov 21); Next Stop Comedy at Pig
+  Minds Brewing, Sat Dec 26, 7 PM, doors 6; Buster's Music Bingo, Tue Dec 8,
+  7 PM, free (weekly question in needs-review).
+- **Re-checked, `checked` bumped:** Whiskey's Toys for Tots Dec 12 (another
+  copy of the earlier flyer, still Gilded Cages; the unreadable pink logo
+  looks like "Lola Elk" but isn't certain, so not added); Perry Weber/Loper
+  blues Dec 10 (spelling question in needs-review); Nauti-Nauti Dec 11 and
+  the Thursday bingo/Sunday meat raffle left out as before; Tipsy Hog Chris
+  Lewis Dec 12; Justin Jones Dec 11 (now points at the pub's own post) and DJ
+  Turn 1 Dec 18 at Buchanan; Boom Boom Room NYE; District Hideaway rule
+  (event says no cover, so `cover: null`); Marques Morel Dec 11; Wait, What?
+  solo at Rock-A-Bago Dec 12 (end time 11 PM added; now points at the event);
+  Fozzy's VJ Eddiemix Dec 11; Mystery Dates Dec 18.
+- **Skipped (out of area):** Tim Logsdon solo at Fatty's Pub and Grille,
+  DeKalb, Dec 11; KaBoom Acoustic Tunes at Mort's Pub, LaSalle, Dec 11.
+- **Not a show:** Loves Park VFW canteen-hours graphic.
+- **Waiting:** Tipsy's Tavern DJ Graves Dec 18 (no address); District Wet
+  Wednesday undated flyer (weekly?); Buster's Music Bingo (weekly?); Perry
+  Weber/Loper spelling; a second Buchanan lineup graphic (adds an NYE party
+  with no entertainment named).

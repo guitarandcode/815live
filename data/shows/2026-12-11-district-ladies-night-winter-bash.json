@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-11",
+  "startTime": "21:00",
+  "venue": "district",
+  "category": "dj",
+  "title": "Ladies Night: Winter Bash Edition",
+  "artists": [
+    "dj-tydal-wave"
+  ],
+  "notes": "21+. Ladies free before 10:30 PM.",
+  "checked": "2026-12-08",
+  "source": {
+    "type": "manual",
+    "kind": "venue",
+    "file": "venues/district/2026-12_ladies-night-winter-bash-dec-11.jpeg"
+  }
+}

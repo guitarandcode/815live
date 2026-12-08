@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-13",
+  "startTime": "16:00",
+  "venue": "district",
+  "category": "live-music",
+  "artists": [
+    "los-razos",
+    "nivel-xv",
+    "los-3-aces"
+  ],
+  "ticketUrl": "https://www.boletosgo.com/",
+  "notes": "Doors 4 PM; set times not posted.",
+  "checked": "2026-12-08",
+  "source": {
+    "type": "manual",
+    "url": "https://districtdowntown.com/",
+    "kind": "venue",
+    "file": "venues/district/2026-12_los-razos-nivel-xv-los-3-aces-dec-13-post.png"
+  }
+}

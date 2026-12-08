@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-11",
+  "startTime": "20:00",
+  "endTime": "23:59",
+  "venue": "rock-a-bago",
+  "category": "live-music",
+  "artists": [
+    "hang-ten"
+  ],
+  "checked": "2026-12-08",
+  "source": {
+    "type": "manual",
+    "kind": "venue",
+    "file": "venues/rock-a-bago/2026-12_hang-ten-dec-11-event.png"
+  }
+}

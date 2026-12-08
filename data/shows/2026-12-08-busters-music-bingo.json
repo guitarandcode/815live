@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-08",
+  "startTime": "19:00",
+  "venue": "busters-bar-and-grill",
+  "category": "bingo",
+  "title": "Music Bingo",
+  "cover": null,
+  "checked": "2026-12-08",
+  "source": {
+    "type": "manual",
+    "kind": "venue",
+    "file": "waiting/2026-12_busters-music-bingo-dec-8.png"
+  }
+}

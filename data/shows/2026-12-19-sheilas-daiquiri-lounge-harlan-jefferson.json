@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-19",
+  "startTime": "21:00",
+  "endTime": "23:00",
+  "venue": "sheilas-daiquiri-lounge",
+  "category": "live-music",
+  "artists": [
+    "harlan-jefferson"
+  ],
+  "checked": "2026-12-08",
+  "source": {
+    "type": "manual",
+    "url": "https://www.sheilasdaiquirilounge.com/",
+    "kind": "venue",
+    "file": "venues/sheilas-daiquiri-lounge/2026-12_harlan-jefferson-dec-19.png"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-12",
+  "startTime": "21:00",
+  "venue": "district",
+  "category": "dj",
+  "title": "Juke Me Thru the Floor Vol. 3",
+  "artists": [
+    "dj-tydal-wave",
+    "dj-nunu"
+  ],
+  "notes": "Doors 9 PM. 21+.",
+  "checked": "2026-12-08",
+  "source": {
+    "type": "manual",
+    "kind": "venue",
+    "file": "venues/district/2026-12_juke-me-thru-the-floor-vol-3-event.png"
+  }
+}

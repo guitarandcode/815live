@@ -908,6 +908,15 @@ In `waiting/` as `2026-12_buchanan-st-pub-december-lineup.png`. The two
 published listings point there; update their `source.file` when it moves to
 `venues/buchanan-st-pub/`.
 
+Update 2026-12-08: a newer "Upcoming Events" graphic from the pub (in
+`waiting/` as `2026-12_buchanan-st-pub-december-lineup-2.png`) repeats
+Justin Jones Dec 11 and DJ Turn 1 Dec 18 (re-checked; Justin Jones now
+points at the pub's own Dec 11 post in `venues/buchanan-st-pub/`) and
+"Bad Santa: Unclaimed Freight Christmas Party" Dec 25, 7 PM (still open, as
+above). New on it: **Thu Dec 31, "New Year's Eve Party", 8 PM**, no
+entertainment named. Not published; publish if music or another listed
+kind of night is named.
+
 ## The Rat Pack Review, New Year's Eve at "The Lombardi Club": weekday and venue
 
 A flyer shared in Rockford's Local Music Scene (marked "AI content" by
@@ -931,7 +940,9 @@ Dec 1 sits under Tuesday, so the year checks out) is published except:
 
 - **Sat Dec 12, "DATE NIGHT 8pm"**: could be a band called Date Night or a
   couples' night. If it's a band, publish as `live-music` at 8 PM (new
-  artist `date-night`).
+  artist `date-night`). (Resolved 2026-12-08: the Facebook event is by the
+  band Date Night, Sat Dec 12, 8 PM–12 AM, and the pub's weekend post shows
+  the band's photo. Published as `live-music` with new artist `date-night`.)
 - **Wed Dec 16, "BMHS Highschool & Middle School Jazz Band"**: no time.
   Publish as `live-music` once there's a start time (new artist, e.g.
   `bmhs-jazz-band`; BMHS is presumably Beloit Memorial High School).
@@ -1073,3 +1084,37 @@ it repeats, a Sunday rule. In `waiting/` as
   `down-home-trading-post` (Census address match; no website or socials
   added). In `waiting/` as
   `2026-12_pains-and-friends-down-home-trading-post-dec-12.jpg`.
+
+## Inbox 2026-12-08 (scheduled): held items
+
+- **Grand Avenue Pub blues, Thu Dec 10: name spellings.** Our listing
+  (`data/shows/2026-12-10-grand-avenue-pub-blues-perry-webber.json`, from
+  the pub's December calendar) uses artists `perry-webber` ("Perry Webber")
+  and `looper-lucas` ("Looper" Lucas). The pub's own "Live Blues Show" flyer
+  spells them "Perry Weber and Loper"; the pub's weekend post says "Perry
+  Weber & Looper". Date and 7 PM match (re-checked). Nothing renamed. If
+  "Perry Weber" is right, change the artist's `name` (keep the slug, or
+  rename and update the listing); same for "Loper"/"Looper". In `waiting/`
+  as `2026-12_grand-avenue-pub-perry-weber-loper-dec-10.jpg`.
+- **Tipsy's Tavern: Ugly Christmas Sweater Party with DJ Graves, Fri
+  Dec 18, 9 PM.** Flyer: party 9 PM, DJ Graves from 9 PM (a seltzer tasting
+  left out); Dec 18, 2026 is a Friday. No town or address on it, and we have
+  no venue record (same gap as its Halloween and Nov 28 parties; not the
+  Tipsy Hog in Oregon). A web search found no Tipsy's Tavern in the area
+  (only "Tipsy" in Dixon, out of area). If it's in the 815 area, publish as
+  `dj` with a new venue (confirmed address, Census coordinates) and new
+  artist `dj-graves`. In `waiting/` as `2026-12_tipsys-tavern-dj-graves-dec-18.jpg`.
+- **District "Wet Wednesday": weekly?** An undated flyer ("Make your
+  Wednesdays a little wetter", doors 9 PM, DJ Tydal Wave, "Finish the
+  Lyrics") like the one behind the Wed Dec 2 one-off. No date, so nothing
+  published. If it's every Wednesday, add a `dj` Wednesday rule at 21:00
+  with `dj-tydal-wave` noted (district, kind `venue`). In `waiting/` as
+  `2026-12_district-wet-wednesday-undated.jpeg`.
+- **Buster's Bar & Grill Music Bingo: weekly?** The bar's post ("Tuesday
+  nights just got a whole lot more fun", "12/8, starting at 7 PM", no
+  purchase necessary) is published for Tue Dec 8 only
+  (`data/shows/2026-12-08-busters-music-bingo.json`, `bingo`, free; host
+  name left out). If it's every Tuesday, replace it with a Tuesday `bingo`
+  rule at 19:00. In `waiting/` as `2026-12_busters-music-bingo-dec-8.png`;
+  update the listing's `source.file` when it moves to
+  `venues/busters-bar-and-grill/`.

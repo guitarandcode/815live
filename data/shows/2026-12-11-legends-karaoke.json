@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-11",
+  "startTime": "20:00",
+  "endTime": "23:59",
+  "venue": "legends-bar-and-grill",
+  "category": "karaoke",
+  "title": "Karaoke",
+  "checked": "2026-12-08",
+  "source": {
+    "type": "manual",
+    "file": "venues/legends-bar-and-grill/2026-12_karaoke-dec-11.jpg"
+  }
+}

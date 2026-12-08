@@ -5,8 +5,9 @@
   "weekday": "thursday",
   "startTime": "21:30",
   "host": "DJ Nunu",
+  "cover": null,
   "notes": "Doors 9:30 PM.",
-  "checked": "2026-12-03",
+  "checked": "2026-12-08",
   "source": {
     "type": "manual",
     "url": "https://districtdowntown.com/",
