@@ -10,7 +10,8 @@
 // stays out of the top and bottom 250 px), the Instagram caption
 // social/tonight-YYYY-MM-DD-instagram.txt, the Facebook caption -fb.txt, the
 // image-tag list -tags.txt and the Facebook venues to tag by hand
-// -fb-tag-by-hand.txt, then reports venues missing social handles.
+// -fb-tag-by-hand.txt and the Facebook group post -rockford-group.txt
+// (group-post.mjs), then reports venues missing social handles or addresses.
 // Busy nights first switch to a tighter layout, then spill onto more images:
 // -1.png, -2.png and -story-1.png, -story-2.png, each marked "1 of 2" (post the
 // feed ones together as one album). reel.mjs reads only the feed images.
@@ -37,6 +38,7 @@ import { join } from 'node:path';
 import { CATEGORIES, CATEGORY_LABEL, isMusic } from '../../src/lib/categories.ts';
 import { titleBesideNames } from '../../src/lib/names.ts';
 import { nightOf } from '../../src/lib/shows.ts';
+import { groupPost } from './group-post.mjs';
 import { mergeSlots, slotTimes } from './lineup.mjs';
 import { C, FOOTER_H, footer, h, measure, render, tape, wordmark } from './lib.mjs';
 import { IG_CAP, fbPage, handleStatus, igHandle, noEmDash, planTags } from './venue-tags.mjs';
@@ -480,6 +482,14 @@ write(join(OUT, `tonight-${date}-instagram.txt`), igLines);
 write(join(OUT, `tonight-${date}-fb.txt`), fbLines);
 write(join(OUT, `tonight-${date}-tags.txt`), plan.imageTags.map((h) => `@${igHandle(venues[h])}`));
 write(join(OUT, `tonight-${date}-fb-tag-by-hand.txt`), fbTagLines);
+// The "What's Happening in Rockford IL?" group post: the -fb.txt lineup (tonight,
+// then the coming-up rows), every line with its venue's address and town.
+const groupRows = [...captionRows, ...weekShown];
+const group = groupPost(groupRows, venues, {
+  tonightOnly: !weekShown.length,
+  musicOnly: groupRows.every((e) => isMusic(e.category)),
+});
+write(join(OUT, `tonight-${date}-rockford-group.txt`), group.lines);
 write(join(OUT, `tonight-${date}-notes.txt`), noteLines);
 if (noteLines.length) console.log(noteLines.join('\n  '));
 if (plan.imageTags.length > IG_CAP) console.log(`note: ${plan.imageTags.length} image tags; Instagram allows ${IG_CAP} per image, so split them across the album`);
@@ -487,4 +497,6 @@ if (plan.imageTags.length > IG_CAP) console.log(`note: ${plan.imageTags.length} 
 // Report: tonight's venues with missing or unverified handles.
 const todo = plan.needsWork.map((s) => handleStatus(s, venues[s])).filter(Boolean);
 console.log(`venue tags: ${IG_CAP - repeatsLeft} Instagram mentions in caption (${plan.igTagged.size} venues), ${plan.imageTags.length} image tags, ${plan.fbTop.length} Facebook to tag by hand`);
+if (group.missingAddress.length)
+  console.log(`venues with no street address (left off the group post; add "address" in data/venues):\n${group.missingAddress.map((s) => `  - ${venues[s].name} (data/venues/${s}.json)`).join('\n')}`);
 if (todo.length) console.log(`venues to fill in (npm run social:handles for all):\n${todo.map((t) => `  - ${t}`).join('\n')}`);

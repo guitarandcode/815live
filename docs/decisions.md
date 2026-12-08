@@ -2076,3 +2076,16 @@ converted to Chicago (GMT-6); weekdays checked against 2026/2027.
   listed.
 - **Skipped (out of area):** Zazzle Band NYE at The Bohemian Lounge, Ottawa.
 - **Not a show:** cropped neighbouring post in the Mary's Place screenshot.
+
+## 2026-12-08: Facebook group post (rockford-group.txt)
+
+- `social:tonight` writes a fourth post file,
+  `tonight-DATE-rockford-group.txt` (`scripts/social/group-post.mjs`), for
+  the Facebook group "What's Happening in Rockford IL?", posted by the user
+  from their own profile. The group declines posts unless every event's
+  location is typed in the text, so each line is
+  `Wed 12/9, 6 PM: Act at Venue, street address, Town` (town always, even
+  Rockford; ", WI" etc. out of state). Same rows as `-fb.txt`; double slots
+  read "6:30 and 9 PM". No hashtags, tags, emojis, em-dashes or notes; "at",
+  never "@" outside venue names. Venues missing `address` are printed in the
+  terminal, never placeholders. Archived like the other `tonight-*` files.

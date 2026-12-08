@@ -267,6 +267,12 @@ ready to paste: Next to them, all ready to paste:
   ones that didn't fit in the caption first.
 - `tonight-YYYY-MM-DD-fb-tag-by-hand.txt`: the top 5 venues to tag by hand on
   Facebook (`social.fb_verified`), with their page URLs.
+- `tonight-YYYY-MM-DD-rockford-group.txt`: the post for the Facebook group
+  "What's Happening in Rockford IL?" (posted from a personal profile). Same
+  lineup as the `-fb.txt` caption, one line per event with day/date, time,
+  act, venue, street address and town (state too when not Illinois), then
+  "Full list: 815live.com". The group declines posts without typed
+  locations; venues with no `address` are listed in the terminal.
 
 - `tonight-YYYY-MM-DD-notes.txt`: notes for you, not for posting: artist
   Facebook Pages worth tagging (also printed to the terminal).

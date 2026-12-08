@@ -16,17 +16,19 @@ test('social:archive moves only past-dated tonight files into archive/YYYY-MM', 
     'cover.png',
     'tonight-2026-10-31-2.png',
     'tonight-2026-10-31-fb.txt',
+    'tonight-2026-10-31-rockford-group.txt',
     'tonight-2026-11-03.mp4',
     'tonight-2026-11-04.png',
     'tonight-2026-11-05.txt',
     'notes.txt',
   ]);
   const { moved, skipped } = archiveSocial(dir, '2026-11-04');
-  assert.equal(moved.length, 3);
+  assert.equal(moved.length, 4);
   assert.deepEqual(skipped, []);
   assert.deepEqual(readdirSync(join(dir, 'archive', '2026-10')).sort(), [
     'tonight-2026-10-31-2.png',
     'tonight-2026-10-31-fb.txt',
+    'tonight-2026-10-31-rockford-group.txt',
   ]);
   assert.deepEqual(readdirSync(join(dir, 'archive', '2026-11')), ['tonight-2026-11-03.mp4']);
   assert.deepEqual(readdirSync(dir).sort(), [
