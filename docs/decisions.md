@@ -2139,5 +2139,7 @@ converted to Chicago (GMT-6); weekdays checked against 2026/2027.
   and Sunday specials left out as before). The listings still point at the
   `waiting/` copy.
 - **Skipped (out of area):** Wait, What? at Scorched Earth Brewing Company
-  (Algonquin, IL), Fri Dec 11, 7 PM.
+  (Algonquin, IL), Fri Dec 11, 7 PM; KaBoom Acoustic Tunes at Mort's Pub,
+  LaSalle, Fri Dec 11, 7 PM (later run; a second post of the one skipped
+  Dec 8).
 - **Waiting:** "Jam Session At The Warehouse", Sat Dec 12 (no location).
