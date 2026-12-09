@@ -2127,3 +2127,17 @@ converted to Chicago (GMT-6); weekdays checked against 2026/2027.
   Wednesday undated flyer (weekly?); Buster's Music Bingo (weekly?); Perry
   Weber/Loper spelling; a second Buchanan lineup graphic (adds an NYE party
   with no entertainment named).
+
+## Inbox run (scheduled, 2026-12-09)
+
+- **Published:** Long-Shot Unplugged at Abreo, Wed Dec 23, 6–8 PM, free
+  (the band's email to shows@; the Facebook share link in it is stored as
+  `source.url`, not fetched; "reservations recommended" left out).
+- **Re-checked, `checked` bumped:** Grand Avenue Pub Dec 10, 11, 17, 19 and
+  26 listings, from a repost of the pub's December calendar (same as the
+  copy in `waiting/`; Dec 31 is cropped off, so not bumped; Thursday bingo
+  and Sunday specials left out as before). The listings still point at the
+  `waiting/` copy.
+- **Skipped (out of area):** Wait, What? at Scorched Earth Brewing Company
+  (Algonquin, IL), Fri Dec 11, 7 PM.
+- **Waiting:** "Jam Session At The Warehouse", Sat Dec 12 (no location).

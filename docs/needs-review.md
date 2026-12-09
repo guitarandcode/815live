@@ -1118,3 +1118,19 @@ it repeats, a Sunday rule. In `waiting/` as
   rule at 19:00. In `waiting/` as `2026-12_busters-music-bingo-dec-8.png`;
   update the listing's `source.file` when it moves to
   `venues/busters-bar-and-grill/`.
+
+## Inbox 2026-12-09 (scheduled): held items
+
+- **"Jam Session At The Warehouse", Sat Dec 12, 8–11 PM.** A public
+  Facebook event (shown in GMT as Dec 13, 2–5 AM, which is Sat Dec 12,
+  8–11 PM Chicago) with a band-on-stage photo. The screenshot shows no
+  address or town, and we have no venue called "The Warehouse". Not
+  published. If it's in the 815 area, publish as a jam night (`open-mic`
+  if it's an open jam for musicians, else `live-music`) with a new venue
+  (confirmed address, Census coordinates). In `waiting/` as
+  `2026-12_jam-session-at-the-warehouse-dec-12.jpg`.
+- **Grand Avenue Pub, Wed Dec 16, BMHS jazz band: still no time.** A
+  repost of the pub's December calendar (filed as
+  `venues/grand-avenue-pub/2026-12_december-calendar-repost.jpg`) matches
+  the copy in `waiting/` and still gives no time for Dec 16; see the
+  December-calendar item above.

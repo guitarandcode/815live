@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-23",
+  "startTime": "18:00",
+  "endTime": "20:00",
+  "venue": "abreo",
+  "category": "live-music",
+  "title": "Long-Shot Unplugged",
+  "artists": [
+    "long-shot"
+  ],
+  "cover": null,
+  "checked": "2026-12-09",
+  "source": {
+    "type": "manual",
+    "url": "https://www.facebook.com/share/1N4iosfbuf/",
+    "kind": "artist",
+    "file": "bands/long-shot/2026-12_long-shot-unplugged-abreo-dec-23.jpg"
+  }
+}
