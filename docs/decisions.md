@@ -2143,3 +2143,17 @@ converted to Chicago (GMT-6); weekdays checked against 2026/2027.
   LaSalle, Fri Dec 11, 7 PM (later run; a second post of the one skipped
   Dec 8).
 - **Waiting:** "Jam Session At The Warehouse", Sat Dec 12 (no location).
+
+## Inbox run (2026-12-10, user session)
+
+- **Shattered Bar's revised December flyer** (posted Dec 9) replaces the one
+  saved Nov 1. Changed: Fri Dec 11 is now Cal Stage (was Ashton Creek Band);
+  Sat Dec 12 is now DJ Turn 1 with no time (was Cal Stage; listing removed,
+  see needs-review); NYE is now The Spins & Stereotype at 7 PM (was
+  Stereotype at 8). New artist `the-spins`. Re-checked: Dec 18, 19, 26 and
+  the Thursday open mic & karaoke (the flyer gives no time for Dec 26 or
+  Thursdays; 9 PM and 8 PM kept from earlier posts). Dec 4 and 5 are past.
+- **Published:** karaoke at Sea Pub, Fri Dec 11, 9:30 PM–1:30 AM, free (email
+  to shows@ with flyer). New venue `sea-pub`, 7307 N Alpine Rd, Loves Park
+  61111: address from the flyer, Census match 42.32737, -89.02831; formerly
+  Casey's Pub, which closed. Host name left out.

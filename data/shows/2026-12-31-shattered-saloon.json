@@ -1,15 +1,16 @@
 {
   "date": "2026-12-31",
-  "startTime": "20:00",
+  "startTime": "19:00",
   "venue": "shattered-saloon",
   "category": "live-music",
   "title": "New Year's Eve",
   "artists": [
+    "the-spins",
     "stereotype"
   ],
-  "checked": "2026-11-01",
+  "checked": "2026-12-10",
   "source": {
     "type": "manual",
-    "file": "venues/shattered-saloon/2026-12_december-live-music.jpg"
+    "file": "waiting/2026-12_shattered-december-live-music-v2.jpg"
   }
 }

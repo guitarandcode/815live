@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-11",
+  "startTime": "21:30",
+  "endTime": "01:30",
+  "venue": "sea-pub",
+  "category": "karaoke",
+  "title": "Karaoke",
+  "cover": null,
+  "checked": "2026-12-10",
+  "source": {
+    "type": "manual",
+    "file": "waiting/2026-12_sea-pub-karaoke-dec-11.png"
+  }
+}
