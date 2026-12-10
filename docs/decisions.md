@@ -2168,3 +2168,16 @@ converted to Chicago (GMT-6); weekdays checked against 2026/2027.
   Census 42.31131, -89.05765), and `navy-club-of-rockford`, 2324 Charles St,
   Rockford 61104 (a state representative's press release and the veterans
   directory; Census 42.26064, -89.05883). Host name left out.
+
+## Inbox run (scheduled, 2026-12-10, evening)
+
+One screenshot: Shattered Bar's own "Events This Week" graphic (posted Dec 9),
+filed as `venues/shattered-saloon/2026-12_events-this-week-dec-9-12.png`.
+Four items, weekdays all match 2026; nothing new to list.
+
+- **Re-confirmed (`checked` was already today):** Thu Dec 10 at 8 PM (the
+  graphic says only "Karaoke"; the Thursday rule stays `open-mic`, settled
+  2026-10-28); Cal Stage Band Fri Dec 11, 8 PM; DJ Turn 1 Sat Dec 12, 8 PM.
+  The bar now states the DJ Turn 1 time itself, so that listing's
+  `source.file` points at this graphic.
+- **Past:** Christmas Trivia, Wed Dec 9, 7 PM.
