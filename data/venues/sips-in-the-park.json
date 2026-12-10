@@ -1,0 +1,13 @@
+{
+  "name": "Sips in the Park",
+  "aliases": [
+    "Sips"
+  ],
+  "address": "5525 N 2nd St",
+  "city": "Loves Park",
+  "state": "IL",
+  "zip": "61111",
+  "lat": 42.31131,
+  "lng": -89.05765,
+  "description": "Loves Park bar on North Second Street."
+}

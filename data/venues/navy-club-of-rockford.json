@@ -1,0 +1,14 @@
+{
+  "name": "Navy Club of Rockford",
+  "aliases": [
+    "Navy Club Ship 1",
+    "Rockford Navy Club Ship #1"
+  ],
+  "address": "2324 Charles St",
+  "city": "Rockford",
+  "state": "IL",
+  "zip": "61104",
+  "lat": 42.26064,
+  "lng": -89.05883,
+  "description": "Veterans' club on Charles Street in Rockford."
+}

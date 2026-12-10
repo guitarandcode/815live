@@ -2159,5 +2159,12 @@ converted to Chicago (GMT-6); weekdays checked against 2026/2027.
   Casey's Pub, which closed. Host name left out.
 - **Sea Pub karaoke is every 2nd and 4th Friday** (flyer). Rules are weekly
   only, so it's dated listings, added through January at the user's request:
-  Dec 11, Dec 25, Jan 8, Jan 22. Dec 25 is Christmas and follows the
-  flyer's pattern; the bar hasn't confirmed it's on.
+  Dec 11, Jan 8, Jan 22. Dec 25 was listed briefly, then removed: the
+  karaoke host emailed that it's off for Christmas.
+- **Two more karaoke nights from the same host's email** (no end times
+  given): Sips in the Park, Loves Park, Thu Dec 24, 7 PM, free; Navy Club of
+  Rockford, Thu Dec 31, 8 PM, free, open to the public. New venues:
+  `sips-in-the-park`, 5525 N 2nd St, Loves Park 61111 (several directories;
+  Census 42.31131, -89.05765), and `navy-club-of-rockford`, 2324 Charles St,
+  Rockford 61104 (a state representative's press release and the veterans
+  directory; Census 42.26064, -89.05883). Host name left out.
