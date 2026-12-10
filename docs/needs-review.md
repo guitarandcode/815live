@@ -1134,23 +1134,3 @@ it repeats, a Sunday rule. In `waiting/` as
   `venues/grand-avenue-pub/2026-12_december-calendar-repost.jpg`) matches
   the copy in `waiting/` and still gives no time for Dec 16; see the
   December-calendar item above.
-
-## Inbox 2026-12-10: held items
-
-- **Shattered Bar, Sat Dec 12: DJ Turn 1, no time.** The bar's revised
-  December flyer (posted Dec 9) moves Cal Stage to Fri Dec 11 and puts DJ
-  Turn 1 on Sat Dec 12 without a start time. The old Dec 12 Cal Stage
-  listing was removed; DJ Turn 1 isn't published because a listing needs a
-  time. (His Dec 26 night there was 9 PM on the first flyer; the new one
-  drops that time too, and the Dec 26 listing keeps 9 PM.) Once the time is
-  known, add `data/shows/2026-12-12-shattered-saloon.json` (`dj`,
-  `dj-turn-1`). In `waiting/` as `2026-12_shattered-december-live-music-v2.jpg`;
-  when it moves to `venues/shattered-saloon/`, update `source.file` on the
-  Dec 11, 18 and 31 listings.
-- **Sea Pub karaoke: 2nd and 4th Fridays.** The flyer says "every 2nd and
-  4th Friday of every month". Only Fri Dec 11 (9:30 PM–1:30 AM, free) is
-  published, since our rules are weekly only. The next 4th Friday is
-  Dec 25 (Christmas); is it on? After that: Jan 8 and Jan 22, 2027. If the
-  user OKs it, add them as dated listings. In `waiting/` as
-  `2026-12_sea-pub-karaoke-dec-11.png`; update the Dec 11 listing's
-  `source.file` when it moves to `venues/sea-pub/`.

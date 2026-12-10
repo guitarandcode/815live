@@ -2148,8 +2148,8 @@ converted to Chicago (GMT-6); weekdays checked against 2026/2027.
 
 - **Shattered Bar's revised December flyer** (posted Dec 9) replaces the one
   saved Nov 1. Changed: Fri Dec 11 is now Cal Stage (was Ashton Creek Band);
-  Sat Dec 12 is now DJ Turn 1 with no time (was Cal Stage; listing removed,
-  see needs-review); NYE is now The Spins & Stereotype at 7 PM (was
+  Sat Dec 12 is now DJ Turn 1 (was Cal Stage; the flyer gives no time, 8 PM
+  is from the user); NYE is now The Spins & Stereotype at 7 PM (was
   Stereotype at 8). New artist `the-spins`. Re-checked: Dec 18, 19, 26 and
   the Thursday open mic & karaoke (the flyer gives no time for Dec 26 or
   Thursdays; 9 PM and 8 PM kept from earlier posts). Dec 4 and 5 are past.
@@ -2157,3 +2157,7 @@ converted to Chicago (GMT-6); weekdays checked against 2026/2027.
   to shows@ with flyer). New venue `sea-pub`, 7307 N Alpine Rd, Loves Park
   61111: address from the flyer, Census match 42.32737, -89.02831; formerly
   Casey's Pub, which closed. Host name left out.
+- **Sea Pub karaoke is every 2nd and 4th Friday** (flyer). Rules are weekly
+  only, so it's dated listings, added through January at the user's request:
+  Dec 11, Dec 25, Jan 8, Jan 22. Dec 25 is Christmas and follows the
+  flyer's pattern; the bar hasn't confirmed it's on.

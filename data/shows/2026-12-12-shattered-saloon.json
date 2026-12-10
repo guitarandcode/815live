@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-12",
+  "startTime": "20:00",
+  "venue": "shattered-saloon",
+  "category": "dj",
+  "artists": [
+    "dj-turn-1"
+  ],
+  "checked": "2026-12-10",
+  "source": {
+    "type": "manual",
+    "file": "venues/shattered-saloon/2026-12_december-live-music-v2.jpg"
+  }
+}

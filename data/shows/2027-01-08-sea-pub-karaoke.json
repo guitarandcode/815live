@@ -1,0 +1,14 @@
+{
+  "date": "2027-01-08",
+  "startTime": "21:30",
+  "endTime": "01:30",
+  "venue": "sea-pub",
+  "category": "karaoke",
+  "title": "Karaoke",
+  "cover": null,
+  "checked": "2026-12-10",
+  "source": {
+    "type": "manual",
+    "file": "venues/sea-pub/2026-12_karaoke-2nd-4th-fridays.png"
+  }
+}
