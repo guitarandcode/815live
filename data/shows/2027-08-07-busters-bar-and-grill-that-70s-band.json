@@ -1,0 +1,16 @@
+{
+  "date": "2027-08-07",
+  "startTime": "19:00",
+  "endTime": "23:00",
+  "venue": "busters-bar-and-grill",
+  "category": "live-music",
+  "artists": [
+    "that-70s-band"
+  ],
+  "checked": "2026-12-12",
+  "source": {
+    "type": "manual",
+    "kind": "artist",
+    "file": "waiting/2027-01_that-70s-band-2027-show-dates.jpg"
+  }
+}

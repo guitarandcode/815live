@@ -2181,3 +2181,24 @@ Four items, weekdays all match 2026; nothing new to list.
   The bar now states the DJ Turn 1 time itself, so that listing's
   `source.file` points at this graphic.
 - **Past:** Christmas Trivia, Wed Dec 9, 7 PM.
+
+## Inbox run (scheduled, 2026-12-12, afternoon)
+
+- **That 70's Band Chicagoland 2027 dates (band's own graphic).** 20 rows
+  read, weekdays checked against 2027. Published 4: Grand Avenue Pub,
+  Sat Jan 9, 8 PM–midnight (the graphic gives no town; Beloit's is the
+  only Grand Ave Pub in the area, as with The Real Deal's schedule);
+  Buster's Bar & Grill, Sat May 15 and Sat Aug 7, 7–11 PM (graphic says
+  "Busters Bar, Rockford"; our Loves Park bar has a Rockford mailing
+  area); Family Night at Life Church, Roscoe, Fri Aug 6, 6–9 PM (new
+  venue, 5910 Elevator Rd from church directory listings, Census match).
+- **Out of scope (private):** Forrest Hills Country Club Feb 28; a wedding
+  reception May 8; Boys & Girls Club fundraiser at The Standard Jun 4
+  (marked private); North Boone class reunion at Midway Village Sep 18.
+- **Out of area:** Lake Geneva May 1; Middleton May 22; Milton May 30,
+  Jul 17, Sep 12; Edgerton Jun 19, Sep 5; Jefferson Jul 1; Fontana Jul 9.
+  Nothing to move (same file as the published dates).
+- **Waiting:** Alchemy Jun 23 (which Alchemy), Beats and Eats Freeport
+  Aug 27 (venue), Hope Foundation at American Center, Rockton, Apr 10
+  (venue), and the cropped last row. The cropped neighbouring post at the
+  top of the screenshot is not a show.

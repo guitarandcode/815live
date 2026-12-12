@@ -1,0 +1,17 @@
+{
+  "date": "2027-08-06",
+  "startTime": "18:00",
+  "endTime": "21:00",
+  "venue": "life-church-roscoe",
+  "category": "live-music",
+  "title": "Family Night",
+  "artists": [
+    "that-70s-band"
+  ],
+  "checked": "2026-12-12",
+  "source": {
+    "type": "manual",
+    "kind": "artist",
+    "file": "waiting/2027-01_that-70s-band-2027-show-dates.jpg"
+  }
+}

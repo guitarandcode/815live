@@ -1134,3 +1134,26 @@ it repeats, a Sunday rule. In `waiting/` as
   `venues/grand-avenue-pub/2026-12_december-calendar-repost.jpg`) matches
   the copy in `waiting/` and still gives no time for Dec 16; see the
   December-calendar item above.
+
+## Inbox 2026-12-12 (scheduled): That 70's Band Chicagoland 2027 dates
+
+The band's "2027 Show Dates" graphic (Facebook screenshot; weekdays all
+match 2027) is in `waiting/` as `2027-01_that-70s-band-2027-show-dates.jpg`.
+Published: Grand Avenue Pub Jan 9, Buster's May 15 and Aug 7, Life Church
+(Roscoe) Aug 6. When the items below are settled, move the file to
+`bands/that-70s-band/` and update `source.file` on those four listings.
+
+- **Alchemy, Rockford, Wed Jun 23, 2027, 6–9 PM.** No venue record. Two
+  candidates turned up: Alchemy at Aldeen (1902 Reid Farm Rd, at Aldeen
+  Golf Course) and Alchemy at Giovanni's (610 N Bell School Rd, may be
+  closed). Not published until we know which.
+- **"Beats and Eats", Freeport, Fri Aug 27, 2027, 7–10 PM.** Probably the
+  downtown "Eats & Beats" festival at the Freeport Art Museum's Arts Plaza
+  (late August), but the graphic gives no venue and the 2027 festival
+  isn't announced. Not published.
+- **Hope Foundation at American Center, Rockton, Sat Apr 10, 2027,
+  7:30–10 PM.** No "American Center" found in Rockton, and no public
+  details on the fundraiser. Not published; needs the venue's address.
+- **Cropped last row.** The graphic is cut off after Sat Sep 18 (a "SAT"
+  row with nothing readable). A full copy of the graphic would show any
+  later dates.

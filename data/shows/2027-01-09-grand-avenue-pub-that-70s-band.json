@@ -1,0 +1,16 @@
+{
+  "date": "2027-01-09",
+  "startTime": "20:00",
+  "endTime": "23:59",
+  "venue": "grand-avenue-pub",
+  "category": "live-music",
+  "artists": [
+    "that-70s-band"
+  ],
+  "checked": "2026-12-12",
+  "source": {
+    "type": "manual",
+    "kind": "artist",
+    "file": "waiting/2027-01_that-70s-band-2027-show-dates.jpg"
+  }
+}
