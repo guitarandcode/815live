@@ -1,0 +1,17 @@
+{
+  "date": "2027-01-08",
+  "startTime": "20:00",
+  "endTime": "23:00",
+  "venue": "neighbors-bar-and-grill",
+  "category": "live-music",
+  "title": "Kristin Toon Acoustic",
+  "artists": [
+    "kristin-toon"
+  ],
+  "checked": "2026-12-13",
+  "source": {
+    "type": "manual",
+    "kind": "artist",
+    "file": "bands/kristin-toon/2027-01_neighbors-jan-8-event.jpg"
+  }
+}

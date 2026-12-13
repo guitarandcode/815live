@@ -2246,3 +2246,22 @@ converted to Chicago time (GMT-6). Weekdays checked against 2026/2027.
 - **Waiting:** District baile Dec 18 (act unreadable, live vs DJ unclear);
   House Brotherhood at Mary's Place (event date Jan 22 vs text "Friday,
   January 27th").
+
+## Inbox run (scheduled, 2026-12-13, afternoon)
+
+Four images, weekdays checked against 2026/2027.
+
+- **Published:** Kristin Toon Acoustic at Neighbors Bar & Grill, Fri Jan 8,
+  8–11 PM (her own Facebook event; address matches our venue). New artist
+  `kristin-toon`.
+- **Splitters December poster (PNG from `poster:parklanes`, same file as
+  the PDF used this morning).** 7 rows: Dec 4, 5, 12 past; Dec 18, 19, 26,
+  31 already listed (still 8 PM, no time on the poster). Those four now
+  carry `source.file` pointing at the PNG.
+- **Shattered Bar December flyer (screenshot of the Dec 9 post, same as
+  `2026-12_december-live-music-v2.jpg`).** 8 rows plus the Thursday open mic
+  & karaoke: Dec 4, 5, 11, 12 past; Dec 18, 19, 26, 31 and the Thursday rule
+  unchanged, `checked` bumped.
+- **Loves Park VFW Holiday Celebration, Sat Dec 19 (another copy of the
+  Shifty Boys flyer).** Shifty Boys 6–9 PM already listed and checked today;
+  meat raffle 2–4 PM not listed (out of scope).
