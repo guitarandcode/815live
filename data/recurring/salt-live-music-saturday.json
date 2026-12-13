@@ -1,0 +1,15 @@
+{
+  "venue": "salt",
+  "category": "live-music",
+  "title": "Live Music",
+  "weekday": "saturday",
+  "startTime": "18:00",
+  "endTime": "20:00",
+  "notes": "Rotating local artists, at the bar or on the patio.",
+  "checked": "2026-12-13",
+  "source": {
+    "type": "manual",
+    "url": "https://www.saltrockford.com/events/",
+    "kind": "venue"
+  }
+}

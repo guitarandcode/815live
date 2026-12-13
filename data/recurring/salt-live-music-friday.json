@@ -1,0 +1,15 @@
+{
+  "venue": "salt",
+  "category": "live-music",
+  "title": "Jazz Friday",
+  "weekday": "friday",
+  "startTime": "18:00",
+  "endTime": "20:00",
+  "notes": "Jazz in the bar, or on the patio when weather allows.",
+  "checked": "2026-12-13",
+  "source": {
+    "type": "manual",
+    "url": "https://www.saltrockford.com/events/",
+    "kind": "venue"
+  }
+}

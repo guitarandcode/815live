@@ -1,0 +1,17 @@
+{
+  "name": "SALT.",
+  "address": "6860 Spring Creek Rd",
+  "city": "Rockford",
+  "state": "IL",
+  "zip": "61114",
+  "lat": 42.29709,
+  "lng": -88.98307,
+  "website": "https://www.saltrockford.com/",
+  "description": "East-side Rockford restaurant and bar on Spring Creek Road with live music Friday and Saturday evenings, Jazz Friday in the bar.",
+  "social": {
+    "ig": "salt.rockford",
+    "ig_verified": true,
+    "fb": "https://www.facebook.com/salt.rockford/",
+    "fb_verified": true
+  }
+}

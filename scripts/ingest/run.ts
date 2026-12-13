@@ -10,11 +10,12 @@ import * as hardRock from './adapters/hard-rock-rockford.ts';
 import * as inscape from './adapters/inscape-collective.ts';
 import * as mendelssohn from './adapters/mendelssohn-pac.ts';
 import * as rplNordlof from './adapters/rpl-nordlof.ts';
+import * as salt from './adapters/salt.ts';
 import { DATA, readJson, reconcile, writeJson } from './lib/store.ts';
 import { chicagoDate } from '../../src/lib/time.ts';
 
 // fozzys runs only when named (the 9 AM timer run), not in the nightly CI ingest.
-const ADAPTERS = [hardRock, mendelssohn, rplNordlof, inscape, fozzys];
+const ADAPTERS = [hardRock, mendelssohn, rplNordlof, inscape, salt, fozzys];
 
 const args = process.argv.slice(2);
 const full = args.includes('--full');
