@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-31",
+  "startTime": "20:00",
+  "venue": "splitters",
+  "category": "live-music",
+  "title": "New Year's Celebration",
+  "artists": [
+    "on-the-rocks"
+  ],
+  "checked": "2026-12-13",
+  "source": {
+    "type": "manual",
+    "url": "https://parklanesbowl.com/wp-content/uploads/2026/12/December_Live_Music_11x17_Full_Bleed_UPDATED.pdf",
+    "kind": "venue"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-18",
+  "startTime": "20:00",
+  "venue": "splitters",
+  "category": "live-music",
+  "artists": [
+    "bobby-steele-and-the-singed-souls"
+  ],
+  "checked": "2026-12-13",
+  "source": {
+    "type": "manual",
+    "url": "https://parklanesbowl.com/wp-content/uploads/2026/12/December_Live_Music_11x17_Full_Bleed_UPDATED.pdf",
+    "kind": "venue"
+  }
+}

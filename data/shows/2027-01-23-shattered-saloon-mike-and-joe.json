@@ -1,0 +1,15 @@
+{
+  "date": "2027-01-23",
+  "startTime": "20:00",
+  "venue": "shattered-saloon",
+  "category": "live-music",
+  "artists": [
+    "mike-and-joe"
+  ],
+  "checked": "2026-12-13",
+  "source": {
+    "type": "manual",
+    "url": "https://www.facebook.com/events/1473449107602847/",
+    "kind": "venue"
+  }
+}

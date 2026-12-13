@@ -1,0 +1,16 @@
+{
+  "date": "2027-04-09",
+  "startTime": "20:00",
+  "endTime": "23:00",
+  "venue": "shattered-saloon",
+  "category": "live-music",
+  "artists": [
+    "the-ol-crowz-band"
+  ],
+  "checked": "2026-12-13",
+  "source": {
+    "type": "manual",
+    "url": "https://www.facebook.com/events/1521758666122473/",
+    "kind": "venue"
+  }
+}
