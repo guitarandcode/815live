@@ -55,6 +55,8 @@ export interface Fetched {
   contentType: string;
   bytes: number;
   text: string;
+  /** The undecoded body, for binary files such as PDFs. */
+  raw?: Uint8Array;
 }
 
 export async function fetchResponse(url: string): Promise<Fetched> {
@@ -75,6 +77,7 @@ export async function fetchResponse(url: string): Promise<Fetched> {
       contentType: res.headers.get('content-type') ?? '(none)',
       bytes: body.byteLength,
       text: new TextDecoder().decode(body),
+      raw: new Uint8Array(body),
     };
   }
   throw new Error(`Too many redirects for ${url}`);

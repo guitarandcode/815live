@@ -23,7 +23,8 @@
     "recurring": "node scripts/recurring.mjs",
     "kevin": "node scripts/kevin.mjs",
     "miss": "node scripts/miss.mjs",
-    "miss-report": "node scripts/miss.mjs --report"
+    "miss-report": "node scripts/miss.mjs --report",
+    "poster:parklanes": "node scripts/sources/park-lanes-poster.ts"
   },
   "dependencies": {
     "astro": "^7.4.2"
