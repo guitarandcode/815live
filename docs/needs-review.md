@@ -1181,3 +1181,8 @@ Published: Grand Avenue Pub Jan 9, Buster's May 15 and Aug 7, Life Church
   Wednesday. Probably Fri Jan 22; not published until confirmed. Then add
   `live-music` at 8 PM with a new artist ("The House Brotherhood"). In
   `waiting/` as `2027-01_marys-place-house-brotherhood.png`.
+
+
+## 2026-12-13 Facebook venue sweep
+- Splitters: Dec times aren't on the Park Lanes flyer; listed at 8 PM like past Splitters shows. Monthly flyer PDF is linked from parklanesbowl.com ("Band Listings").
+- Whiskey's Roadhouse: no upcoming Facebook events and no flyers in recent photos; nothing new found.
