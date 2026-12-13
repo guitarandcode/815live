@@ -1,0 +1,17 @@
+{
+  "date": "2027-01-08",
+  "startTime": "19:30",
+  "endTime": "00:00",
+  "venue": "whiskeys-roadhouse",
+  "category": "open-mic",
+  "title": "Open Stage",
+  "artists": [],
+  "notes": "Monthly open stage for musicians; PA, drums and bass amp provided. The event page gives 7:30 PM, the flyer 8 PM. Featured this month: Notchey Creek Band.",
+  "checked": "2026-12-13",
+  "source": {
+    "type": "manual",
+    "url": "http://whiskeysroadhouse.com/",
+    "kind": "venue",
+    "file": "venues/whiskeys-roadhouse/2027-01_open-stage-jan-apr-flyer.jpg"
+  }
+}

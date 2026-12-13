@@ -1,0 +1,16 @@
+{
+  "date": "2027-02-19",
+  "startTime": "20:00",
+  "endTime": "00:00",
+  "venue": "grand-avenue-pub",
+  "category": "live-music",
+  "artists": [
+    "dead-yeti"
+  ],
+  "checked": "2026-12-13",
+  "source": {
+    "type": "manual",
+    "kind": "artist",
+    "file": "venues/grand-avenue-pub/2027-02_dead-yeti-feb-19.png"
+  }
+}

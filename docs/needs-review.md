@@ -34,6 +34,12 @@ one-off `open-mic` shows. Recurring rules are weekly only (a first-Friday rule
 would need an `nth` field), so 2027 dates need adding when they're posted.
 Weekly karaoke (Wed & Sun, 9 PM) is published.
 
+Update 2026-12-13: the host's 2027 flyer gives Jan 8, Feb 5, Mar 5 and
+Apr 2 at 8 PM; all four are published. The Jan 8 event page says 7:30 PM
+(as in past months, probably sign-up), so that listing starts 7:30 and
+notes both times; Feb–Apr follow the flyer's 8 PM. Dates after April
+still need adding when posted.
+
 
 ## Town Hall Lounge: Halloween party, Sat Oct 31
 
@@ -1157,3 +1163,21 @@ Published: Grand Avenue Pub Jan 9, Buster's May 15 and Aug 7, Life Church
 - **Cropped last row.** The graphic is cut off after Sat Sep 18 (a "SAT"
   row with nothing readable). A full copy of the graphic would show any
   later dates.
+
+## Inbox 2026-12-13 (scheduled): held items
+
+- **District: "La Noche Buena Suena Así" baile, Fri Dec 18.** Facebook
+  event by RKFD/Co and District Bar and Grill ("BAILE: La Noche Buena
+  Suena Asi", ugly Christmas sweaters), shown as Sat Dec 19, 2:45–7 AM
+  GMT, which is Fri Dec 18, 8:45 PM–1 AM Chicago. The image shows a
+  five-piece "Grupo" whose name is only an unreadable logo, and the
+  screenshot doesn't say whether the music is a live band or DJs. Not
+  published. Once the act is known, publish as `live-music` (or `dj`).
+  In `waiting/` as `2026-12_district-la-noche-buena-baile-dec-18.png`.
+- **Mary's Place: House Brotherhood, Fri Jan 22 or "Jan 27"?** Mary's
+  Place's own Facebook event ("House Brotherhood returns to Mary's Place")
+  is dated Sat Jan 23, 2027, 2 AM GMT, which is Fri Jan 22, 8 PM Chicago,
+  but its text says "Friday, January 27th at 8pm", and Jan 27, 2027 is a
+  Wednesday. Probably Fri Jan 22; not published until confirmed. Then add
+  `live-music` at 8 PM with a new artist ("The House Brotherhood"). In
+  `waiting/` as `2027-01_marys-place-house-brotherhood.png`.

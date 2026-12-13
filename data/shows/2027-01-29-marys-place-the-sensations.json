@@ -1,0 +1,16 @@
+{
+  "date": "2027-01-29",
+  "startTime": "20:00",
+  "venue": "marys-place",
+  "category": "live-music",
+  "artists": [
+    "sensations"
+  ],
+  "checked": "2026-12-13",
+  "source": {
+    "type": "manual",
+    "url": "http://marysplacebar.com/calendar/",
+    "kind": "venue",
+    "file": "venues/marys-place/2027-01_the-sensations-jan-29.png"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "date": "2027-01-09",
+  "startTime": "21:00",
+  "venue": "hard-rock-casino-rockford",
+  "category": "live-music",
+  "artists": [
+    "jon-bon-stamos"
+  ],
+  "checked": "2026-12-13",
+  "source": {
+    "type": "manual",
+    "kind": "artist",
+    "file": "bands/jon-bon-stamos/2027-01_hard-rock-jan-9.jpg"
+  }
+}

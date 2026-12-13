@@ -1,0 +1,15 @@
+{
+  "date": "2027-01-09",
+  "startTime": "20:00",
+  "venue": "rock-a-bago",
+  "category": "live-music",
+  "artists": [
+    "project-nostalgia"
+  ],
+  "checked": "2026-12-13",
+  "source": {
+    "type": "manual",
+    "kind": "artist",
+    "file": "venues/rock-a-bago/2027-01_project-nostalgia-jan-9.jpg"
+  }
+}

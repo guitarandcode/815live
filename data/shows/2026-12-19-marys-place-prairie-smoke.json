@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-19",
+  "startTime": "20:00",
+  "venue": "marys-place",
+  "category": "live-music",
+  "artists": [
+    "prairie-smoke",
+    "dowse"
+  ],
+  "checked": "2026-12-13",
+  "source": {
+    "type": "manual",
+    "url": "http://marysplacebar.com/calendar/",
+    "kind": "venue",
+    "file": "venues/marys-place/2026-12_prairie-smoke-dowse-dec-19.png"
+  }
+}

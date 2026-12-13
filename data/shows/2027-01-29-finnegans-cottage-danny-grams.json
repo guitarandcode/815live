@@ -1,0 +1,17 @@
+{
+  "date": "2027-01-29",
+  "startTime": "18:00",
+  "endTime": "20:00",
+  "venue": "finnegans-cottage",
+  "category": "live-music",
+  "title": "Danny Grams Acoustic",
+  "artists": [
+    "danny-grams"
+  ],
+  "checked": "2026-12-13",
+  "source": {
+    "type": "manual",
+    "kind": "artist",
+    "file": "venues/finnegans-cottage/2027-01_danny-grams-jan-29.png"
+  }
+}

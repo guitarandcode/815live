@@ -1,0 +1,15 @@
+{
+  "date": "2027-01-15",
+  "startTime": "20:00",
+  "venue": "grand-avenue-pub",
+  "category": "live-music",
+  "artists": [
+    "sean-mckee-band"
+  ],
+  "checked": "2026-12-13",
+  "source": {
+    "type": "manual",
+    "kind": "artist",
+    "file": "venues/grand-avenue-pub/2027-01_sean-mckee-band-jan-15.png"
+  }
+}

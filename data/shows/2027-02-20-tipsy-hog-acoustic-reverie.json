@@ -1,0 +1,16 @@
+{
+  "date": "2027-02-20",
+  "startTime": "18:00",
+  "endTime": "21:00",
+  "venue": "tipsy-hog",
+  "category": "live-music",
+  "artists": [
+    "acoustic-reverie"
+  ],
+  "checked": "2026-12-13",
+  "source": {
+    "type": "manual",
+    "kind": "venue",
+    "file": "venues/tipsy-hog/2027-02_february-live-music.png"
+  }
+}

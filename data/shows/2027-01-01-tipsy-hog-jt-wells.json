@@ -1,0 +1,16 @@
+{
+  "date": "2027-01-01",
+  "startTime": "13:00",
+  "endTime": "16:00",
+  "venue": "tipsy-hog",
+  "category": "live-music",
+  "artists": [
+    "jt-wells"
+  ],
+  "checked": "2026-12-13",
+  "source": {
+    "type": "manual",
+    "kind": "venue",
+    "file": "venues/tipsy-hog/2027-01_january-live-music.png"
+  }
+}

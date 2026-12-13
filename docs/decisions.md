@@ -2202,3 +2202,47 @@ Four items, weekdays all match 2026; nothing new to list.
   Aug 27 (venue), Hope Foundation at American Center, Rockton, Apr 10
   (venue), and the cropped last row. The cropped neighbouring post at the
   top of the screenshot is not a show.
+
+## Inbox run (scheduled, 2026-12-13, morning)
+
+27 files (5 arrived mid-run). Facebook event times shown in GMT were
+converted to Chicago time (GMT-6). Weekdays checked against 2026/2027.
+
+- **Whiskey's Open Stage 2027 (host's flyer + Jan 8 event page).** Fri
+  Jan 8, Feb 5, Mar 5, Apr 2, `open-mic` (PA, drums and bass amp provided,
+  so for musicians). Jan 8 starts 7:30 PM per the event page (GMT 1:30–6 AM
+  = 7:30 PM–midnight), flyer's 8 PM noted; featured act Notchey Creek Band
+  in notes, as before. Feb–Apr at the flyer's 8 PM.
+- **Tipsy Hog (Oregon), January and February posts:** JT Wells Jan 1,
+  1–4 PM; Danny Grams Jan 9, 6–9 PM (also his own event, same facts);
+  Gavin Arnold Jan 23, 6–9 PM; Issac Matthews Jan 30, 1–4 PM (spelled as
+  printed); Redwood Band Duo Feb 6, 6–9 PM (`redwood-band`, titled "Redwood
+  Band Duo"); Acoustic Reverie Feb 20, 6–9 PM.
+- **Mary's Place (its own events):** The Sandwiches Fri Dec 18; Prairie
+  Smoke with Dowse Sat Dec 19; King of the Demons with Middle Class Fashion
+  Sat Jan 9; The Sensations Fri Jan 29 (existing `sensations`); all 8 PM.
+- **Others:** Ginja Jesus Toy Drive at District, Sun Dec 20, music 6 PM
+  (doors 5), $10, all ages, five acts (artist "HOPE!" from Madison as
+  `hope-madison`); Project Nostalgia at Rock-A-Bago, Sat Jan 9, 8 PM; Jon
+  Bon Stamos at Hard Rock, Sat Jan 9, 9 PM (band's flyer, no stage given;
+  manual, so watch for an adapter duplicate); Sean McKee Band at Grand
+  Avenue Pub, Fri Jan 15, 8 PM; Dead Yeti at Grand Avenue Pub, Fri Feb 19,
+  8 PM–midnight; Danny Grams Acoustic at Finnegan's Cottage, Loves Park,
+  Fri Jan 29, 6–8 PM.
+- **New venue `finnegans-cottage`:** 4832 N 2nd St, Loves Park 61111
+  (several directory listings and a 2026 news item on the sale of the bar),
+  Census match 42.30108, -89.05781.
+- **Re-checked (`checked` bumped):** Los Razos at District Dec 13 (venue's
+  flyer); Harlan Jefferson at Sheila's Dec 19 (his event, 9–11 PM); Shifty
+  Boys at Loves Park VFW Dec 19 (6–9 PM; the meat raffle is not listed);
+  Fozzy's Holiday Remix Music Bingo Dec 16 (`endTime` 21:00 added from the
+  flyer's 7–9 PM).
+- **Past:** DJ NE3KO at Murphy's, Sat Dec 12 (filed under the venue).
+- **Skipped:** Route 20, Sturtevant WI, Feb 20; McKenna Faith Winters at
+  Mad Water Saloon, Dixon, Dec 26, and at Day Block Brewing, Minneapolis,
+  Mar 20; Danny Grams at Lena Brewing, Lena IL, Fri Mar 12 (about 45 min
+  west of Rockford, past Freeport: out of area). Not a show: Crazy Times
+  New Year's Day hours/promo (no entertainment).
+- **Waiting:** District baile Dec 18 (act unreadable, live vs DJ unclear);
+  House Brotherhood at Mary's Place (event date Jan 22 vs text "Friday,
+  January 27th").
