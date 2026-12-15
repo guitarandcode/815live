@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-15",
+  "startTime": "17:00",
+  "endTime": "20:00",
+  "venue": "pig-minds-brewing",
+  "category": "open-mic",
+  "title": "Opry Acoustic Jamboree",
+  "checked": "2026-12-15",
+  "source": {
+    "type": "manual",
+    "file": "venues/pig-minds-brewing/2026-12_opry-jamboree-dec-15-comment.jpg"
+  }
+}

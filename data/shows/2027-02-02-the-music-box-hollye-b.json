@@ -1,0 +1,19 @@
+{
+  "date": "2027-02-02",
+  "startTime": "19:30",
+  "venue": "the-music-box",
+  "category": "live-music",
+  "title": "Hollye B with special guest Lydia Cash",
+  "artists": [
+    "hollye-b",
+    "lydia-cash"
+  ],
+  "notes": "Doors 6:30 PM.",
+  "checked": "2026-12-15",
+  "source": {
+    "type": "manual",
+    "url": "https://themusicboxrockford.com/",
+    "kind": "venue",
+    "file": "venues/the-music-box/2027-01_new-shows-jan-feb.jpg"
+  }
+}

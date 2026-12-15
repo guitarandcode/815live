@@ -2265,3 +2265,26 @@ Four images, weekdays checked against 2026/2027.
 - **Loves Park VFW Holiday Celebration, Sat Dec 19 (another copy of the
   Shifty Boys flyer).** Shifty Boys 6–9 PM already listed and checked today;
   meat raffle 2–4 PM not listed (out of scope).
+
+## Inbox run (scheduled, 2026-12-15, morning)
+
+Six images, weekdays checked against 2026/2027 (Dec 15 2026 is a Tuesday).
+
+- **The Music Box new shows (venue's post; card thumbnails confirm 2027):**
+  Adam Levy & Brandon Sampson Sat Jan 23, 8 PM (doors 7); Hollye B with
+  Lydia Cash Tue Feb 2, 7:30 PM (doors 6:30); Andrew Leahey & Katie Bates
+  Wed Feb 3, 7:30 PM (doors 6:30); LowDown Brass Band Fri Feb 19, 8 PM
+  (doors 7). No prices shown, so no `cover`. Seven new artists.
+- **Sheila's Adult Bingo Ladies Night, Fri Dec 18, games 8:30 PM:**
+  `bingo` (the DJ on the flyer is part of the bingo night; DJ not listed).
+  The cropped neighbouring posts (above; Broadway Joe's below) show no event.
+- **Pig Minds Opry Acoustic Jamboree, Tue Dec 15, 5–8 PM:** from a comment
+  liked by the post's author; `open-mic` like the Dec 1 Opry Jamboree
+  all-acoustic open mic. Kept as a one-off (no weekly pattern stated).
+- **Re-checked (`checked` bumped):** Three Good Men at Tad's Dec 16 (same
+  file as `2026-12_three-good-men-dec-16-2.jpeg`, filed again as `-3`);
+  Nick Moss Trio at Nordlof Dec 18, 6 PM, free (Vibe Now Rockford
+  roundup; the presenter source stands); Shifty Boys Unplugged at Loves
+  Park VFW Dec 19, 6–9 PM (band's post; its Facebook event link stored as
+  `source.url`).
+- Nothing skipped or sent to waiting.
