@@ -50,6 +50,15 @@ export function parseHours(lines: string[]): { start: string; end: string } {
   return { start: '18:00', end: '20:00' };
 }
 
+/**
+ * The page still has its live-music section (the "Fridays & Saturdays | 6–8 PM"
+ * line). Salt sometimes takes the "Upcoming Artists" list down entirely
+ * (2026-12-15); that's a quiet stretch, not a broken page.
+ */
+export function hasLiveMusicSection(lines: string[]): boolean {
+  return lines.some((l) => /fridays?\s*(?:&|and)\s*saturdays?/i.test(l) && /\d\s*(?:am|pm)/i.test(l));
+}
+
 export function parseNights(lines: string[], today: string, log: string[]): Night[] {
   const out: Night[] = [];
   for (const line of lines) {
@@ -70,6 +79,12 @@ export async function run(_state: Record<string, unknown>, today: string) {
   const lines = textLines(page.text);
   const log: string[] = [];
   const nights = parseNights(lines, today, log);
+  if (!nights.length && hasLiveMusicSection(lines)) {
+    // Nothing reparsed, page still alive: already-listed shows are kept and
+    // the recurring Friday/Saturday rules cover the open nights.
+    log.push('no acts posted on /events/ (live-music section still there); recurring rules cover those nights');
+    return { refetched: new Map<string, IngestedShow[]>(), alive: new Set([GROUP]), state: {}, log };
+  }
   if (!nights.length) throw emptySourceError('no "Weekday, Month Nth >> Act" lines on /events/', page);
   const hours = parseHours(lines);
   const upcoming = nights.filter((n) => n.date >= today);

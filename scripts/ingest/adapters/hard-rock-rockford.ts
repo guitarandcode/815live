@@ -2,6 +2,7 @@
 // Council Oak lounge). The casino's sitemap lists every event page with a
 // lastmod date; only new or changed pages are fetched. Event pages give
 // "Saturday, November 21 | 6PM" followed by the stage name, with no year.
+// Since late Nov 2026 the day carries a suffix ("December 31st | 10PM").
 import { textLines, titleOf } from '../lib/html.ts';
 import { emptySourceError, fetchResponse, fetchText } from '../lib/http.ts';
 import { classifyEvent } from '../lib/classify.ts';
@@ -65,7 +66,7 @@ export function parseEventPage(html: string, today: string): { name: string; slo
   const slots: Slot[] = [];
   const skipped: string[] = [];
   const seen = new Set<string>();
-  const rx = /^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),\s+([A-Za-z]+)\s+(\d{1,2})\s*\|\s*(\d{1,2})(?::(\d{2}))?\s*([AP]M)$/i;
+  const rx = /^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),\s+([A-Za-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?\s*\|\s*(\d{1,2})(?::(\d{2}))?\s*([AP]M)$/i;
   lines.forEach((line, i) => {
     const m = line.match(rx);
     if (!m) return;

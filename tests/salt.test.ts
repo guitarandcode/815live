@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { textLines } from '../scripts/ingest/lib/html.ts';
-import { parseHours, parseNights, resolveDate } from '../scripts/ingest/adapters/salt.ts';
+import { hasLiveMusicSection, parseHours, parseNights, resolveDate } from '../scripts/ingest/adapters/salt.ts';
 
 const lines = textLines(readFileSync(new URL('./fixtures/salt/events-2026-12-13.html', import.meta.url), 'utf8'));
 
@@ -25,4 +25,12 @@ test('salt: year comes from the weekday, nearest to today', () => {
   assert.equal(resolveDate(1, 8, 5, '2026-12-13'), '2027-01-08'); // Friday, January 8th listed in December
   assert.equal(resolveDate(11, 28, 6, '2026-12-13'), '2026-11-28');
   assert.equal(resolveDate(11, 29, 6, '2026-12-13'), null); // Nov 29 is a Sunday in 2026
+});
+
+test('salt: page with its live-music section but no acts listed (2026-12-16)', () => {
+  const bare = textLines(readFileSync(new URL('./fixtures/salt/events-2026-12-16-no-acts.html', import.meta.url), 'utf8'));
+  assert.deepEqual(parseNights(bare, '2026-12-16', []), []);
+  assert.equal(hasLiveMusicSection(bare), true);
+  assert.equal(hasLiveMusicSection(lines), true);
+  assert.equal(hasLiveMusicSection(['Menu', 'Hours: 5:00PM - 10:00PM', 'Contact us']), false);
 });

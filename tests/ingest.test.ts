@@ -80,6 +80,18 @@ test('event page: slots, stages, duplicates and out-of-scope stages', () => {
   assert.equal(shows[0].artists[0].slug, 'test-duo');
 });
 
+test('event page: ordinal day ("December 31st", Hard Rock format since late Nov 2026)', () => {
+  const html = page(
+    '7th heaven at Hard Rock Casino Rockford',
+    '<div>Thursday, December 31st | 10PM</div><div>Hard Rock Cafe</div><div>Friday, January 1st | 9:30PM</div><div>Council Oak</div>',
+  );
+  const { slots } = parseEventPage(html, '2026-12-16');
+  assert.deepEqual(slots, [
+    { date: '2026-12-31', startTime: '22:00', stage: 'Hard Rock Cafe' },
+    { date: '2027-01-01', startTime: '21:30', stage: 'Council Oak' },
+  ]);
+});
+
 test('event page: a weekday that contradicts the date is an error, not a guess', () => {
   const html = page('X at Hard Rock Casino Rockford', '<div>Friday, October 31 | 6PM</div><div>Hard Rock Cafe</div>');
   assert.throws(() => parseEventPage(html, '2026-10-24'), /ambiguous/);
