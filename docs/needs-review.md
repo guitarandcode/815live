@@ -1017,7 +1017,13 @@ there; update their `source.file` when it moves to
 Deal Dec 18 now points to the band's own event screenshot in
 `bands/the-real-deal/`.
 
-## Sunset Strip at Grand Avenue Pub, Sat Dec 19: 8 PM or 8:30 PM?
+## ~~Sunset Strip at Grand Avenue Pub, Sat Dec 19: 8 PM or 8:30 PM?~~
+
+Resolved 2026-12-16: a Facebook event by Sunset Strip and Grand Avenue Pub
+together (2026-12-16 inbox) shows Saturday Dec 19, 8:30–11:30 PM. Listing
+set to 20:30–23:30; both event screenshots now in `venues/grand-avenue-pub/`
+(`2026-12_sunset-strip-dec-19-event.png`, `2026-12_sunset-strip-dec-19-band-event.png`).
+
 
 Our listing (`data/shows/2026-12-19-grand-avenue-pub-sunset-strip.json`,
 from the pub's December calendar) says 8 PM. The band's own Facebook event

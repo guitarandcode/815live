@@ -2288,3 +2288,17 @@ Six images, weekdays checked against 2026/2027 (Dec 15 2026 is a Tuesday).
   Park VFW Dec 19, 6–9 PM (band's post; its Facebook event link stored as
   `source.url`).
 - Nothing skipped or sent to waiting.
+
+## Inbox run (scheduled, 2026-12-16)
+
+Two screenshots (Dec 16 2026 is a Wednesday, so "Saturday" is Dec 19).
+
+- **Sunset Strip at Grand Avenue Pub, Sat Dec 19: now 8:30–11:30 PM.** A
+  Facebook event co-hosted by the band and the pub shows 8:30–11:30 PM,
+  agreeing with the band's earlier event; the pub's own event outranks its
+  monthly calendar's "8 PM". Resolves the needs-review item; the earlier
+  event screenshot left `waiting/` for `venues/grand-avenue-pub/`.
+- **That Gurl "at the Mill" Sat Dec 19: cancelled (band's post).** We had
+  no listing for it (and the post doesn't say which Mill), so nothing to
+  remove. Filed in `bands/that-gurl/`.
+- Nothing skipped or sent to waiting.

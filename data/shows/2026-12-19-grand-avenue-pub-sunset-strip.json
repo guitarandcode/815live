@@ -1,16 +1,17 @@
 {
   "date": "2026-12-19",
-  "startTime": "20:00",
+  "startTime": "20:30",
+  "endTime": "23:30",
   "venue": "grand-avenue-pub",
   "category": "live-music",
   "artists": [
     "sunset-strip"
   ],
-  "checked": "2026-12-09",
+  "checked": "2026-12-16",
   "source": {
     "type": "manual",
     "url": "https://www.grandavenuebeloit.com/",
     "kind": "venue",
-    "file": "waiting/2026-12_grand-avenue-pub-december-calendar.jpg"
+    "file": "venues/grand-avenue-pub/2026-12_sunset-strip-dec-19-event.png"
   }
 }
