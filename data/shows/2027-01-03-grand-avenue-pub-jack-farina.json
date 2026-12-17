@@ -1,0 +1,18 @@
+{
+  "date": "2027-01-03",
+  "startTime": "14:00",
+  "endTime": "17:00",
+  "venue": "grand-avenue-pub",
+  "category": "live-music",
+  "artists": [
+    "jack-farina-big-band"
+  ],
+  "notes": "Big band, swing.",
+  "checked": "2026-12-17",
+  "source": {
+    "type": "manual",
+    "url": "https://www.grandavenuebeloit.com/",
+    "kind": "venue",
+    "file": "venues/grand-avenue-pub/2027-01_january-calendar.png"
+  }
+}

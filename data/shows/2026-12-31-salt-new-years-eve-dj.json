@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-31",
+  "startTime": "22:00",
+  "endTime": "02:00",
+  "venue": "salt",
+  "category": "dj",
+  "title": "New Year's Eve Celebration",
+  "artists": [],
+  "cover": 10,
+  "ticketUrl": "https://www.exploretock.com/salt-rockford/",
+  "notes": "Live DJ. $10 party admission. Dinner (reservations) is separate.",
+  "checked": "2026-12-17",
+  "source": {
+    "type": "manual",
+    "url": "https://www.saltrockford.com/events/",
+    "kind": "venue",
+    "file": "waiting/2026-12_salt-new-years-eve.jpg"
+  }
+}

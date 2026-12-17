@@ -6,9 +6,10 @@
   "artists": [
     "pistol-pete"
   ],
-  "checked": "2026-12-13",
+  "checked": "2026-12-17",
   "source": {
     "type": "manual",
-    "file": "venues/shattered-saloon/2026-12_december-live-music-v2.jpg"
+    "kind": "venue",
+    "file": "venues/shattered-saloon/2026-12_pistol-pete-dec-18-event.png"
   }
 }

@@ -1192,3 +1192,35 @@ Published: Grand Avenue Pub Jan 9, Buster's May 15 and Aug 7, Life Church
 ## 2026-12-13 Facebook venue sweep
 - Splitters: Dec times aren't on the Park Lanes flyer; listed at 8 PM like past Splitters shows. Monthly flyer PDF is linked from parklanesbowl.com ("Band Listings").
 - Whiskey's Roadhouse: no upcoming Facebook events and no flyers in recent photos; nothing new found.
+
+## Inbox 2026-12-17 (scheduled): held items
+
+- **Tap 251, Machesney Park: Danny Grams, Fri Dec 18, 7–10 PM.** The bar's
+  flyer ("Live Acoustic Music!") names no address. Rock River Current
+  (March 2025) puts Tap 251 in the former Chugger's at 11700 N 2nd St,
+  Machesney Park, IL 61115, but the Census geocoder has no match for that
+  address (tried with Machesney Park, Roscoe and ZIP only). Needs a
+  confirmed address and coordinates (TIGER/Line intersection with your OK)
+  before the venue and listing go in. `danny-grams` already exists. In
+  `waiting/` as `2026-12_tap-251-danny-grams-dec-18.jpg`.
+- **Rock & Roll Institute "Fall Two" Singer Songwriter Show, Sat Dec 19,
+  The Music Box.** The group's flyer and Facebook post give the date and
+  venue but no time or price, and the Music Box site renders no events
+  without JavaScript. Publish under `the-music-box` (one show, the group as
+  the act, as in the Jan 2 item above) once a time is known. In `waiting/`
+  as `2026-12_rock-and-roll-institute-music-box-dec-19.jpg` and
+  `2026-12_rock-and-roll-institute-music-box-dec-19-fb-post.jpg`.
+- **SALT New Year's Eve, Thu Dec 31: Paul Bronson's time.** The flyer
+  lists "Live Music with Paul Bronson" under the dinner (open 4 PM;
+  six-course tasting menu) with no set time. The 10 PM–2 AM celebration
+  (live DJ, $10, Tock link) is published as
+  `2026-12-31-salt-new-years-eve-dj`. Add Paul Bronson once his hours are
+  known (`paul-bronson` now exists). In `waiting/` as
+  `2026-12_salt-new-years-eve.jpg` (the DJ listing's `source.file` points
+  there; update it when the file moves).
+- **Grand Avenue Pub, Sat Jan 23: Some Friends of Mine at 8 or 7:30?** The
+  pub's January calendar says 8 PM (published). Under the post, a "Top fan"
+  commenter replied "Well we are starting at 7:30" next to a comment from
+  the Some Friends of Mine account; it isn't clear the commenter speaks for
+  the band. Left at 8 PM. In `waiting/` as
+  `2027-01_grand-avenue-pub-january-calendar-comments.png`.

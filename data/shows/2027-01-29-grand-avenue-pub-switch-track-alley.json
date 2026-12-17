@@ -1,0 +1,16 @@
+{
+  "date": "2027-01-29",
+  "startTime": "20:00",
+  "venue": "grand-avenue-pub",
+  "category": "live-music",
+  "artists": [
+    "switch-track-alley"
+  ],
+  "checked": "2026-12-17",
+  "source": {
+    "type": "manual",
+    "url": "https://www.grandavenuebeloit.com/",
+    "kind": "venue",
+    "file": "venues/grand-avenue-pub/2027-01_january-calendar.png"
+  }
+}

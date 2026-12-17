@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-17",
+  "startTime": "19:00",
+  "venue": "neighbors-bar-and-grill",
+  "category": "bingo",
+  "title": "Santa Bingo",
+  "artists": [],
+  "checked": "2026-12-17",
+  "source": {
+    "type": "manual",
+    "url": "https://www.facebook.com/NeighborsBarLovesPark/",
+    "kind": "venue",
+    "file": "venues/neighbors-bar-and-grill/2026-12_santa-bingo-dec-17-event.png"
+  }
+}

@@ -4,12 +4,14 @@
   "endTime": "23:00",
   "venue": "shattered-saloon",
   "category": "live-music",
+  "title": "Ugly Christmas Sweater Party",
   "artists": [
     "dont-tell-mom"
   ],
-  "checked": "2026-12-13",
+  "checked": "2026-12-17",
   "source": {
     "type": "manual",
-    "file": "venues/shattered-saloon/2026-12_december-live-music.jpg"
+    "kind": "venue",
+    "file": "venues/shattered-saloon/2026-12_events-week-of-dec-17.png"
   }
 }

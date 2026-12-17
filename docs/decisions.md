@@ -2302,3 +2302,45 @@ Two screenshots (Dec 16 2026 is a Wednesday, so "Saturday" is Dec 19).
   no listing for it (and the post doesn't say which Mill), so nothing to
   remove. Filed in `bands/that-gurl/`.
 - Nothing skipped or sent to waiting.
+
+## Inbox run (scheduled, 2026-12-17)
+
+Fifteen files (Thu Dec 17 2026; weekdays checked against dates).
+
+- **Grand Avenue Pub January 2027 calendar** (two screenshots of the same
+  post; 26 items): 12 new listings — DJ Audiboi Fri Jan 1 9 PM–1 AM (`dj`),
+  Synergy Jan 2, Jack Farina Big Band Sun Jan 3 2–5 PM, Downshift Jan 8,
+  Soul Review Jan 16, Some Friends of Mine Jan 23, Switch Track Alley
+  Jan 29, Eco Limes Jan 30 (all 8 PM), and Thursday blues 7–9 PM with Mike
+  Wheeler (Jan 7), Rodney Brown & Anthony Space (Jan 14), Andrew Duncanson
+  (Jan 21), Lee Kanehira (Jan 28). That 70's Band Jan 9, Sean McKee Band
+  Jan 15 and Austin Karr Band Jan 22 already listed; `checked` bumped.
+  Thursday bingo (4) and Sunday meat raffles (4) left out as before; Dec 31
+  "Happy New Year" is already in the blues rule's `skip`. "Andrew
+  Duncanson" got his own record rather than the existing "Andrew Duncanson
+  & Take a Ride" (the calendar names him alone; same call as Synergy).
+- **District:** Karaoke Thursdays flyer, still 9 PM (rule bumped, host and
+  giveaways left out). The Midwest Takeover, Sat Dec 19, doors 9 PM
+  (Never Normal presents 414 Big Frank, Pronto Spazzout, DJ Tydal Wave,
+  DJ Dee Franko): `live-music` like the Ginja Jesus showcase.
+- **Murphy's open mic now 6 PM.** The pub's flyer says "Every Wednesday at
+  6 PM"; the rule was 7 PM, now 18:00. The Dec 16 headliner is past.
+- **Shattered Bar week of Dec 17:** Thursday open mic & karaoke 8 PM (rule
+  bumped), Pistol Pete Fri Dec 18 8 PM (also the bar's own event; bumped),
+  Don't Tell Mom Sat Dec 19 8 PM, now titled "Ugly Christmas Sweater
+  Party". Sunday Funday 11 AM left out (no music named).
+- **Neighbors Santa Bingo, Thu Dec 17, 7 PM:** `bingo` (themed night, like
+  Hot Rod Nellie's Candle Bingo); prizes left out.
+- **SALT:** Paul Bronson Fri Jan 22, 6–8 PM (his Facebook event; `kind:
+  artist`; the id matches the adapter's pattern so it defers to this
+  hand entry). NYE celebration Thu Dec 31, 10 PM–2 AM, live DJ, $10,
+  Tock ticket link; Paul Bronson's dinner set has no time (waiting).
+- **Re-checked:** Rollin' Whiskey at Hot Rod Nellie's Sat Dec 19, 8 PM
+  (four hours, matches 8–12); Harlan Jefferson at Sheila's Sat Dec 19,
+  9–11 PM (live painter left out).
+- **Waiting:** Danny Grams at Tap 251, Machesney Park, Fri Dec 18 (no
+  Census match for 11700 N 2nd St); Rock & Roll Institute Singer Songwriter
+  Show at The Music Box, Sat Dec 19 (no time; two files); SALT NYE flyer
+  (Paul Bronson time); Grand Avenue Pub calendar comments (7:30 vs 8 PM for
+  Some Friends of Mine).
+- Nothing skipped.

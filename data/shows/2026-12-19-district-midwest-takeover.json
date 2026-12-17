@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-19",
+  "startTime": "21:00",
+  "venue": "district",
+  "category": "live-music",
+  "title": "The Midwest Takeover",
+  "artists": [
+    "414-big-frank",
+    "pronto-spazzout",
+    "dj-tydal-wave",
+    "dj-dee-franko"
+  ],
+  "notes": "Doors 9 PM. Presented by Never Normal.",
+  "checked": "2026-12-17",
+  "source": {
+    "type": "manual",
+    "kind": "venue",
+    "file": "venues/district/2026-12_midwest-takeover-dec-19.jpeg"
+  }
+}

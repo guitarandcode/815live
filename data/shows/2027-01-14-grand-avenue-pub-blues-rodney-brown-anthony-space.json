@@ -1,0 +1,19 @@
+{
+  "date": "2027-01-14",
+  "startTime": "19:00",
+  "endTime": "21:00",
+  "venue": "grand-avenue-pub",
+  "category": "live-music",
+  "title": "Blues Night",
+  "artists": [
+    "rodney-brown",
+    "anthony-space"
+  ],
+  "checked": "2026-12-17",
+  "source": {
+    "type": "manual",
+    "url": "https://www.grandavenuebeloit.com/",
+    "kind": "venue",
+    "file": "venues/grand-avenue-pub/2027-01_january-calendar.png"
+  }
+}

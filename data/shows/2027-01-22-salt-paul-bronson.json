@@ -1,0 +1,16 @@
+{
+  "date": "2027-01-22",
+  "startTime": "18:00",
+  "endTime": "20:00",
+  "venue": "salt",
+  "category": "live-music",
+  "artists": [
+    "paul-bronson"
+  ],
+  "checked": "2026-12-17",
+  "source": {
+    "type": "manual",
+    "kind": "artist",
+    "file": "venues/salt/2027-01_paul-bronson-jan-22-event.png"
+  }
+}
