@@ -245,6 +245,12 @@ schedule is in `waiting/` as `2026-12_the-real-deal-schedule-2026-12-01.png`
 (its 15 published listings point there; update `source.file` when it moves
 to `bands/the-real-deal/`).
 
+New (2026-12-17 inbox): the bar's own Facebook post (screenshot): Vintage
+Vinyl (existing artist `vintage-vinyl`), "60's–70's classic rock & roll",
+Sat Dec 19, 8–12 (Dec 19, 2026 is a Saturday). No town or address in the
+post. It would be a `live-music` one-off, 20:00–00:00. Held with the rest of
+Rascals. In `waiting/` as `2026-12_rascals-vintage-vinyl-dec-19.png`.
+
 ## RPL Nordlof Center: library times vs. Crossroads times
 
 The library calendar lists every Music Off the Rock show at 5 PM (Oct 28 at
