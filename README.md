@@ -133,11 +133,12 @@ The site is static, so the list of upcoming shows is fixed when it's built:
 - A small inline script hides days that have passed since the build, also
   using Chicago's date, not the visitor's timezone.
 - Category pages (`/live-music`, `/karaoke`, `/open-mic`, `/trivia`, `/comedy`) always
-  exist; a category's filter link on the home page is hidden while it has no
+  exist; a category's link in the filters and footer is hidden while it has no
   listings, and its empty page is noindexed and left out of the sitemap.
 - `/this-weekend` is the current Fri–Sun on Friday–Sunday, otherwise the next one.
-- The home page leads with **tonight** (or tomorrow, if nothing is listed
-  tonight), then a 7-day strip, a date picker and the rest of the list.
+- The home page shows **tonight only**, grouped by type, then a Tomorrow banner.
+  It turns over at 4 AM in the visitor's browser without a rebuild (DESIGN.md,
+  "Night layout"). Weekly nights are on `/weekly`.
 - `/date/YYYY-MM-DD` exists for today and the next 59 days with that day's
   listings (one-off and weekly). Empty date pages are noindexed and left out
   of the sitemap. `/calendar` is a month view of the same days.
