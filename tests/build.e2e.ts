@@ -238,9 +238,10 @@ test('rows: one line each; acts go underneath only for a titled show with two or
       'La Noche Buena Suena Así · District · $25',
       'Grupo Altiro, Banda Peñasco de Zacatecas, Vagos, Tridente y Su Legión',
     ]);
+    for (const [, line] of html.matchAll(/<p class="row-line"[^>]*>([\s\S]*?)<\/p>/g)) assert.doesNotMatch(line.replace(/<[^>]+>/g, ''), /·(?!\u00a0)/); // each dot is tied to the next item
     assert.deepEqual(row('maxines-social-karaoke'), ["Maxine's Social · Beloit"]);
     assert.deepEqual(row('rock-a-bago-karaoke'), ['Rock-A-Bago · Rockford']); // the town shows even for Rockford
-    assert.match(html, />DJ Turn 1<\/a>\s*<span class="tag">DJ<\/span>\s*· Feral &amp; Festive/);
+    assert.match(html, />DJ Turn 1<\/a>\s*<span class="tag">DJ<\/span>\s*·\sFeral &amp; Festive/);
   }
 });
 

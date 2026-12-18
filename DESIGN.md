@@ -83,7 +83,8 @@ print a night the same way (`src/lib/night.ts`, `NightGroups.astro`):
   `--hairline` between rows at the same time.
 - **Rows are one line:** "**Act** · Venue, Town · $10 · also at 9". The town is
   left out for Rockford, the price when unknown. Long ones wrap; never cut
-  text off or shrink it. The dot stays at the end of a wrapped line.
+  text off or shrink it. A dot stays with the item after it, so no
+  line ends on one.
   - One act and a title: the act leads ("**Feestet** · Downtown After Dark ·
     Palace Wine Bar"). A title that only makes sense whole ("An Evening with
     X") leads by itself. The wording is `rowWords` in `src/lib/names.ts`.
