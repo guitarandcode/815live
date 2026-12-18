@@ -2434,3 +2434,5 @@ Fifteen files (Thu Dec 17 2026; weekdays checked against dates).
   bands, so it neither confirms nor contradicts this.
 - **Held:** Jones and Owen's Trio, Ho-Chunk Gaming Beloit, Dec 18 and 19 (no
   start time). All five are in the miss log.
+- **Butterfly Club, Sat Dec 19 added** (Mike Williamson Trio, 7-11 PM, same
+  listing). No weekly rule until the club confirms the holidays and 2027 (user).

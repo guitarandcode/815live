@@ -1157,9 +1157,13 @@ show is held: confirm whether it moved or was cancelled. Files in `waiting/`:
 
 - **Ho-Chunk Gaming Beloit: Jones and Owen's Trio, Fri Dec 18 and Sat Dec 19.**
   No start time; the user is getting it. Both dates are in `data/held.json`.
-- **The Butterfly Club: weekly music?** Visit Beloit says every Friday and
-  Saturday, 7-11 PM, Mike Williamson Trio, with Patti Armatto Trio on the last
-  Friday of the month. Only Dec 18 is published. Make it weekly rules?
+- **The Butterfly Club: Dec 25, Dec 26 and 2027.** Visit Beloit's listing
+  (every Friday and Saturday, 7-11 PM, Mike Williamson Trio; Patti Armatto Trio
+  on the last Friday of the month) ends Dec 26, and the next two Fridays are
+  Christmas Day and New Year's Day. Dec 18 and 19 are published; no weekly rule
+  yet (user, 2026-12-18). Needs the club to confirm: is there music Fri Dec 25
+  (a last Friday, so Patti Armatto Trio?) and Sat Dec 26, and does it go on in
+  2027, starting when?
 - **Coach's Corner: Game Night**, Thursdays 6:30 PM (music bingo, trivia and
   games; the venue's calendar). Not listed: mixed, so is it bingo or trivia?
 - **Trinadora at the Stockholm Inn:** AllEvents also has her there on first
