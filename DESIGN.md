@@ -19,7 +19,7 @@ Light is the default; the site switches to "black stock" for
 | `--accent-text` | `#ffffff` | `#141414` | Text on pink |
 | `--yellow` | `#ffd21a` | `#ffd21a` | Tape strips, ticket stub, today, skyline windows |
 | `--on-yellow` | `#141414` | `#141414` | Text on yellow (always black) |
-| `--hairline` | `#b4b0a8` | `#4a4740` | Quiet borders (empty calendar days only) |
+| `--hairline` | `#b4b0a8` | `#4a4740` | Quiet borders: empty calendar days, between rows at one start time |
 | footer bg / text / muted | `#141414` / `#e4e2dd` / `#c9c5bd` | `#0a0a0a` / `#ece9e3` / `#b9b4ab` | Footer on black stock |
 
 "Free" is a badge: yellow text on ink (light), ink text on yellow (dark).
@@ -66,7 +66,8 @@ Atkinson → `system-ui, sans-serif`.
 | Category label | Anton | 0.95rem | pink, uppercase; category, venue and artist pages only |
 | Show title | Atkinson 700 | 1.12rem / 1.25 | |
 | Body | Atkinson 400 | 16.5px / 1.55 | |
-| Venue · town · cover | Atkinson 400 | 0.95rem | venue link 700 in ink |
+| Venue · town · cover | Atkinson 400 | 0.95rem | venue link 700 in ink (400 in night rows) |
+| Acts under a titled night row | Atkinson 400 | 0.88rem / 1.4 | two or more acts only |
 | Nav | Anton | 1.1rem | current page: paper on ink |
 | Buttons | Atkinson 700 | 0.85–1rem, uppercase | pink, square, 3px ink offset shadow |
 
@@ -78,11 +79,22 @@ print a night the same way (`src/lib/night.ts`, `NightGroups.astro`):
 - **Groups** in this order: Music (live music, DJ, open mic), Karaoke, Bingo,
   Trivia, Comedy, Other. Each opens on an ink bar with its count; types with
   nothing on are left out. One-night pages put type buttons above, plus Free.
-- **Start times** once each, shows under them, 2px ink rule between times.
-- **Rows:** act or title in bold, the line-up if the title doesn't name it,
-  then venue · town (unless Rockford) · cover. DJ and open mic get a pink tag;
-  there's no "Live music" label. Karaoke titled just "Karaoke" leads with the
-  venue. Source and "Report a change" are on the show's page, not the row.
+- **Start times** once each, shows under them. 2px ink rule between times, 1px
+  `--hairline` between rows at the same time.
+- **Rows are one line:** "**Act** · Venue, Town · $10 · also at 9". The town is
+  left out for Rockford, the price when unknown. Long ones wrap; never cut
+  text off or shrink it. The dot stays at the end of a wrapped line.
+  - One act and a title: the act leads ("**Feestet** · Downtown After Dark ·
+    Palace Wine Bar"). A title that only makes sense whole ("An Evening with
+    X") leads by itself. The wording is `rowWords` in `src/lib/names.ts`.
+  - Two or more acts and a title: the title leads, the acts it doesn't name go
+    on a smaller second line. No title: "Headliner with Opener" leads.
+  - Karaoke titled just "Karaoke": "**Venue** · Town", Rockford included.
+  - The pink DJ / Open mic tag comes right after the bold name; there's no
+    "Live music" label.
+- **Tapping:** a row is at least 44px tall and all of it opens the show's page;
+  the venue and "also at" times are their own links on top. Source and
+  "Report a change" are on the show's page, not the row.
 - **One row per act per venue per night** (`scripts/social/lineup.mjs`, shared
   with the images): "also at 9", linked to that slot's page. Every count on
   the site counts these rows.

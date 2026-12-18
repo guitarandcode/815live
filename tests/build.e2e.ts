@@ -34,6 +34,11 @@ function homeNights(html: string) {
   }));
 }
 const shownNight = (html: string) => homeNights(html).find((n) => !n.hidden)!;
+/** A row's lines as a reader sees them, by show id: the one-line row, then the acts under it. */
+function rowLines(html: string, id: string): string[] {
+  const row = html.match(new RegExp(`<li class="row[^"]*" data-row="${id}"[^>]*>([\\s\\S]*?)</li>`))![1];
+  return [...row.matchAll(/<p class="row-[a-z]+"[^>]*>([\s\S]*?)<\/p>/g)].map((m) => unescape(m[1].replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim());
+}
 const unescape = (s: string) => s.replaceAll('&#39;', "'").replaceAll('&amp;', '&');
 
 /** Group id -> [count on the bar, count on its button, rows printed] for one night's HTML. */
@@ -207,7 +212,8 @@ test('groups, buttons and merged rows agree, on home, /tonight, date pages and t
   const read = (f: string) => readFileSync(`dist/${f}`, 'utf8');
   for (const html of [shownNight(homeHtml).html, read('tonight.html'), read('date/2026-10-29.html')]) {
     assert.deepEqual(groupCounts(html), { music: [1, 1, 1] });
-    assert.match(html, /7 PM<\/time>[\s\S]*href="\/shows\/2026-10-29-fixture-hall-early"[\s\S]*also at <a href="\/shows\/2026-10-29-fixture-hall-late">9:30<\/a>/);
+    assert.match(html, /7 PM<\/time>[\s\S]*href="\/shows\/2026-10-29-fixture-hall-early"[\s\S]*also at\s*<a [^>]*href="\/shows\/2026-10-29-fixture-hall-late"[^>]*>9:30<\/a>/);
+    assert.deepEqual(rowLines(html, '2026-10-29-fixture-hall-early'), ['Fixture Band · Fixture Hall · also at 9:30']);
   }
   // The weekend: a heading per day with its groups inside; Friday's two stages are one row.
   const weekend = read('this-weekend.html');
@@ -219,6 +225,23 @@ test('groups, buttons and merged rows agree, on home, /tonight, date pages and t
   // Real listings: every bar, button and row count matches, every night the page carries.
   for (const n of homeNights(buildAt('2026-12-18T17:00:00Z').homeHtml))
     for (const [g, [bar, button, rows]] of Object.entries(groupCounts(n.html))) assert.deepEqual([bar, button], [rows, rows], `${n.date} ${g}`);
+});
+
+test('rows: one line each; acts go underneath only for a titled show with two or more', () => {
+  const { homeHtml } = buildAt('2026-12-18T17:00:00Z');
+  const pages = [shownNight(homeHtml).html, ...['tonight', 'this-weekend', 'date/2026-12-18'].map((f) => readFileSync(`dist/${f}.html`, 'utf8'))];
+  for (const html of pages) {
+    const row = (id: string) => rowLines(html, `2026-12-18-${id}`);
+    assert.deepEqual(row('palace-wine-bar-feestet'), ['Feestet · Downtown After Dark · Palace Wine Bar']);
+    assert.deepEqual(row('neighbors-bar-and-grill-rollin-dubs'), ['Rollin Dubs · Neighbors Bar & Grill, Loves Park']);
+    assert.deepEqual(row('district-la-noche-buena-suena-asi'), [
+      'La Noche Buena Suena Así · District · $25',
+      'Grupo Altiro, Banda Peñasco de Zacatecas, Vagos, Tridente y Su Legión',
+    ]);
+    assert.deepEqual(row('maxines-social-karaoke'), ["Maxine's Social · Beloit"]);
+    assert.deepEqual(row('rock-a-bago-karaoke'), ['Rock-A-Bago · Rockford']); // the town shows even for Rockford
+    assert.match(html, />DJ Turn 1<\/a>\s*<span class="tag">DJ<\/span>\s*· Feral &amp; Festive/);
+  }
 });
 
 test('the home page turns over at 4 AM by itself, before any rebuild', () => {
@@ -309,7 +332,7 @@ test('listings show their source, last-checked date and a report link', () => {
   // Partial line-ups say more acts are coming.
   buildAt('2026-10-27T18:00:00Z', { data: FIXTURES });
   assert.match(readFileSync('dist/shows/2026-10-28-fixture-hall.html', 'utf8'), /Fixture Band, more TBA/);
-  assert.match(readFileSync('dist/tomorrow.html', 'utf8'), /Fixture Band, more TBA/);
+  assert.match(rowLines(readFileSync('dist/tomorrow.html', 'utf8'), '2026-10-28-fixture-hall')[0], /^Fixture Band, more TBA · Wednesday Fixture Show · Fixture Hall/);
 });
 
 test('tonight, tomorrow and free landing pages', () => {
