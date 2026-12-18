@@ -54,7 +54,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data
           git commit -m "Ingest: update listings ($(date -u +%Y-%m-%d))"
-          git push
+          bash scripts/ingest/push.sh
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
       - name: Trigger deploy hook (no data changes)
