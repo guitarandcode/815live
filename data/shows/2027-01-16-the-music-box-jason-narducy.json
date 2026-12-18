@@ -1,0 +1,17 @@
+{
+  "date": "2027-01-16",
+  "startTime": "20:00",
+  "venue": "the-music-box",
+  "category": "live-music",
+  "artists": [
+    "jason-narducy"
+  ],
+  "cover": 18.85,
+  "notes": "Tickets from $18.85.",
+  "checked": "2026-12-18",
+  "source": {
+    "type": "manual",
+    "url": "https://themusicboxrockford.com/",
+    "kind": "venue"
+  }
+}

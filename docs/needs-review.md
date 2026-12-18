@@ -1145,13 +1145,9 @@ Published: Grand Avenue Pub Jan 9, Buster's May 15 and Aug 7, Life Church
 - ~~Tap 251, Machesney Park: Danny Grams, Fri Dec 18, 7–10 PM~~: resolved
   2026-12-18. The user confirmed 11700 N 2nd St and OK'd a TIGER/Line
   intersection; published with new venue `tap-251`.
-- **Rock & Roll Institute "Fall Two" Singer Songwriter Show, Sat Dec 19,
-  The Music Box.** The group's flyer and Facebook post give the date and
-  venue but no time or price, and the Music Box site renders no events
-  without JavaScript. Publish under `the-music-box` (one show, the group as
-  the act, as in the Jan 2 item above) once a time is known. In `waiting/`
-  as `2026-12_rock-and-roll-institute-music-box-dec-19.jpg` and
-  `2026-12_rock-and-roll-institute-music-box-dec-19-fb-post.jpg`.
+- ~~Rock & Roll Institute "Fall Two" Singer Songwriter Show, Sat Dec 19, The
+  Music Box~~: resolved 2026-12-18. The user confirmed 7 PM and $12.57 from
+  the venue's site; published as "Rock N Roll Institute Songwriter Evening".
 - **SALT New Year's Eve, Thu Dec 31: Paul Bronson's time.** The flyer
   lists "Live Music with Paul Bronson" under the dinner (open 4 PM;
   six-course tasting menu) with no set time. The 10 PM–2 AM celebration

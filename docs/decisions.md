@@ -2361,3 +2361,19 @@ Fifteen files (Thu Dec 17 2026; weekdays checked against dates).
   are now structured, so the list doesn't depend on parsing needs-review
   prose. needs-review keeps the full story, and items with no date (undated
   flyers, possible weekly nights) stay only there.
+
+## Music Box: eight shows and a 7-day full-list check (2026-12-18)
+
+- **Published, confirmed by the user from themusicboxrockford.com:** JF.
+  Gaziano & Beat Merchants Dec 18; Rock N Roll Institute Songwriter Evening
+  Dec 19 (the held "Fall Two" show); Karaoke & Open Mic Night Dec 29, Jan 12
+  and Jan 26; Jason Narducy Jan 16; The Shitunauts with Randy Sabien and Peter
+  Mulvey Feb 11 (`lineupPartial`, "& more"); Madeleine Kelson Feb 13. "From"
+  prices are recorded as the cover, as before, now with "Tickets from $X." in
+  the notes. The karaoke nights keep the earlier title and `karaoke` category,
+  with the host's name left out.
+- **Miles & Kelly, Dec 23:** notes say the venue's site shows a waiting list.
+- **`data/full-checks.json` + `npm run full-checks`:** tonight's Gaziano show
+  was missing until today (logged in the miss log). `npm run check` now warns
+  when the venue's whole list hasn't been compared for 7 days. It starts from
+  2026-12-18, the day the user went through the site.

@@ -70,11 +70,15 @@ area. Astro static site; data is one JSON file per record in `data/`
 
 ## Listing health
 
-Checks in scripts/*.mjs, all read-only except `miss` (`npm run check` runs the first four, plus
+Checks in scripts/*.mjs, all read-only except `miss` (`npm run check` runs the first five, plus
 `kevin` when a Kevin post for today is in the inbox):
 
 - `npm run held [-- --days 7]`: held items dated soon, with what's missing, from
   `data/held.json` (fields are described in `scripts/held.mjs`).
+- `npm run full-checks`: venues that need their whole list compared by hand
+  (The Music Box, every 7 days; its site can't be automated). After comparing
+  every date on the venue's list with ours, set its `checked` in
+  `data/full-checks.json`. Checking one show doesn't count.
 - `npm run stale [-- --days 3 --max-age 14]`: upcoming listings not re-checked lately.
 - `npm run gaps [-- --days 14]`: venues with nothing coming up.
 - `npm run recurring [-- --max-age 30]`: weekly rules with old checks or `months` running out.

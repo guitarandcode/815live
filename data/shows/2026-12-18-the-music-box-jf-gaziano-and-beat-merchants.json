@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-18",
+  "startTime": "20:00",
+  "venue": "the-music-box",
+  "category": "live-music",
+  "artists": [
+    "jf-gaziano-and-beat-merchants"
+  ],
+  "cover": 20.11,
+  "notes": "Tickets from $20.11.",
+  "checked": "2026-12-18",
+  "source": {
+    "type": "manual",
+    "url": "https://themusicboxrockford.com/",
+    "kind": "venue"
+  }
+}
