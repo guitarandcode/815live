@@ -1,0 +1,15 @@
+{
+  "date": "2027-01-16",
+  "startTime": "19:00",
+  "venue": "rock-a-bago",
+  "category": "live-music",
+  "artists": [
+    "the-rocksurfers"
+  ],
+  "checked": "2026-12-18",
+  "source": {
+    "type": "manual",
+    "url": "https://www.facebook.com/RockRockABagoHall/events",
+    "kind": "venue"
+  }
+}

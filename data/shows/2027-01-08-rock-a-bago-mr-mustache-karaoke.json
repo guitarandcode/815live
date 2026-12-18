@@ -1,0 +1,14 @@
+{
+  "date": "2027-01-08",
+  "startTime": "20:00",
+  "venue": "rock-a-bago",
+  "category": "karaoke",
+  "title": "Mr. Mustache Karaoke Night",
+  "artists": [],
+  "checked": "2026-12-18",
+  "source": {
+    "type": "manual",
+    "url": "https://www.facebook.com/RockRockABagoHall/events",
+    "kind": "venue"
+  }
+}
