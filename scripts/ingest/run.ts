@@ -4,6 +4,7 @@
 //   --full     refetch every source page, ignoring saved lastmod state
 //   --dry-run  fetch and parse, print what would change, write nothing
 // One failing adapter doesn't stop the others; the exit code is 1 if any failed.
+// A source that answers 403 only warns until it has gone a week without a clean read.
 import { join } from 'node:path';
 import * as fozzys from './adapters/fozzys.ts';
 import * as hardRock from './adapters/hard-rock-rockford.ts';
@@ -11,6 +12,7 @@ import * as inscape from './adapters/inscape-collective.ts';
 import * as mendelssohn from './adapters/mendelssohn-pac.ts';
 import * as rplNordlof from './adapters/rpl-nordlof.ts';
 import * as salt from './adapters/salt.ts';
+import { isShortBlock } from './lib/http.ts';
 import { DATA, readJson, reconcile, writeJson } from './lib/store.ts';
 import { chicagoDate } from '../../src/lib/time.ts';
 
@@ -46,6 +48,10 @@ for (const adapter of ADAPTERS) {
     if (dryRun) for (const line of changes.details) console.log(`    ${line}`);
     if (result.log.some((l) => l.startsWith('WARN'))) console.log(`::warning::${adapter.id} had pages it couldn't parse`);
   } catch (e) {
+    if (isShortBlock(e, checked[adapter.id], today)) {
+      console.log(`::warning::[${adapter.id}] blocked us, listings kept (last read ${checked[adapter.id]}): ${(e as Error).message}`);
+      continue;
+    }
     failed = true;
     console.log(`::error::[${adapter.id}] ${(e as Error).message}`);
   }

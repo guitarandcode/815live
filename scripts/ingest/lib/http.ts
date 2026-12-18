@@ -13,6 +13,21 @@ const hostDelay = new Map<string, number>();
 
 export class RobotsBlocked extends Error {}
 
+/** The site answered 403: it's refusing the bot, so stop (no retry, no way around it). */
+export class SourceBlocked extends Error {}
+
+const BLOCKED_GRACE_DAYS = 7;
+
+/**
+ * True when a failed source should only warn: it answered 403 and was last read
+ * cleanly within the past week. Its listings stay up meanwhile. A longer block,
+ * or any other error, still fails the run.
+ */
+export function isShortBlock(e: unknown, lastChecked: string | undefined, today: string): boolean {
+  if (!(e instanceof SourceBlocked) || !lastChecked) return false;
+  return (Date.parse(today) - Date.parse(lastChecked)) / 86_400_000 <= BLOCKED_GRACE_DAYS;
+}
+
 async function pause(host: string) {
   const wait = (lastHit.get(host) ?? 0) + (hostDelay.get(host) ?? PAUSE_MS) - Date.now();
   if (wait > 0) await new Promise((r) => setTimeout(r, wait));
@@ -69,6 +84,7 @@ export async function fetchResponse(url: string): Promise<Fetched> {
       current = new URL(res.headers.get('location')!, current).href;
       continue;
     }
+    if (res.status === 403) throw new SourceBlocked(`HTTP 403 for ${current}`);
     if (!res.ok) throw new Error(`HTTP ${res.status} for ${current}`);
     const body = await res.arrayBuffer();
     return {
