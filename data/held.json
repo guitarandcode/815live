@@ -1,0 +1,272 @@
+[
+  {
+    "id": "2026-12-18-best-dam-bar-karaoke",
+    "date": "2026-12-18",
+    "venue": "Best Dam Bar, Davis",
+    "act": "Karaoke",
+    "category": "karaoke",
+    "missing": [
+      "start time"
+    ],
+    "files": [
+      "waiting/2026-12_best-dam-bar-december-events.jpg",
+      "waiting/2026-12_best-dam-bar-december-events-2.png"
+    ]
+  },
+  {
+    "id": "2026-12-18-district-la-noche-buena",
+    "date": "2026-12-18",
+    "startTime": "20:45",
+    "endTime": "01:00",
+    "venue": "District, Rockford",
+    "act": "BAILE: La Noche Buena Suena Así",
+    "missing": [
+      "who plays, and whether it is a live band or DJs"
+    ],
+    "files": [
+      "waiting/2026-12_district-la-noche-buena-baile-dec-18.png"
+    ]
+  },
+  {
+    "id": "2026-12-18-tipsys-tavern-dj-graves",
+    "date": "2026-12-18",
+    "startTime": "21:00",
+    "venue": "Tipsy's Tavern (town unknown)",
+    "act": "DJ Graves, Ugly Christmas Sweater Party",
+    "category": "dj",
+    "missing": [
+      "venue town and address"
+    ],
+    "files": [
+      "waiting/2026-12_tipsys-tavern-dj-graves-dec-18.jpg"
+    ]
+  },
+  {
+    "id": "2026-12-19-mullarkeys-the-killer-bs",
+    "date": "2026-12-19",
+    "startTime": "14:00",
+    "venue": "Mullarkey's Bar & Grill, Mount Morris",
+    "act": "The Killer B's",
+    "category": "live-music",
+    "missing": [
+      "your call: is Mount Morris in the coverage area?"
+    ],
+    "files": [
+      "waiting/2026-12_mullarkeys-december-lineup.jpg"
+    ]
+  },
+  {
+    "id": "2026-12-19-the-music-box-rock-and-roll-institute",
+    "date": "2026-12-19",
+    "venue": "The Music Box, Rockford",
+    "act": "Rock & Roll Institute Singer Songwriter Show",
+    "category": "live-music",
+    "missing": [
+      "start time"
+    ],
+    "files": [
+      "waiting/2026-12_rock-and-roll-institute-music-box-dec-19.jpg",
+      "waiting/2026-12_rock-and-roll-institute-music-box-dec-19-fb-post.jpg"
+    ]
+  },
+  {
+    "id": "2026-12-24-marys-market-roscoe",
+    "date": "2026-12-24",
+    "venue": "Mary's Market, Roscoe",
+    "act": "Christmas Eve",
+    "missing": [
+      "whether there is music (the venue only says Holiday Hours)"
+    ]
+  },
+  {
+    "id": "2026-12-25-buchanan-st-pub-bad-santa",
+    "date": "2026-12-25",
+    "startTime": "19:00",
+    "venue": "Buchanan St Pub, Belvidere",
+    "act": "Bad Santa: Unclaimed Freight Christmas Party",
+    "missing": [
+      "whether Unclaimed Freight is a band"
+    ],
+    "files": [
+      "waiting/2026-12_buchanan-st-pub-december-lineup.png",
+      "waiting/2026-12_buchanan-st-pub-december-lineup-2.png"
+    ]
+  },
+  {
+    "id": "2026-12-31-buchanan-st-pub-nye",
+    "date": "2026-12-31",
+    "startTime": "20:00",
+    "venue": "Buchanan St Pub, Belvidere",
+    "act": "New Year's Eve Party",
+    "missing": [
+      "what the entertainment is"
+    ],
+    "files": [
+      "waiting/2026-12_buchanan-st-pub-december-lineup-2.png"
+    ]
+  },
+  {
+    "id": "2026-12-31-marys-market-roscoe",
+    "date": "2026-12-31",
+    "venue": "Mary's Market, Roscoe",
+    "act": "New Year's Eve",
+    "missing": [
+      "whether there is music (the venue only says Holiday Hours)"
+    ]
+  },
+  {
+    "id": "2026-12-31-salt-paul-bronson",
+    "date": "2026-12-31",
+    "venue": "SALT., Rockford",
+    "act": "Paul Bronson (New Year's Eve dinner)",
+    "category": "live-music",
+    "missing": [
+      "start time"
+    ],
+    "files": [
+      "waiting/2026-12_salt-new-years-eve.jpg"
+    ]
+  },
+  {
+    "id": "2026-12-31-lombardi-club-rat-pack-review",
+    "date": "2026-12-31",
+    "startTime": "15:00",
+    "endTime": "18:00",
+    "venue": "The Lombardi Club (town unknown)",
+    "act": "The Rat Pack Review with Jenny Winterland",
+    "category": "live-music",
+    "missing": [
+      "the year (the flyer says Wednesday; Dec 31, 2026 is a Thursday)",
+      "venue town and address"
+    ],
+    "files": [
+      "waiting/2026-12_rat-pack-review-lombardi-club-nye.jpg",
+      "waiting/2026-12_rat-pack-review-lombardi-club-nye-2.jpg"
+    ]
+  },
+  {
+    "id": "2026-12-31-smsf-club-audiodrive",
+    "date": "2026-12-31",
+    "startTime": "19:00",
+    "endTime": "22:00",
+    "venue": "SM&SF Club (town unknown)",
+    "act": "Audiodrive",
+    "category": "live-music",
+    "missing": [
+      "venue town and address"
+    ],
+    "files": [
+      "waiting/2026-12_smsf-club-audiodrive-nye.jpeg",
+      "waiting/2026-12_smsf-club-audiodrive-nye-2.png"
+    ]
+  },
+  {
+    "id": "2027-01-01-mullarkeys-chris-lewis",
+    "date": "2027-01-01",
+    "startTime": "13:00",
+    "endTime": "16:00",
+    "venue": "Mullarkey's Bar & Grill, Mount Morris",
+    "act": "Chris Lewis",
+    "category": "live-music",
+    "missing": [
+      "your call: is Mount Morris in the coverage area?"
+    ],
+    "files": [
+      "waiting/2026-12_mullarkeys-december-lineup.jpg"
+    ]
+  },
+  {
+    "id": "2027-01-02-hard-rock-rock-and-roll-institute",
+    "date": "2027-01-02",
+    "venue": "Hard Rock Casino Rockford",
+    "act": "Rock and Roll Institute winter camp show",
+    "category": "live-music",
+    "missing": [
+      "start time"
+    ]
+  },
+  {
+    "id": "2027-01-08-lyran-society-knott-us-benefit",
+    "date": "2027-01-08",
+    "startTime": "18:00",
+    "venue": "Lyran Society, Rockford",
+    "act": "Benefit for Knott Us Band",
+    "category": "live-music",
+    "missing": [
+      "confirm it's at the Lyran Club, 1115 4th Ave (venue lyran-club)"
+    ]
+  },
+  {
+    "id": "2027-01-22-marys-place-house-brotherhood",
+    "date": "2027-01-22",
+    "startTime": "20:00",
+    "venue": "Mary's Place, Rockford",
+    "act": "The House Brotherhood",
+    "category": "live-music",
+    "missing": [
+      "the date (event page: Fri Jan 22; its text: Friday, January 27th)"
+    ],
+    "files": [
+      "waiting/2027-01_marys-place-house-brotherhood.png"
+    ]
+  },
+  {
+    "id": "2027-04-10-american-center-that-70s-band",
+    "date": "2027-04-10",
+    "startTime": "19:30",
+    "endTime": "22:00",
+    "venue": "\"American Center\", Rockton",
+    "act": "That 70's Band Chicagoland (Hope Foundation)",
+    "category": "live-music",
+    "missing": [
+      "venue address"
+    ],
+    "files": [
+      "waiting/2027-01_that-70s-band-2027-show-dates.jpg"
+    ]
+  },
+  {
+    "id": "2027-06-23-alchemy-that-70s-band",
+    "date": "2027-06-23",
+    "startTime": "18:00",
+    "endTime": "21:00",
+    "venue": "Alchemy, Rockford",
+    "act": "That 70's Band Chicagoland",
+    "category": "live-music",
+    "missing": [
+      "which Alchemy: at Aldeen or at Giovanni's"
+    ],
+    "files": [
+      "waiting/2027-01_that-70s-band-2027-show-dates.jpg"
+    ]
+  },
+  {
+    "id": "2027-07-09-music-on-chicago-synergy-band",
+    "date": "2027-07-09",
+    "startTime": "20:00",
+    "venue": "Music on Chicago, Freeport",
+    "act": "The Synergy Band",
+    "category": "live-music",
+    "missing": [
+      "venue address"
+    ],
+    "files": [
+      "waiting/2026-11_synergy-band-2026-schedule.jpg"
+    ]
+  },
+  {
+    "id": "2027-08-27-beats-and-eats-that-70s-band",
+    "date": "2027-08-27",
+    "startTime": "19:00",
+    "endTime": "22:00",
+    "venue": "\"Beats and Eats\", Freeport",
+    "act": "That 70's Band Chicagoland",
+    "category": "live-music",
+    "missing": [
+      "venue address"
+    ],
+    "files": [
+      "waiting/2027-01_that-70s-band-2027-show-dates.jpg"
+    ]
+  }
+]

@@ -4,6 +4,10 @@ Listings and facts that were found but not published because something is
 uncertain. Each entry says what was found, where, and what's unclear.
 Publish by adding the JSON under `data/` once resolved.
 
+Every held show with a known, upcoming date also has an entry in
+`data/held.json`, which `npm run held` reads. Delete the entry when the show is
+published or dropped.
+
 ## Music Box: "Tuesday Night Music Club" (Oct 27)
 
 Listed as live music from the venue listing the user pasted ("Hosted by Mossy
@@ -178,78 +182,15 @@ search found no link between the band and Mort's in Freeport. Also in
 `waiting/`. A third copy (2026-10-30 inbox), same flyer, still no town; in
 `waiting/` as `2026-10_morts-pub-regal-beagle-3.jpg`.
 
-## Rascals Bar and Grill: Halloween party with "The Wolfman", Sat Oct 31, 8 PM–midnight
+## ~~Rascals Bar and Grill: venue address~~
 
-A screenshot of the bar's Facebook post (2026-10-26 inbox) says live
-entertainment by "the one and only Wolfman", 8–12 PM, on Halloween night. The
-graphic shows DJ decks, so it's unclear whether Wolfman is a DJ or a
-performer. The post gives no town; directories (Superpages, Sirved, BringFido)
-list Rascals Bar & Grill at 5223 Torque Rd, Loves Park 61111, but the bar has
-no website to confirm it's the same Rascals. No venue record yet. The
-screenshot is in `waiting/`.
-
-Also waiting on the venue: **"Bingo for a Cause"** (Christmas for Kids
-benefit), Thu Nov 19, 7 PM, at "Rascal's Bar & Grill" (flyer, 2026-10-28
-evening inbox; no weekday stated, no town). It would be a one-off `bingo`
-show. A Thanksgiving Eve bar-crawl flyer in the same inbox puts Rascals on a
-bus route with Ashley's Dirty Martini, Neighbors, Top Dog, Legends, Easy Tiger
-and Windsor Pizza Parlor, which supports the Loves Park location but still
-isn't the bar's own word. In `waiting/`.
-
-Also waiting on the venue: the bar's **November band line-up** (Facebook
-post screenshot, 2026-11-02 inbox; no town again), all 2026 weekdays check
-out: Sat Nov 7 That Gurl 8–11; Fri Nov 13 The Sensations 8–11 (existing
-artist `sensations`); Sat Nov 14 Hang 10 8–12 (probably existing `hang-ten`,
-"Hang Ten"); Sat Nov 21 Wait, What? 8–11 (`wait-what`); Fri Nov 27 karaoke
-8–12 (host name left out); Sat Nov 28 Rollin Whiskey 8–12
-(`rollin-whiskey`). Publish once the Loves Park address is confirmed. In
-`waiting/` as `2026-11_rascals-november-lineup.png`.
-
-That Gurl's own post (2026-11-03 inbox) re-confirms Sat Nov 7 at 8 PM at
-"Rascals Bar and Grill", but it doesn't give a town either (and Facebook
-labels the post "AI content"). Held until the town is confirmed. In
-`waiting/` as `2026-11_rascals-that-gurl.jpg`.
-
-A second screenshot of the same November line-up (2026-11-06 inbox, same
-six dates and times, still no town) is in `waiting/` as
-`2026-11_rascals-november-lineup-2.png`. Nothing new.
-
-New (2026-11-19 inbox): a band photo flyer reading "Saturday, November 21st
-/ Rascals Bar • Loves Park / 8pm" (Nov 21, 2026 is a Saturday). It's the
-first source to name the town, which supports the directories' Loves Park
-address (5223 Torque Rd) but still isn't the bar's own word or a street
-address. The act isn't named on the image; the line-up has Wait, What? that
-night (8–11), so it's probably their post. Not published: no venue record
-yet, and the act is a guess. In `waiting/` as
-`2026-11_rascals-loves-park-nov-21.jpg`.
-
-New (2026-11-23 inbox): Rollin' Whiskey's own Facebook event, "Rollin'
-Whiskey at Rascal's", Sat Nov 28, 8 PM (no end time), location "Rascals Bar
-and Grill" with no town or address. Matches the line-up's Nov 28 entry.
-Still held on the venue. In `waiting/` as
-`2026-11_rascals-rollin-whiskey-nov-28.png`.
-
-Another screenshot of that event (2026-11-28 inbox): "Tomorrow at 8PM",
-"Rascals Bar and Grill", event by Rollin Whiskey, Facebook event 947848301593246.
-It's tagged "Loves Park, Illinois" but still gives no street address. Same
-facts, so it's held too. In `waiting/` as
-`2026-11_rascals-rollin-whiskey-nov-28-2.png`.
-
-New (2026-12-03): The Real Deal's own schedule (updated 12-1-2026) prints
-"Rascals Bar & Grill, 5223 Torque Rd, Loves Park, IL" for Sat May 1 and Sat
-Aug 7, 2027, 8 PM. That's the first source with the street address, but
-it's the band's, not the bar's. The schedule's other dates were published;
-these two are held with the rest of Rascals. If this settles it, create
-`rascals-bar-and-grill` (Census geocode) and publish everything above. The
-schedule is in `waiting/` as `2026-12_the-real-deal-schedule-2026-12-01.png`
-(its 15 published listings point there; update `source.file` when it moves
-to `bands/the-real-deal/`).
-
-New (2026-12-17 inbox): the bar's own Facebook post (screenshot): Vintage
-Vinyl (existing artist `vintage-vinyl`), "60's–70's classic rock & roll",
-Sat Dec 19, 8–12 (Dec 19, 2026 is a Saturday). No town or address in the
-post. It would be a `live-music` one-off, 20:00–00:00. Held with the rest of
-Rascals. In `waiting/` as `2026-12_rascals-vintage-vinyl-dec-19.png`.
+Resolved 2026-12-18: the user confirmed 5223 Torque Rd, Loves Park 61111
+(Census match), so the venue is `rascals-bar-and-grill`. Published: Vintage
+Vinyl Dec 19, The Real Deal May 1 and Aug 7, 2027. The October and November
+nights held here (Halloween, Bingo for a Cause, the November band line-up)
+had passed and were not added. All the files are in
+`venues/rascals-bar-and-grill/`, except The Real Deal's schedule, which is in
+`bands/the-real-deal/`.
 
 ## RPL Nordlof Center: library times vs. Crossroads times
 
@@ -1201,14 +1142,9 @@ Published: Grand Avenue Pub Jan 9, Buster's May 15 and Aug 7, Life Church
 
 ## Inbox 2026-12-17 (scheduled): held items
 
-- **Tap 251, Machesney Park: Danny Grams, Fri Dec 18, 7–10 PM.** The bar's
-  flyer ("Live Acoustic Music!") names no address. Rock River Current
-  (March 2025) puts Tap 251 in the former Chugger's at 11700 N 2nd St,
-  Machesney Park, IL 61115, but the Census geocoder has no match for that
-  address (tried with Machesney Park, Roscoe and ZIP only). Needs a
-  confirmed address and coordinates (TIGER/Line intersection with your OK)
-  before the venue and listing go in. `danny-grams` already exists. In
-  `waiting/` as `2026-12_tap-251-danny-grams-dec-18.jpg`.
+- ~~Tap 251, Machesney Park: Danny Grams, Fri Dec 18, 7–10 PM~~: resolved
+  2026-12-18. The user confirmed 11700 N 2nd St and OK'd a TIGER/Line
+  intersection; published with new venue `tap-251`.
 - **Rock & Roll Institute "Fall Two" Singer Songwriter Show, Sat Dec 19,
   The Music Box.** The group's flyer and Facebook post give the date and
   venue but no time or price, and the Music Box site renders no events

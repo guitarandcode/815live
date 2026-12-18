@@ -2344,3 +2344,20 @@ Fifteen files (Thu Dec 17 2026; weekdays checked against dates).
   (Paul Bronson time); Grand Avenue Pub calendar comments (7:30 vs 8 PM for
   Some Friends of Mine).
 - Nothing skipped.
+
+## Rascals, Tap 251 and the held list (2026-12-18)
+
+- **Rascals Bar and Grill** (new venue, address confirmed by the user, Census
+  match): Vintage Vinyl Sat Dec 19, 8 PM–midnight (the bar's post), and The
+  Real Deal Sat May 1 and Aug 7, 2027, 8 PM (the band's schedule). Past held
+  nights weren't added. The band's schedule is now fully used, so it moved to
+  `bands/the-real-deal/` and its 15 other listings' `source.file` follows.
+- **Tap 251** (new venue, address confirmed by the user): no Census match for
+  11700 N 2nd St. With the user's OK, coordinates are the N 2nd St (IL 251) /
+  Hononegah Rd / Elevator Rd intersection from Census TIGER/Line 2025 roads
+  (`tl_2025_17201_roads`). The matching address-range file starts the 11800
+  block there, so 11700 is just south of it. Danny Grams tonight, 7–10 PM.
+- **`data/held.json` + `npm run held`:** held shows with a known upcoming date
+  are now structured, so the list doesn't depend on parsing needs-review
+  prose. needs-review keeps the full story, and items with no date (undated
+  flyers, possible weekly nights) stay only there.

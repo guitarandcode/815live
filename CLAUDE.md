@@ -70,9 +70,11 @@ area. Astro static site; data is one JSON file per record in `data/`
 
 ## Listing health
 
-Checks in scripts/*.mjs, all read-only except `miss` (`npm run check` runs the first three, plus
+Checks in scripts/*.mjs, all read-only except `miss` (`npm run check` runs the first four, plus
 `kevin` when a Kevin post for today is in the inbox):
 
+- `npm run held [-- --days 7]`: held items dated soon, with what's missing, from
+  `data/held.json` (fields are described in `scripts/held.mjs`).
 - `npm run stale [-- --days 3 --max-age 14]`: upcoming listings not re-checked lately.
 - `npm run gaps [-- --days 14]`: venues with nothing coming up.
 - `npm run recurring [-- --max-age 30]`: weekly rules with old checks or `months` running out.
@@ -179,7 +181,10 @@ For each other file in `inbox/`:
    don't get one.
 7. Anything ambiguous (unclear year or time, unverified venue, conflicting
    details, music-or-other unclear, unreadable file): publish what's certain, log the rest in
-   `docs/needs-review.md`, and move the file to `waiting/`.
+   `docs/needs-review.md`, and move the file to `waiting/`. If a held item has
+   a known upcoming date, also add it to `data/held.json` (one entry per date,
+   `missing` says what to find out; fields in `scripts/held.mjs`). Delete its
+   entry when it's published or dropped, and update `files` if a file moves.
 8. Log notable calls in `docs/decisions.md`, then test, build, commit, push,
    and summarize what was added, skipped and moved to waiting.
 

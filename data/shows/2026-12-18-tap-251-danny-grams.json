@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-18",
+  "startTime": "19:00",
+  "endTime": "22:00",
+  "venue": "tap-251",
+  "category": "live-music",
+  "artists": [
+    "danny-grams"
+  ],
+  "checked": "2026-12-18",
+  "source": {
+    "type": "manual",
+    "kind": "venue",
+    "file": "venues/tap-251/2026-12_tap-251-danny-grams-dec-18.jpg"
+  }
+}

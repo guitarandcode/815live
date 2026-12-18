@@ -21,6 +21,7 @@
     "stale": "node scripts/stale.mjs",
     "gaps": "node scripts/gaps.mjs",
     "recurring": "node scripts/recurring.mjs",
+    "held": "node scripts/held.mjs",
     "kevin": "node scripts/kevin.mjs",
     "miss": "node scripts/miss.mjs",
     "miss-report": "node scripts/miss.mjs --report",

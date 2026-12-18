@@ -1,0 +1,11 @@
+{
+  "name": "Tap 251",
+  "address": "11700 N 2nd St",
+  "city": "Machesney Park",
+  "state": "IL",
+  "zip": "61115",
+  "lat": 42.42919,
+  "lng": -89.0166,
+  "coordsSource": "No Census address match. Coordinates are the N 2nd St (IL 251) / Hononegah Rd / Elevator Rd intersection from Census TIGER/Line 2025 roads (Winnebago County, IL), where the 11800 block starts; the bar, at 11700, is just south of it.",
+  "description": "Bar on North 2nd Street (IL 251) in Machesney Park."
+}

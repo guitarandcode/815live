@@ -1,5 +1,5 @@
-// Morning report: stale listings, venue gaps and the weekly-rule audit in one
-// go, each with its default settings. If the inbox holds a pasted Kevin post
+// Morning report: held items, stale listings, venue gaps and the weekly-rule
+// audit in one go, each with its default settings. If the inbox holds a pasted Kevin post
 // for today, the cross-check runs too (the file stays in the inbox; processing
 // the inbox files it under kevin/ as usual). Read-only.
 //
@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import { chicagoDate } from '../src/lib/time.ts';
 import { auditRecurring, formatRecurring } from './recurring.mjs';
 import { findGaps, formatGaps } from './gaps.mjs';
+import { findHeld, formatHeld } from './held.mjs';
 import { KEVIN_MARK, readPost, runKevin } from './kevin.mjs';
 import { DATA_DIR, SOURCES_DIR, loadData } from './lib/listings.mjs';
 import { findStale, formatReport } from './stale.mjs';
@@ -31,6 +32,8 @@ export function morningReport({ dataDir = DATA_DIR, inbox = join(SOURCES_DIR, 'i
   const out = [];
   const section = (title, lines) => out.push(`== ${title} ==`, ...lines, '');
 
+  const held = { today, days: 7 };
+  section('Held items', formatHeld(findHeld({ dataDir, ...held }), held));
   const stale = { today, days: 3, maxAge: 14 };
   section('Stale listings', formatReport(findStale({ data, ...stale }), stale));
   const gaps = { today, days: 14 };

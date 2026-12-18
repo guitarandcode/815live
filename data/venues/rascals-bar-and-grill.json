@@ -1,0 +1,18 @@
+{
+  "name": "Rascals Bar and Grill",
+  "aliases": [
+    "Rascals Bar & Grill",
+    "Rascal's Bar and Grill",
+    "Rascal's Bar & Grill",
+    "Rascals Bar",
+    "Rascals",
+    "Rascal's"
+  ],
+  "address": "5223 Torque Rd",
+  "city": "Loves Park",
+  "state": "IL",
+  "zip": "61111",
+  "lat": 42.36108,
+  "lng": -89.01681,
+  "description": "Bar and grill on Torque Road in Loves Park."
+}

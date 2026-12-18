@@ -1,0 +1,15 @@
+{
+  "date": "2027-08-07",
+  "startTime": "20:00",
+  "venue": "rascals-bar-and-grill",
+  "category": "live-music",
+  "artists": [
+    "the-real-deal"
+  ],
+  "checked": "2026-12-18",
+  "source": {
+    "type": "manual",
+    "kind": "artist",
+    "file": "bands/the-real-deal/2026-12_the-real-deal-schedule-2026-12-01.png"
+  }
+}
