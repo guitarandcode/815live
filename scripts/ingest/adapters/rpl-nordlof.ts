@@ -56,6 +56,8 @@ export function toShow(ev: IcsEvent): IngestedShow {
 }
 
 export interface RunResult {
+  /** Newest event date the source lists, past or not (npm run quiet). */
+  newest?: string;
   refetched: Map<string, IngestedShow[]>;
   alive: Set<string>;
   state: Record<string, string>;
@@ -82,5 +84,5 @@ export async function run(_state: Record<string, string>, today: string): Promis
     refetched.set(ev.uid, deferToHandEntered([toShow(ev)], log));
   }
   if (skipped.size) log.push(`not music: ${[...skipped].join('; ')}`);
-  return { refetched, alive: new Set(events.map((e) => e.uid)), state: {}, log };
+  return { refetched, alive: new Set(events.map((e) => e.uid)), state: {}, log, newest: events.map((e) => e.start.date).sort().at(-1) };
 }

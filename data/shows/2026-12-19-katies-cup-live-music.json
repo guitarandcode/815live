@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-19",
+  "startTime": "08:00",
+  "venue": "katies-cup",
+  "category": "live-music",
+  "title": "Live Music",
+  "artists": [],
+  "checked": "2026-12-18",
+  "source": {
+    "type": "manual",
+    "url": "https://www.facebook.com/KatiesCup/",
+    "kind": "venue"
+  }
+}

@@ -114,6 +114,8 @@ export function toShows(eventSlug: string, name: string, slots: Slot[]): Ingeste
 }
 
 export interface RunResult {
+  /** Newest event date the source lists, past or not (npm run quiet). */
+  newest?: string;
   refetched: Map<string, IngestedShow[]>;
   alive: Set<string>;
   state: Record<string, string>;
@@ -128,6 +130,7 @@ export async function run(state: Record<string, string>, today: string, full = f
   const refetched = new Map<string, IngestedShow[]>();
   const next: Record<string, string> = {};
   const log: string[] = [`${pages.size} event pages in sitemap`];
+  let newest: string | undefined;
   for (const [slug, lastmod] of pages) {
     if (!full && state[slug] && state[slug] === lastmod) {
       next[slug] = lastmod;
@@ -136,6 +139,7 @@ export async function run(state: Record<string, string>, today: string, full = f
     try {
       const { name, slots, skipped } = parseEventPage(await fetchText(`https://casino.hardrock.com${EVENT_PATH}${slug}`), today);
       refetched.set(slug, toShows(slug, name, slots));
+      for (const s of slots) if (!newest || s.date > newest) newest = s.date;
       next[slug] = lastmod;
       log.push(`fetched ${slug}: ${slots.length} slot(s)${skipped.length ? `, skipped ${skipped.join('; ')}` : ''}`);
     } catch (e) {
@@ -144,5 +148,5 @@ export async function run(state: Record<string, string>, today: string, full = f
       if (state[slug]) next[slug] = '';
     }
   }
-  return { refetched, alive: new Set(pages.keys()), state: next, log };
+  return { refetched, alive: new Set(pages.keys()), state: next, log, newest };
 }

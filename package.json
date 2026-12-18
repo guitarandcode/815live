@@ -23,6 +23,7 @@
     "recurring": "node scripts/recurring.mjs",
     "held": "node scripts/held.mjs",
     "full-checks": "node scripts/full-checks.mjs",
+    "quiet": "node scripts/quiet.mjs",
     "kevin": "node scripts/kevin.mjs",
     "miss": "node scripts/miss.mjs",
     "miss-report": "node scripts/miss.mjs --report",

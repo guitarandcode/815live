@@ -1,0 +1,16 @@
+{
+  "date": "2027-01-22",
+  "startTime": "20:00",
+  "venue": "marys-place",
+  "category": "live-music",
+  "artists": [
+    "house-brotherhood"
+  ],
+  "checked": "2026-12-18",
+  "source": {
+    "type": "manual",
+    "url": "https://www.facebook.com/marysplace/",
+    "kind": "venue",
+    "file": "venues/marys-place/2027-01_marys-place-house-brotherhood.png"
+  }
+}

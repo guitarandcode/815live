@@ -1,0 +1,15 @@
+{
+  "date": "2027-01-09",
+  "startTime": "14:00",
+  "venue": "hot-rod-nellies",
+  "category": "live-music",
+  "artists": [
+    "burn-n-bush"
+  ],
+  "checked": "2026-12-18",
+  "source": {
+    "type": "manual",
+    "url": "https://www.facebook.com/hotrodnellies/",
+    "kind": "venue"
+  }
+}

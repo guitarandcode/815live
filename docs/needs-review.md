@@ -1127,13 +1127,8 @@ Published: Grand Avenue Pub Jan 9, Buster's May 15 and Aug 7, Life Church
   screenshot doesn't say whether the music is a live band or DJs. Not
   published. Once the act is known, publish as `live-music` (or `dj`).
   In `waiting/` as `2026-12_district-la-noche-buena-baile-dec-18.png`.
-- **Mary's Place: House Brotherhood, Fri Jan 22 or "Jan 27"?** Mary's
-  Place's own Facebook event ("House Brotherhood returns to Mary's Place")
-  is dated Sat Jan 23, 2027, 2 AM GMT, which is Fri Jan 22, 8 PM Chicago,
-  but its text says "Friday, January 27th at 8pm", and Jan 27, 2027 is a
-  Wednesday. Probably Fri Jan 22; not published until confirmed. Then add
-  `live-music` at 8 PM with a new artist ("The House Brotherhood"). In
-  `waiting/` as `2027-01_marys-place-house-brotherhood.png`.
+- ~~Mary's Place: House Brotherhood, Fri Jan 22 or "Jan 27"?~~: resolved
+  2026-12-18. The user confirmed Fri Jan 22, 8 PM; published.
 
 
 ## 2026-12-13 Facebook venue sweep
@@ -1148,14 +1143,8 @@ Published: Grand Avenue Pub Jan 9, Buster's May 15 and Aug 7, Life Church
 - ~~Rock & Roll Institute "Fall Two" Singer Songwriter Show, Sat Dec 19, The
   Music Box~~: resolved 2026-12-18. The user confirmed 7 PM and $12.57 from
   the venue's site; published as "Rock N Roll Institute Songwriter Evening".
-- **SALT New Year's Eve, Thu Dec 31: Paul Bronson's time.** The flyer
-  lists "Live Music with Paul Bronson" under the dinner (open 4 PM;
-  six-course tasting menu) with no set time. The 10 PM–2 AM celebration
-  (live DJ, $10, Tock link) is published as
-  `2026-12-31-salt-new-years-eve-dj`. Add Paul Bronson once his hours are
-  known (`paul-bronson` now exists). In `waiting/` as
-  `2026-12_salt-new-years-eve.jpg` (the DJ listing's `source.file` points
-  there; update it when the file moves).
+- ~~SALT New Year's Eve, Thu Dec 31: Paul Bronson's time~~: resolved
+  2026-12-18. The user confirmed 7 PM; published.
 - **Grand Avenue Pub, Sat Jan 23: Some Friends of Mine at 8 or 7:30?** The
   pub's January calendar says 8 PM (published). Under the post, a "Top fan"
   commenter replied "Well we are starting at 7:30" next to a comment from

@@ -101,19 +101,6 @@
     ]
   },
   {
-    "id": "2026-12-31-salt-paul-bronson",
-    "date": "2026-12-31",
-    "venue": "SALT., Rockford",
-    "act": "Paul Bronson (New Year's Eve dinner)",
-    "category": "live-music",
-    "missing": [
-      "start time"
-    ],
-    "files": [
-      "waiting/2026-12_salt-new-years-eve.jpg"
-    ]
-  },
-  {
     "id": "2026-12-31-lombardi-club-rat-pack-review",
     "date": "2026-12-31",
     "startTime": "15:00",
@@ -180,20 +167,6 @@
     "category": "live-music",
     "missing": [
       "confirm it's at the Lyran Club, 1115 4th Ave (venue lyran-club)"
-    ]
-  },
-  {
-    "id": "2027-01-22-marys-place-house-brotherhood",
-    "date": "2027-01-22",
-    "startTime": "20:00",
-    "venue": "Mary's Place, Rockford",
-    "act": "The House Brotherhood",
-    "category": "live-music",
-    "missing": [
-      "the date (event page: Fri Jan 22; its text: Friday, January 27th)"
-    ],
-    "files": [
-      "waiting/2027-01_marys-place-house-brotherhood.png"
     ]
   },
   {

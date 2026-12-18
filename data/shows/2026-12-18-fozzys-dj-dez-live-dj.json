@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-18",
+  "startTime": "21:00",
+  "venue": "fozzys-bar-and-grill",
+  "category": "dj",
+  "artists": [
+    "dj-dez"
+  ],
+  "checked": "2026-12-18",
+  "source": {
+    "type": "venue-site",
+    "url": "https://fozzys.net/events/dj-dez-live-dj-10/",
+    "kind": "venue",
+    "uid": "fozzys:dj-dez-live-dj-10:2026-12-18T21:00"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-26",
+  "startTime": "18:00",
+  "venue": "tipsy-hog",
+  "category": "live-music",
+  "artists": [
+    "justin-jones"
+  ],
+  "checked": "2026-12-18",
+  "source": {
+    "type": "manual",
+    "url": "https://www.facebook.com/p/TIPSY-HOG-100054497257822/",
+    "kind": "venue"
+  }
+}

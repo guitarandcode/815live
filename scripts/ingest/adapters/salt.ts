@@ -106,5 +106,5 @@ export async function run(_state: Record<string, unknown>, today: string) {
       sourceUrl: URL_EVENTS,
     };
   });
-  return { refetched: new Map([[GROUP, deferToHandEntered(shows, log)]]), alive: new Set([GROUP]), state: {}, log };
+  return { refetched: new Map([[GROUP, deferToHandEntered(shows, log)]]), alive: new Set([GROUP]), state: {}, log, newest: nights.map((n) => n.date).sort().at(-1) };
 }

@@ -90,6 +90,8 @@ export function toShow(slug: string, ev: JsonLdEvent, c: Kind): IngestedShow {
 }
 
 export interface RunResult {
+  /** Newest event date the source lists, past or not (npm run quiet). */
+  newest?: string;
   refetched: Map<string, IngestedShow[]>;
   alive: Set<string>;
   state: Record<string, string>;
@@ -106,6 +108,7 @@ export async function run(state: Record<string, string>, today: string, full = f
   const log: string[] = [`${pages.size} event pages in sitemap`];
   const oldest = addDays(today, -STALE_DAYS);
   let stale = 0;
+  let newest: string | undefined;
   for (const [slug, lastmod] of pages) {
     if (lastmod && lastmod < oldest) {
       stale++;
@@ -119,6 +122,7 @@ export async function run(state: Record<string, string>, today: string, full = f
       const ev = eventJsonLd(await fetchText(`${ORIGIN}${EVENT_PATH}${slug}`));
       next[slug] = lastmod;
       const start = local(ev.startDate);
+      if (!newest || start.date > newest) newest = start.date;
       if (start.date < today) continue;
       const c = classify(ev);
       if (/cancel/i.test(ev.eventStatus ?? '')) log.push(`skipped ${slug}: cancelled`);
@@ -145,5 +149,5 @@ export async function run(state: Record<string, string>, today: string, full = f
     }
   }
   if (stale) log.push(`${stale} page(s) untouched for over a year not fetched`);
-  return { refetched, alive: new Set(pages.keys()), state: next, log };
+  return { refetched, alive: new Set(pages.keys()), state: next, log, newest };
 }

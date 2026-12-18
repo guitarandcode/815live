@@ -1,0 +1,17 @@
+{
+  "venue": "pig-minds-brewing",
+  "category": "trivia",
+  "title": "Trivia",
+  "weekday": "thursday",
+  "startTime": "19:00",
+  "skip": [
+    "2026-12-24",
+    "2026-12-31"
+  ],
+  "checked": "2026-12-18",
+  "source": {
+    "type": "manual",
+    "url": "https://www.facebook.com/PigMindsBrewingCo/",
+    "kind": "venue"
+  }
+}

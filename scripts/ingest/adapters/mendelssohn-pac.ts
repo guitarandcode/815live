@@ -83,6 +83,8 @@ export function toShow(ev: IcsEvent, slug: string, detail?: Detail): IngestedSho
 }
 
 export interface RunResult {
+  /** Newest event date the source lists, past or not (npm run quiet). */
+  newest?: string;
   refetched: Map<string, IngestedShow[]>;
   alive: Set<string>;
   state: Record<string, Detail>;
@@ -144,5 +146,5 @@ export async function run(state: Record<string, Detail>, today: string, full = f
     refetched.set(slug, deferToHandEntered([toShow(ev, slug, detail)], log));
   }
   log.unshift(`${events.length} events in feed, ${pages} event page(s) fetched`);
-  return { refetched, alive, state: next, log };
+  return { refetched, alive, state: next, log, newest: events.map((e) => e.start.date).sort().at(-1) };
 }

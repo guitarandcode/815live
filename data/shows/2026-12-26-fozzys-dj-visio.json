@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-26",
+  "startTime": "21:00",
+  "venue": "fozzys-bar-and-grill",
+  "category": "dj",
+  "artists": [
+    "dj-visio"
+  ],
+  "checked": "2026-12-18",
+  "source": {
+    "type": "manual",
+    "url": "https://www.facebook.com/fozzysLP/",
+    "kind": "venue"
+  }
+}

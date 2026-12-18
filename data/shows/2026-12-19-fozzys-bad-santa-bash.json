@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-19",
+  "startTime": "21:00",
+  "venue": "fozzys-bar-and-grill",
+  "category": "dj",
+  "title": "Bad Santa Bash",
+  "artists": [
+    "vj-eddiemix"
+  ],
+  "checked": "2026-12-18",
+  "source": {
+    "type": "manual",
+    "url": "https://www.facebook.com/fozzysLP/",
+    "kind": "venue"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-19",
+  "startTime": "18:00",
+  "venue": "pig-minds-brewing",
+  "category": "live-music",
+  "title": "Lone Canary Christmas",
+  "artists": [
+    "the-lone-canary"
+  ],
+  "checked": "2026-12-18",
+  "source": {
+    "type": "manual",
+    "url": "https://www.facebook.com/PigMindsBrewingCo/",
+    "kind": "venue"
+  }
+}

@@ -143,6 +143,10 @@ function describe(id: string, next: Record<string, unknown>, path: string): stri
  * @param alive every group still present at the source (refetched or not);
  *   owned future shows from groups no longer present are removed
  */
+/** Newest date among the shows an adapter owns, past ones included. */
+export const newestOwned = (adapter: string): string | undefined =>
+  ownedShows(adapter).map((s) => s.data.date).sort().at(-1);
+
 export function reconcile(
   adapter: string,
   refetched: Map<string, IngestedShow[]>,

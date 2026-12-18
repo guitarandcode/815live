@@ -1,0 +1,15 @@
+{
+  "date": "2027-02-27",
+  "startTime": "20:00",
+  "venue": "best-dam-bar",
+  "category": "live-music",
+  "artists": [
+    "fast-lane"
+  ],
+  "checked": "2026-12-18",
+  "source": {
+    "type": "manual",
+    "url": "https://www.facebook.com/people/Best-Dam-Bar/100052172205578/",
+    "kind": "venue"
+  }
+}

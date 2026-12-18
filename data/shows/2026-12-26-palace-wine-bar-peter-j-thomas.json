@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-26",
+  "startTime": "19:00",
+  "venue": "palace-wine-bar",
+  "category": "live-music",
+  "title": "Local Sounds",
+  "artists": [
+    "peter-j-thomas"
+  ],
+  "checked": "2026-12-18",
+  "source": {
+    "type": "manual",
+    "url": "https://facebook.com/palacewinebar815",
+    "kind": "venue"
+  }
+}

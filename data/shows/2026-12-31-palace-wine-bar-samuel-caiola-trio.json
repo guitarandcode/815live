@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-31",
+  "startTime": "21:00",
+  "venue": "palace-wine-bar",
+  "category": "live-music",
+  "artists": [
+    "samuel-caiola-trio"
+  ],
+  "checked": "2026-12-18",
+  "source": {
+    "type": "manual",
+    "url": "https://facebook.com/palacewinebar815",
+    "kind": "venue"
+  }
+}

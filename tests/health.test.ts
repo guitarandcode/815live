@@ -107,7 +107,7 @@ test('check runs every report and the Kevin cross-check only for a post dated to
   writeFileSync(join(inbox, 'notes.txt'), 'SUNDAY 11/29 shopping list');
 
   let out = morningReport({ dataDir: dir, inbox, today: TODAY });
-  assert.deepEqual(out.filter((l) => l.startsWith('== ')), ['== Held items ==', '== Full-list checks ==', '== Stale listings ==', '== Venue gaps ==', '== Weekly rules ==', '== Kevin cross-check ==']);
+  assert.deepEqual(out.filter((l) => l.startsWith('== ')), ['== Held items ==', '== Full-list checks ==', '== Quiet sources ==', '== Stale listings ==', '== Venue gaps ==', '== Weekly rules ==', '== Kevin cross-check ==']);
   assert.ok(out.includes('No Kevin post for today in the inbox.'));
   assert.ok(out.some((l) => /Busy Bar.*59 days/.test(l)));
 

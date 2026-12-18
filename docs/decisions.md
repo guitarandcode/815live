@@ -2377,3 +2377,21 @@ Fifteen files (Thu Dec 17 2026; weekdays checked against dates).
   was missing until today (logged in the miss log). `npm run check` now warns
   when the venue's whole list hasn't been compared for 7 days. It starts from
   2026-12-18, the day the user went through the site.
+
+## Venue Facebook events, Fozzy's reader, quiet sources (2026-12-18)
+
+- **Published 25 shows and one weekly rule** the user confirmed from the venues'
+  Facebook events (`source.url` is each venue's Facebook page). Two holds
+  cleared: Paul Bronson at SALT Dec 31, 7 PM, and House Brotherhood at Mary's
+  Place Fri Jan 22, 8 PM. Pig Minds' Thursday trivia starts Jan 7, so its rule
+  skips Dec 24 and 31.
+- **Fozzy's reader was broken, not the site.** The bar kept posting, but its
+  event sitemaps stopped updating on 2026-11-25, and the adapter only looked
+  there, so each run read cleanly and said "no changes". Event pages also write
+  the iCal link as `&#38;id=`, which the adapter didn't accept. It now reads
+  the events feed (next 10 events) as well as the sitemaps, and takes either
+  link form.
+- **Quiet sources:** every ingest records the newest event date each source has
+  listed (`data/ingest/newest.json`). `npm run quiet` (in `npm run check`, the
+  ingest log and the 9 AM notification) warns when none is today or later.
+  SALT., Inscape and the library get a longer grace; they're normally sparse.

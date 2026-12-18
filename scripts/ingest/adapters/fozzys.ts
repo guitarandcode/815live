@@ -3,7 +3,10 @@
 // Source: MEC's per-event iCal (`/?method=ical&id=N`). Event pages are found
 // through the `mec-events-sitemap*.xml` files (lastmod), and each page gives
 // its post id. A page and its iCal are only fetched again when the sitemap's
-// lastmod changes.
+// lastmod or the feed's date/title changes.
+// The sitemap stopped updating on 2026-11-25 while the bar kept posting, so
+// the events feed (/events/feed/, the next 10 events) is read too. An event
+// seen only there stays alive once newer ones push it out of those 10.
 //
 // Time zone: the site's iCal labels every time `TZID=UTC` (X-WR-TIMEZONE:UTC),
 // but the clock times are Chicago local: "DJ Visio, Friday November 27th,
@@ -27,6 +30,7 @@ export const id = 'fozzys';
 export const onlyWhenNamed = true;
 const VENUE = 'fozzys-bar-and-grill';
 const ORIGIN = 'https://fozzys.net';
+const FEED = `${ORIGIN}/events/feed/`;
 /** Sitemap entries changed this many days back are (re)checked. */
 const RECENT_DAYS = 60;
 /** Event pages (+ their iCal) fetched per run; the rest wait for the next run. */
@@ -45,6 +49,20 @@ export function parseEventSitemap(xml: string): Map<string, string> {
   for (const m of xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*(?:<lastmod>([^<]+)<\/lastmod>)?/g)) {
     const loc = m[1].trim();
     if (/^https:\/\/fozzys\.net\/events\/[^/]+\/$/.test(loc)) out.set(loc, (m[2] ?? '').trim());
+  }
+  return out;
+}
+
+/** Event page URL -> its next date and a signature that changes when it's edited, from MEC's feed. */
+export function parseEventFeed(xml: string): Map<string, { date: string; sig: string }> {
+  const out = new Map<string, { date: string; sig: string }>();
+  for (const [item] of xml.matchAll(/<item>[\s\S]*?<\/item>/g)) {
+    const tag = (t: string) => (item.match(new RegExp(`<${t}>([^<]*)</${t}>`))?.[1] ?? '').trim();
+    const url = tag('link');
+    const date = tag('mec:startDate');
+    // A repeating event is listed once per date; the first is the next one.
+    if (!/^https:\/\/fozzys\.net\/events\/[^/]+\/$/.test(url) || !date || out.has(url)) continue;
+    out.set(url, { date, sig: `${date} ${tag('mec:startHour')} ${decode(tag('title'))}` });
   }
   return out;
 }
@@ -92,6 +110,16 @@ export async function run(state: Record<string, Seen>, today: string, full = fal
     for (const [u, lm] of parseEventSitemap(res.text)) pages.set(u, lm);
   }
   if (!pages.size) throw emptySourceError('event sitemaps listed no events', sitemaps);
+  const feedRes = await fetchResponse(FEED);
+  if (!/<rss\b/.test(feedRes.text)) throw emptySourceError('events feed was not RSS', feedRes);
+  const feed = parseEventFeed(feedRes.text);
+  const inSitemap = pages.size;
+  const feedOnly = [...feed.keys()].filter((u) => !pages.has(u)).length;
+  for (const u of feed.keys()) if (!pages.has(u)) pages.set(u, '');
+  // Events known only from the feed: the ones past its last date were pushed
+  // out by newer events, not removed.
+  const feedEnd = [...feed.values()].map((f) => f.date).sort().at(-1) ?? today;
+  for (const [u, s] of Object.entries(state)) if (!pages.has(u) && s.event && s.event.date >= feedEnd) pages.set(u, '');
 
   const refetched = new Map<string, IngestedShow[]>();
   const alive = new Set([...pages.keys()].map(slugOf));
@@ -99,11 +127,16 @@ export async function run(state: Record<string, Seen>, today: string, full = fal
   const log: string[] = [];
   const since = addDays(today, -RECENT_DAYS);
   let fetched = 0;
-  for (const [url, lastmod] of pages) {
+  // Feed events first, so the fetch limit never holds back what's coming up.
+  const ordered = [...pages].sort(([a], [b]) => Number(feed.has(b)) - Number(feed.has(a)));
+  for (const [url, sitemapMod] of ordered) {
     const slug = slugOf(url);
     let seen: Seen | undefined = state[url];
-    const changed = full || !seen || seen.lastmod !== lastmod;
-    if (changed && lastmod.slice(0, 10) < since && !seen) continue; // old, never seen: not worth fetching
+    const sig = feed.get(url)?.sig;
+    const lastmod = sig ? `${sitemapMod}|${sig}` : sitemapMod;
+    // Out of the feed, only the sitemap's part of a saved lastmod counts.
+    const changed = full || !seen || (sig ? seen.lastmod !== lastmod : seen.lastmod.split('|')[0] !== sitemapMod);
+    if (changed && !sig && lastmod.slice(0, 10) < since && !seen) continue; // old, never seen: not worth fetching
     if (changed) {
       if (fetched >= MAX_EVENTS) {
         log.push(`deferred ${slug}: fetch limit reached; next run`);
@@ -113,7 +146,7 @@ export async function run(state: Record<string, Seen>, today: string, full = fal
       fetched++;
       try {
         const html = await fetchText(url);
-        const postId = html.match(/method=ical&(?:amp;)?id=(\d+)/)?.[1];
+        const postId = html.match(/method=ical&(?:amp;|#0?38;)?id=(\d+)/)?.[1];
         if (!postId) throw new Error('no iCal link on the page');
         const [ev] = parseFozzysIcs(await fetchText(`${ORIGIN}/?method=ical&id=${postId}`));
         if (!ev) throw new Error('iCal had no event');
@@ -139,6 +172,7 @@ export async function run(state: Record<string, Seen>, today: string, full = fal
     }
     refetched.set(slug, deferToHandEntered([show], log));
   }
-  log.unshift(`${pages.size} event pages in ${maps.length} sitemaps, ${fetched} page(s) + iCal fetched`);
-  return { refetched, alive, state: next, log };
+  log.unshift(`${inSitemap} event pages in ${maps.length} sitemaps, ${feed.size} in the feed (${feedOnly} not in a sitemap), ${fetched} page(s) + iCal fetched`);
+  const newest = Object.values(next).flatMap((s) => s.event?.date ?? []).sort().at(-1);
+  return { refetched, alive, state: next, log, newest };
 }

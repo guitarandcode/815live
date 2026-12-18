@@ -13,7 +13,8 @@ import * as mendelssohn from './adapters/mendelssohn-pac.ts';
 import * as rplNordlof from './adapters/rpl-nordlof.ts';
 import * as salt from './adapters/salt.ts';
 import { isShortBlock } from './lib/http.ts';
-import { DATA, readJson, reconcile, writeJson } from './lib/store.ts';
+import { formatQuiet, quietItem } from '../quiet.mjs';
+import { DATA, newestOwned, readJson, reconcile, writeJson } from './lib/store.ts';
 import { chicagoDate } from '../../src/lib/time.ts';
 
 // fozzys runs only when named (the 9 AM timer run), not in the nightly CI ingest.
@@ -28,6 +29,9 @@ let failed = false;
 // Date each adapter last ran clean; the site shows it as its listings' "last checked".
 const checkedPath = join(DATA, 'ingest', 'checked.json');
 const checked = readJson<Record<string, string>>(checkedPath, {});
+// Newest event date each source has listed; npm run quiet warns from it.
+const newestPath = join(DATA, 'ingest', 'newest.json');
+const newest = readJson<Record<string, string>>(newestPath, {});
 
 for (const adapter of ADAPTERS) {
   if (only.length ? !only.includes(adapter.id) : 'onlyWhenNamed' in adapter && adapter.onlyWhenNamed) continue;
@@ -38,6 +42,9 @@ for (const adapter of ADAPTERS) {
     const changes = reconcile(adapter.id, result.refetched, result.alive, today, dryRun);
     if (!dryRun) writeJson(statePath, result.state);
     if (!result.log.some((l) => l.startsWith('WARN'))) checked[adapter.id] = today;
+    // Unchanged pages aren't refetched, so what was known before still counts.
+    const latest = [newest[adapter.id], result.newest, newestOwned(adapter.id)].filter((d) => d !== undefined).sort().at(-1);
+    if (latest) newest[adapter.id] = latest;
     console.log(`[${adapter.id}]`);
     for (const line of result.log) console.log(`  ${line}`);
     console.log(
@@ -45,6 +52,10 @@ for (const adapter of ADAPTERS) {
         (changes.deleted.length ? `\n  deleted: ${changes.deleted.join(', ')}` : '') +
         (changes.artistsCreated.length ? `\n  new artists: ${changes.artistsCreated.join(', ')}` : ''),
     );
+    if (latest) {
+      const q = quietItem(adapter.id, latest, today);
+      console.log(`${q.quiet ? '::warning::' : '  '}${formatQuiet([q])[0]}`);
+    }
     if (dryRun) for (const line of changes.details) console.log(`    ${line}`);
     if (result.log.some((l) => l.startsWith('WARN'))) console.log(`::warning::${adapter.id} had pages it couldn't parse`);
   } catch (e) {
@@ -58,5 +69,8 @@ for (const adapter of ADAPTERS) {
 }
 
 if (dryRun) console.log('(dry run: nothing written)');
-else writeJson(checkedPath, checked);
+else {
+  writeJson(checkedPath, checked);
+  writeJson(newestPath, newest);
+}
 process.exit(failed ? 1 : 0);
