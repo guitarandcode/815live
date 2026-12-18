@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-18",
+  "startTime": "20:00",
+  "endTime": "23:00",
+  "venue": "maxines-social",
+  "category": "karaoke",
+  "title": "Karaoke",
+  "artists": [],
+  "checked": "2026-12-18",
+  "source": {
+    "type": "manual",
+    "url": "https://www.facebook.com/MaxinesSocial/",
+    "kind": "venue"
+  }
+}

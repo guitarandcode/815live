@@ -2395,3 +2395,13 @@ Fifteen files (Thu Dec 17 2026; weekdays checked against dates).
   listed (`data/ingest/newest.json`). `npm run quiet` (in `npm run check`, the
   ingest log and the 9 AM notification) warns when none is today or later.
   SALT., Inscape and the library get a longer grace; they're normally sparse.
+
+## Tonight's gaps and two January changes (2026-12-18, user)
+
+- **Published for Fri Dec 18** from the venues' Facebook pages: La Noche Buena
+  Suena Así (District, hold cleared), Rollin Dubs (Neighbors), one-night Karaoke
+  (Maxine's, not a weekly rule), Feestet (Palace, replaces that night's weekly
+  Downtown After Dark row). All four are in the miss log.
+- **Jan 9, Mary's Place:** The Anys replaces King of the Demons; Middle Class
+  Fashion stays. The page's address changed with the act.
+- **Jan 2, Shattered Bar:** now No Dice, 7 PM. Random AF's farewell show is held.

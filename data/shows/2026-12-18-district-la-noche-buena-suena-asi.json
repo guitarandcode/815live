@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-18",
+  "startTime": "20:45",
+  "endTime": "01:00",
+  "venue": "district",
+  "category": "live-music",
+  "title": "La Noche Buena Suena Así",
+  "artists": [
+    "grupo-altiro",
+    "banda-penasco-de-zacatecas",
+    "vagos",
+    "tridente-y-su-legion"
+  ],
+  "cover": 25,
+  "notes": "$25 before 9:45 PM. 21+. Doors 8:45 PM.",
+  "checked": "2026-12-18",
+  "source": {
+    "type": "manual",
+    "url": "https://www.facebook.com/districtbarandgrillrockford/",
+    "kind": "venue",
+    "file": "venues/district/2026-12_la-noche-buena-baile-dec-18.png"
+  }
+}

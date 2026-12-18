@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-18",
+  "startTime": "20:00",
+  "endTime": "00:00",
+  "venue": "neighbors-bar-and-grill",
+  "category": "live-music",
+  "artists": [
+    "rollin-dubs"
+  ],
+  "checked": "2026-12-18",
+  "source": {
+    "type": "manual",
+    "url": "https://www.facebook.com/NeighborsBarLovesPark/",
+    "kind": "venue"
+  }
+}
