@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { namesNotInTitle, namesOverlap, titleBesideNames } from '../src/lib/names.ts';
+import { namesNotInTitle, namesOverlap, rowWords, titleBesideNames } from '../src/lib/names.ts';
 
 test('names overlap: match or containment, ignoring case and punctuation, whole words', () => {
   assert.equal(namesOverlap('Mana Kintorso (Black Wednesday)', 'Mana Kintorso'), true);
@@ -47,4 +47,20 @@ test('duplicate names: the site line-up skips acts the title names', () => {
   assert.deepEqual(namesNotInTitle('Mana Kintorso (Black Wednesday)', ['Mana Kintorso', 'Jon Bon Stamos']), ['Jon Bon Stamos']);
   assert.deepEqual(namesNotInTitle('Turkey Day Hangover Show', ['Fuzzy Kitty']), ['Fuzzy Kitty']);
   assert.deepEqual(namesNotInTitle(undefined, ['Fuzzy Kitty']), ['Fuzzy Kitty']);
+});
+
+test('row words: one act leads its title; a title that names it is not repeated', () => {
+  assert.deepEqual(rowWords('Downtown After Dark', ['Feestet']), { lead: 'Feestet', beside: 'Downtown After Dark' });
+  assert.deepEqual(rowWords('NYE Bash with Land of Linkin', ['Land of Linkin']), { lead: 'Land of Linkin', beside: 'NYE Bash' });
+  assert.deepEqual(rowWords('Feestet', ['Feestet']), { lead: 'Feestet' });
+  // Nothing useful left, or the name can't be taken out: the title stays whole.
+  assert.deepEqual(rowWords('An Evening with LowDown Brass Band', ['LowDown Brass Band']), { lead: 'An Evening with LowDown Brass Band' });
+  assert.deepEqual(rowWords('Rock with Mana Kintorso and Friends', ['Mana Kintorso']), { lead: 'Rock with Mana Kintorso and Friends' });
+});
+
+test('row words: two or more acts go under the title; no title means the bill leads', () => {
+  assert.deepEqual(rowWords('Holiday Jam', ['A', 'B', 'C']), { lead: 'Holiday Jam', bill: 'A, B, C' });
+  assert.deepEqual(rowWords('An Evening with Adam Levy & Brandon Sampson', ['Adam Levy', 'Brandon Sampson']).bill, undefined);
+  assert.deepEqual(rowWords(undefined, ['A', 'B', 'C']), { lead: 'A with B, C' });
+  assert.deepEqual(rowWords('Bingo', []), { lead: 'Bingo', bill: undefined });
 });

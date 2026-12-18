@@ -641,46 +641,69 @@ section.group + section.group {
   list-style: none;
 }
 
+/* One line per event, wrapping when it must. The whole row is the tap target
+   for the show's page: 44px at least, hairlines between shows at one time. */
 .row {
-  padding: 0.3rem 0;
+  position: relative;
+  min-height: 2.75rem;
+  padding: 0.65rem 0;
+}
+
+.row + .row {
+  border-top: 1px solid var(--hairline);
 }
 
 .row p {
   margin: 0;
+  overflow-wrap: break-word;
 }
 
-.row-title {
+.row-line {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.row-lead {
+  color: var(--ink);
   font-size: 1.12rem;
   font-weight: 700;
   line-height: 1.25;
-}
-
-.row-title a {
-  color: var(--ink);
   text-decoration: none;
 }
 
-.row-title a:hover {
+.row-lead::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.row-lead:hover {
   color: var(--accent);
   text-decoration: underline;
 }
 
-.row.is-off .row-title a {
+.row.is-off .row-lead {
   text-decoration: line-through;
 }
 
-.row-bill,
-.row-meta {
-  font-size: 0.95rem;
-  line-height: 1.4;
-}
-
-.row-meta {
-  color: var(--muted);
-}
-
-.row-meta a {
+/* Above the row's own link, with room for a thumb. */
+.row-link {
+  position: relative;
+  z-index: 1;
+  padding: 0.4rem 0;
   color: var(--ink);
+}
+
+.row-also {
+  margin: 0 -0.6rem;
+  padding: 0.4rem 0.6rem;
+}
+
+.row-bill {
+  color: var(--ink);
+  font-size: 0.88rem;
+  line-height: 1.4;
 }
 
 .tag,

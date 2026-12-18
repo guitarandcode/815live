@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { CATEGORIES, isMusic, type Category } from './categories.ts';
-import { namesNotInTitle } from './names.ts';
+import { billOf, namesNotInTitle } from './names.ts';
 import { DATA_DIR } from './paths.ts';
 import type { SOURCE_KINDS } from './sources.ts';
 import { buildNow, byStart, dedupeRecurring, listing, nightOf, recurringDates, upcoming, WEEKDAYS } from './shows.ts';
@@ -173,10 +173,7 @@ export async function categoryCounts(): Promise<Record<Category, number>> {
 }
 
 /** "Headliner with Opener, Opener" */
-export function billTitle(show: Show): string {
-  const [head, ...rest] = show.artists.map((a) => a.data.name);
-  return rest.length ? `${head} with ${rest.join(', ')}` : (head ?? '');
-}
+export const billTitle = (show: Show): string => billOf(show.artists.map((a) => a.data.name));
 
 /**
  * The line-up under a titled show, minus acts the title already names

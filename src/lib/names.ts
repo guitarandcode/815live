@@ -67,3 +67,24 @@ export function titleBesideNames(title: string | undefined, names: string[]): st
   }
   return rest && hasText(rest) ? rest : undefined;
 }
+
+/** "Headliner with Opener, Opener" */
+export const billOf = ([head, ...rest]: string[]): string => (rest.length ? `${head} with ${rest.join(', ')}` : (head ?? ''));
+
+/**
+ * The words on a one-line row (ShowRow.astro): `lead` in bold, `beside` after
+ * it, `bill` on a smaller second line.
+ * - No title: the bill leads.
+ * - One act: the act leads and the title follows, less the act's name ("Land
+ *   of Linkin", "NYE Bash"). A title that only works whole ("An Evening with
+ *   X", "Rock with X and Friends") leads by itself.
+ * - Two or more: the title leads, the acts it doesn't name go underneath.
+ */
+export function rowWords(title: string | undefined, names: string[]): { lead: string; beside?: string; bill?: string } {
+  if (!title) return { lead: billOf(names) };
+  if (names.length !== 1) return { lead: title, bill: namesNotInTitle(title, names).join(', ') || undefined };
+  const [act] = names;
+  const beside = titleBesideNames(title, names);
+  if (beside && !/^an? (evening|night|afternoon)$/i.test(beside)) return { lead: act, beside };
+  return { lead: within(normName(act), normName(title)) ? act : title };
+}
