@@ -3,8 +3,10 @@
 // target of the date picker (/calendar?d=YYYY-MM-DD); with JS, that query
 // jumps straight to the date page.
 import Base from '../layouts/Base.astro';
+import CategoryNav from '../components/CategoryNav.astro';
 import DateJump from '../components/DateJump.astro';
 import { datePageDates, NOW, showsByDate } from '../lib/data.ts';
+import { rowCount } from '../lib/night.ts';
 import { addDays, chicagoDate, weekday } from '../lib/time.ts';
 
 const byDate = await showsByDate();
@@ -24,7 +26,7 @@ const months: { title: string; weeks: (Cell | null)[][] }[] = [];
 for (let first = `${today.slice(0, 7)}-01`; first <= last; first = addDays(first, 32).slice(0, 8) + '01') {
   const cells: (Cell | null)[] = Array(weekday(first)).fill(null);
   for (let d = first; d.slice(0, 7) === first.slice(0, 7); d = addDays(d, 1)) {
-    cells.push({ date: d, count: byDate.get(d)?.length });
+    cells.push({ date: d, count: byDate.has(d) ? rowCount(byDate.get(d)!) : undefined });
   }
   while (cells.length % 7) cells.push(null);
   // Weeks that are entirely past (or past the last date page) are dropped.
@@ -33,7 +35,7 @@ for (let first = `${today.slice(0, 7)}-01`; first <= last; first = addDays(first
   );
   months.push({ title: monthFmt.format(new Date(`${first}T00:00:00Z`)), weeks });
 }
-const total = dates.reduce((n, d) => n + (byDate.get(d)?.length ?? 0), 0);
+const total = dates.reduce((n, d) => n + rowCount(byDate.get(d) ?? []), 0);
 ---
 
 <Base
@@ -50,6 +52,7 @@ const total = dates.reduce((n, d) => n + (byDate.get(d)?.length ?? 0), 0);
   <h1>Calendar</h1>
   <p class="lede">{total} listings over the next 60 days. Tap a day to see what's on.</p>
   <DateJump noMonthLink />
+  <CategoryNav />
   {
     months.map((m) => (
       <section class="month">

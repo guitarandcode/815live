@@ -3,8 +3,8 @@ import { CATEGORY_LABEL, MUSIC_CATEGORIES, OTHER_CATEGORIES, type Category } fro
 import { categoryCounts } from '../lib/data.ts';
 
 interface Props {
-  /** A category, 'free' on /free or 'other-events' on /other-events (neither is a category). */
-  current?: Category | 'free' | 'other-events';
+  /** A category, 'free', 'weekly' or 'other-events' on those pages (none is a category). */
+  current?: Category | 'free' | 'other-events' | 'weekly';
 }
 
 const { current } = Astro.props;
@@ -12,7 +12,7 @@ const counts = await categoryCounts();
 // A category's link is hidden while it has no listings (unless you're on its page).
 const listed = (c: Category) => counts[c] > 0 || c === current;
 const music = MUSIC_CATEGORIES.filter(listed);
-// The main row is music plus two side doors: Free, then Other events (off unless you're on it).
+// The main row is music, Free and Every week, then Other events (off unless you're on it).
 // The other categories get their own row only on /other-events and their own pages.
 const anyOther = OTHER_CATEGORIES.some(listed) || current === 'other-events';
 const others = OTHER_CATEGORIES.filter((c) => c !== 'other' && listed(c));
@@ -23,6 +23,7 @@ const inOther = current === 'other-events' || (OTHER_CATEGORIES as readonly stri
   <a href="/" aria-current={current ? undefined : 'page'}>All</a>
   {music.map((c) => <a href={`/${c}`} aria-current={c === current ? 'page' : undefined}>{CATEGORY_LABEL[c]}</a>)}
   <a href="/free" aria-current={current === 'free' ? 'page' : undefined}>Free</a>
+  <a href="/weekly" aria-current={current === 'weekly' ? 'page' : undefined}>Every week</a>
   {
     anyOther && (
       <a href="/other-events" class:list={['side', inOther && 'is-parent']} aria-current={current === 'other-events' ? 'page' : undefined}>

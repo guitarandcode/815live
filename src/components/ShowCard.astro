@@ -1,6 +1,6 @@
 ---
 import { CATEGORY_LABEL } from '../lib/categories.ts';
-import { bestSource, coverLabel, lineupBesideTitle, reportHref, showTitle, type Show } from '../lib/data.ts';
+import { coverLabel, lineupBesideTitle, showTitle, type Show } from '../lib/data.ts';
 import { chicagoIso, formatTime } from '../lib/time.ts';
 
 interface Props {
@@ -10,11 +10,10 @@ interface Props {
 
 const { show, showVenue = true } = Astro.props;
 const cover = coverLabel(show.cover);
-const src = bestSource(show);
 const bill = show.title ? lineupBesideTitle(show) : '';
 ---
 
-<article class="show-card" class:list={[show.status !== 'scheduled' && 'is-off']} data-recurring={show.recurring ? '' : undefined}>
+<article class="show-card" class:list={[show.status !== 'scheduled' && 'is-off']}>
   <time class="show-time" datetime={chicagoIso(show.date, show.startTime)}>{formatTime(show.startTime)}</time>
   <div class="show-body">
     {show.title !== CATEGORY_LABEL[show.category] && <p class="category">{CATEGORY_LABEL[show.category]}</p>}
@@ -29,11 +28,6 @@ const bill = show.title ? lineupBesideTitle(show) : '';
       {cover && <span class:list={['cover', cover === 'Free' && 'free']}>{cover}</span>}
     </p>
     {show.status !== 'scheduled' && <p class="status">{show.status === 'cancelled' ? 'Cancelled' : 'Postponed'}</p>}
-    <p class="trust">
-      {src && <a class="src" href={src.url} rel="noopener">{src.fallback ? `Venue: ${src.label}` : src.label}</a>}
-      {src && <span class="sep"> · </span>}
-      <a class="nowrap" href={reportHref(show, Astro.site!)}>Report a change</a>
-    </p>
     {show.placeholder && <span class="badge">Sample listing</span>}
   </div>
 </article>

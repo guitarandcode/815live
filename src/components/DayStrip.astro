@@ -5,6 +5,7 @@
 // if the page is viewed on a later day.
 import { datePageDates, dayHref, NOW, showsByDate } from '../lib/data.ts';
 import { dayPart } from '../lib/shows.ts';
+import { rowCount } from '../lib/night.ts';
 import { addDays, chicagoDate, formatDay } from '../lib/time.ts';
 
 interface Props {
@@ -22,7 +23,7 @@ const start = centred < today ? today : centred > latestStart ? latestStart : ce
 const weekdayFmt = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'short' });
 const days = Array.from({ length: 7 }, (_, i) => {
   const date = addDays(start, i);
-  const count = byDate.get(date)?.length ?? 0;
+  const count = rowCount(byDate.get(date) ?? []);
   const label =
     date === today ? dayPart(NOW) : date === addDays(today, 1) ? 'Tomorrow' : weekdayFmt.format(new Date(`${date}T00:00:00Z`));
   return { date, count, label, day: Number(date.slice(8)) };

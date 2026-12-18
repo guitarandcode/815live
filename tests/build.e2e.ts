@@ -18,9 +18,66 @@ function buildAt(instant: string, opts: { data?: string; env?: Record<string, st
   const days = (file: string) =>
     [...readFileSync(`dist/${file}`, 'utf8').matchAll(/data-show-date="([\d-]+)"/g)].map((m) => m[1]);
   const homeHtml = readFileSync('dist/index.html', 'utf8');
-  // Home nights the build shows (it also carries hidden ones for the browser to re-sort).
-  const home = [...homeHtml.matchAll(/data-night="([\d-]+)"( hidden)?>/g)].filter((m) => !m[2]).map((m) => m[1]);
+  // The night the home page shows without its script (it carries hidden neighbours too).
+  const home = homeNights(homeHtml).filter((n) => !n.hidden).map((n) => n.date);
   return { home, weekend: days('this-weekend.html'), footer: homeHtml, homeHtml };
+}
+
+/** Each night block on the home page, in page order. */
+function homeNights(html: string) {
+  const starts = [...html.matchAll(/<div class="home-night" ([^>]*)>/g)];
+  return starts.map((m, i) => ({
+    date: m[1].match(/data-home-night="([\d-]+)"/)![1],
+    hidden: / hidden(?=$| )/.test(m[1]),
+    quiet: / data-quiet(?=$| )/.test(m[1]),
+    html: html.slice(m.index, starts[i + 1]?.index ?? html.indexOf('data-home-stale')),
+  }));
+}
+const shownNight = (html: string) => homeNights(html).find((n) => !n.hidden)!;
+const unescape = (s: string) => s.replaceAll('&#39;', "'").replaceAll('&amp;', '&');
+
+/** Group id -> [count on the bar, count on its button, rows printed] for one night's HTML. */
+function groupCounts(html: string): Record<string, number[]> {
+  const out: Record<string, number[]> = {};
+  const groups = [...html.matchAll(/<section class="group"[^>]*data-group="([a-z]+)"/g)];
+  for (const [i, m] of groups.entries()) {
+    const body = html.slice(m.index, html.indexOf('</section>', m.index));
+    const bar = Number(body.match(/class="group-bar"[\s\S]*?<span class="n">(\d+)/)![1]);
+    const button = html.match(new RegExp(`data-jump="${m[1]}">[^<]*<span class="n">(\\d+)`))?.[1];
+    out[m[1]] = [bar, Number(button), body.match(/data-row=/g)!.length];
+    assert.ok(i === 0 || groups[i - 1].index < m.index);
+  }
+  return out;
+}
+
+/** Runs the built home page's own scripts as of `instant`; returns what a visitor sees. */
+function visit(html: string, instant: string) {
+  const at = Date.parse(instant);
+  class FakeDate extends Date {
+    constructor(...a: any[]) {
+      super(...((a.length ? a : [at]) as [number]));
+    }
+    static now() {
+      return at;
+    }
+  }
+  const nights = homeNights(html).map((n) => ({ ...n, dataset: { homeNight: n.date, day: n.html.match(/data-day="([^"]+)"/)![1] } }));
+  const part = { textContent: '' };
+  const date = { textContent: '', hidden: false };
+  const link = { href: '' };
+  const stale = { hidden: true, querySelector: () => link };
+  const root = { dataset: {} as Record<string, string> };
+  const document = {
+    documentElement: root,
+    querySelectorAll: () => nights,
+    querySelector: (q: string) => ({ '[data-home-part]': part, '[data-home-date]': date, '[data-home-stale]': stale })[q],
+    addEventListener() {},
+  };
+  const window: any = { addEventListener() {} };
+  const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+  const run = [scripts.find((s) => s.includes('chicagoNight ='))!, scripts.find((s) => s.includes('data-home-night'))!];
+  for (const s of run) new Function('document', 'window', 'location', 'Date', 'Intl', s)(document, window, {}, FakeDate, Intl);
+  return { shown: nights.filter((n) => !n.hidden), part: part.textContent, date: date.textContent, stale: !stale.hidden, staleLink: link.href };
 }
 
 /** Site path of each built page -> the internal paths its plain hrefs link to (not links scripts add later). */
@@ -58,13 +115,13 @@ test('04:30 UTC build (11:30pm Chicago, already "tomorrow" in UTC) still lists t
   assert.equal(buildAt('2026-10-25T04:30:00Z').home[0], '2026-10-24');
 });
 
-test('weekly rules: listed for 7 days on the home page, expanded 8 weeks out, never further', () => {
+test('weekly rules: on /weekly, expanded 8 weeks out, never further', () => {
   // Friday Jun 4, 2027 (1 PM Chicago). Horizon: 8 weeks = through Thu Jul 29.
   const { homeHtml } = buildAt('2027-06-04T18:00:00Z', { data: FIXTURES });
-  assert.match(homeHtml, /href="\/shows\/2027-06-05-fixture-karaoke-saturday"/); // day 2: listed
-  assert.match(homeHtml, /href="\/shows\/2027-06-09-fixture-open-mic-wednesday"/); // day 6: listed
-  assert.doesNotMatch(homeHtml, /href="\/shows\/2027-06-19-fixture-karaoke-saturday"/); // day 16: not on the page
-  assert.match(homeHtml, /<h2>Every week<\/h2>/);
+  assert.match(homeHtml, /href="\/weekly"/);
+  const weekly = readFileSync('dist/weekly.html', 'utf8');
+  assert.match(weekly, /<h2>Music<\/h2>[\s\S]*Wednesdays, 7 PM[\s\S]*<h2>Karaoke<\/h2>[\s\S]*Saturdays, 9 PM/);
+  assert.match(readFileSync('dist/sitemap.xml', 'utf8'), /<loc>https:\/\/815live.com\/weekly<\/loc>/);
   const pages = readdirSync('dist/shows').filter((f) => f.includes('fixture-karaoke-saturday')).sort();
   assert.equal(pages.length, 8);
   assert.equal(pages[0], '2027-06-05-fixture-karaoke-saturday.html');
@@ -100,63 +157,93 @@ test('Monday build: this weekend means the coming Fri–Sun', () => {
   assert.ok(weekend.every((d) => d >= '2026-10-30' && d <= '2026-11-01'));
 });
 
-test('home leads with tonight, a 7-day strip and a date picker', () => {
+test('home: tonight only, then the Tomorrow banner, the next days, and the links out', () => {
   const { homeHtml } = buildAt('2026-10-24T23:00:00Z');
   assert.match(homeHtml, /<h1 id="tonight-heading"><span data-home-part>Tonight<\/span> in the/);
-  const strip = [...homeHtml.matchAll(/data-strip-date="([\d-]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(strip, ['24', '25', '26', '27', '28', '29', '30'].map((d) => `2026-10-${d}`));
-  assert.match(homeHtml, /<span class="dc-label">Tonight<\/span>/);
-  assert.match(homeHtml, /href="\/tomorrow" data-day-link="2026-10-25"[\s\S]*?Tomorrow/);
-  assert.match(homeHtml, /<input[^>]*type="date"[^>]*min="2026-10-24"[^>]*max="2026-12-18"/);
-  assert.match(homeHtml, /<form class="date-jump" action="\/calendar"/); // no-JS fallback
+  assert.match(homeHtml, /data-home-date>Saturday, Oct 24</);
+  const { date, html } = shownNight(homeHtml);
+  assert.equal(date, '2026-10-24');
+  // Every row is tonight's (a set before 4 AM has tomorrow's date).
+  for (const [, d, h] of html.matchAll(/<time datetime="([\d-]+)T(\d\d)/g)) assert.ok(d === '2026-10-24' || (d === '2026-10-25' && h < '04'), d);
+  assert.doesNotMatch(html, /Live music<|Report a change|class="trust"/);
+  const count = html.match(/class="tomorrow-banner" href="\/tomorrow"[^>]*data-count="(\d+)"[^>]*>\s*<span>Tomorrow: (\d+) events?</)!;
+  assert.equal(count[1], count[2]);
+  assert.equal(Number(count[1]), readFileSync('dist/tomorrow.html', 'utf8').match(/data-row=/g)!.length);
+  assert.deepEqual([...html.slice(html.indexOf('class="next-days"')).matchAll(/data-day-link="([\d-]+)"/g)].map((m) => m[1]), ['26', '27', '28', '29', '30'].map((d) => `2026-10-${d}`));
+  assert.ok(html.indexOf('class="group"') < html.indexOf('tomorrow-banner') && html.indexOf('tomorrow-banner') < html.indexOf('next-days'));
+  for (const p of ['this-weekend', 'calendar', 'weekly', 'free']) assert.match(html, new RegExp(`href="/${p}"`));
   assert.match(homeHtml, /<meta property="og:image" content="https:\/\/815live.com\/og.png">/);
   assert.ok(existsSync('dist/og.png'));
+  // The date picker moved to the calendar and date pages; it still works without JS.
+  assert.match(readFileSync('dist/calendar.html', 'utf8'), /<form class="date-jump" action="\/calendar"[\s\S]*<input[^>]*type="date"[^>]*min="2026-10-24"[^>]*max="2026-12-18"/);
+  const strip = [...readFileSync('dist/date/2026-10-24.html', 'utf8').matchAll(/data-strip-date="([\d-]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(strip, ['24', '25', '26', '27', '28', '29', '30'].map((d) => `2026-10-${d}`));
 });
 
-test('quiet night: "Quiet night for live music", then the next 7 days right under it', () => {
+test('quiet night: the usual note, then the next nights with music, each under its own day', () => {
   // A Tuesday; the fixtures' only weekly nights are Wednesday and Saturday.
   const { homeHtml } = buildAt('2027-06-01T18:00:00Z', { data: FIXTURES });
   assert.doesNotMatch(homeHtml, /no live music/i);
-  assert.match(homeHtml, /data-home="today" data-quiet>/);
-  assert.match(
-    homeHtml,
-    /<p class="tonight-empty" data-home-empty>Quiet night for live music\. Here's what's coming up\.<\/p>\s*<div class="quiet-slot" data-quiet-slot><section class="home-sec home-later"/,
-  );
-  assert.match(homeHtml, /<span data-later-label>Next 7 days<\/span>/);
-  assert.match(homeHtml, /Wed, Jun 2 – Tue, Jun 8/);
-  assert.match(homeHtml, /data-quiet-slot>[\s\S]*?data-night="2027-06-02">/);
-  assert.match(homeHtml, /class="tonight-list" data-home-list hidden/);
-  assert.equal(homeHtml.match(/data-home="later"/g)?.length, 1);
+  const n = shownNight(homeHtml);
+  assert.ok(n.quiet);
+  assert.match(unescape(n.html), />Quiet night for live music\. Here's what's coming up\.</);
+  assert.deepEqual([...n.html.matchAll(/data-quiet-day="([\d-]+)"/g)].map((m) => m[1]), ['2027-06-02', '2027-06-09']);
+  assert.match(n.html, /Wednesday, Jun 2[\s\S]*Fixture Open Mic/);
+  assert.deepEqual(groupCounts(n.html), {}); // nothing on tonight: no bars, only the Free button
+  assert.match(n.html, /<nav class="jump"[^>]*>\s*<a class="to-free" href="\/free">Free<\/a>\s*<\/nav>/);
+  assert.match(n.html, /Tomorrow: 1 event</);
 });
 
-test('a night with music: no quiet note, and the week section follows Tonight', () => {
+test('a night with music has no quiet note and no other day', () => {
   const { homeHtml } = buildAt('2027-06-02T18:00:00Z', { data: FIXTURES }); // Wed: open mic
-  assert.doesNotMatch(homeHtml, /data-quiet>/);
-  assert.match(homeHtml, /<p class="tonight-empty" data-home-empty hidden>/);
-  assert.match(homeHtml, /<div class="quiet-slot" data-quiet-slot><\/div>/);
-  assert.match(homeHtml, /<\/section>\s*<section class="home-sec home-later"/);
+  const n = shownNight(homeHtml);
+  assert.ok(!n.quiet);
+  assert.doesNotMatch(n.html, /Quiet night|data-quiet-day/);
+  assert.match(n.html, /Fixture Open Mic<\/a>\s*<span class="tag">Open mic<\/span>/);
 });
 
-test('home sections: today, later this week through Sunday, then coming up', () => {
-  const { homeHtml } = buildAt('2026-10-26T15:00:00Z'); // Monday 10 AM
-  assert.match(homeHtml, /<span data-home-part>Today<\/span>/);
-  assert.match(homeHtml, /<span data-later-label>Later this week<\/span>/);
-  assert.match(homeHtml, /Tue, Oct 27 – Sun, Nov 1/);
-  const section = (name: string) => {
-    const start = homeHtml.indexOf(`data-home="${name}"`);
-    const end = homeHtml.indexOf('data-home="', start + 1);
-    return homeHtml.slice(start, end < 0 ? undefined : end);
-  };
-  const nights = (html: string) => [...html.matchAll(/data-night="([\d-]+)">/g)].map((m) => m[1]);
-  assert.deepEqual(nights(section('later')), ['27', '28', '29', '30', '31'].map((d) => `2026-10-${d}`).concat('2026-11-01'));
-  assert.ok(nights(section('coming')).every((d) => d > '2026-11-01'));
-  assert.match(homeHtml, /href="\/calendar">See everything on the calendar/);
+test('groups, buttons and merged rows agree, on home, /tonight, date pages and the weekend', () => {
+  const { homeHtml } = buildAt('2026-10-29T17:00:00Z', { data: FIXTURES }); // Thu: one band, two sets
+  const read = (f: string) => readFileSync(`dist/${f}`, 'utf8');
+  for (const html of [shownNight(homeHtml).html, read('tonight.html'), read('date/2026-10-29.html')]) {
+    assert.deepEqual(groupCounts(html), { music: [1, 1, 1] });
+    assert.match(html, /7 PM<\/time>[\s\S]*href="\/shows\/2026-10-29-fixture-hall-early"[\s\S]*also at <a href="\/shows\/2026-10-29-fixture-hall-late">9:30<\/a>/);
+  }
+  // The weekend: a heading per day with its groups inside; Friday's two stages are one row.
+  const weekend = read('this-weekend.html');
+  assert.deepEqual([...weekend.matchAll(/class="big-day-heading"[\s\S]*?>([A-Z][a-z]+, [^<]+)<[\s\S]*?class="n">([^<]+)</g)].map((m) => [m[1], m[2]]), [
+    ['Friday, October 30', '1 event'],
+    ['Saturday, October 31', '1 event'],
+  ]);
+  assert.match(weekend, /<h3 class="group-bar"[^>]*>\s*Karaoke/);
+  // Real listings: every bar, button and row count matches, every night the page carries.
+  for (const n of homeNights(buildAt('2026-12-18T17:00:00Z').homeHtml))
+    for (const [g, [bar, button, rows]] of Object.entries(groupCounts(n.html))) assert.deepEqual([bar, button], [rows, rows], `${n.date} ${g}`);
 });
 
-test('on a Saturday the second section is the next 7 days', () => {
-  const { homeHtml } = buildAt('2026-10-31T17:00:00Z');
-  assert.match(homeHtml, /<span data-later-label>Next 7 days<\/span>/);
-  assert.match(homeHtml, /Sun, Nov 1 – Sat, Nov 7/);
+test('the home page turns over at 4 AM by itself, before any rebuild', () => {
+  const { homeHtml } = buildAt('2026-10-28T10:00:00Z', { data: FIXTURES }); // Wed, 5 AM: open mic, a band, trivia
+  const wed = visit(homeHtml, '2026-10-28T23:30:00Z');
+  assert.deepEqual([wed.shown.map((n) => n.date), wed.part, wed.date], [['2026-10-28'], 'Tonight', 'Wednesday, Oct 28']);
+  assert.deepEqual(groupCounts(wed.shown[0].html), { music: [2, 2, 2], trivia: [1, 1, 1] });
+  const after = visit(homeHtml, '2026-10-29T08:59:00Z'); // 3:59 AM Thursday: still Wednesday night
+  assert.deepEqual([after.shown.map((n) => n.date), after.part], [['2026-10-28'], 'Tonight']);
+  const thu = visit(homeHtml, '2026-10-29T09:01:00Z'); // 4:01 AM: Thursday, with its own everything
+  assert.deepEqual([thu.shown.map((n) => n.date), thu.part, thu.date], [['2026-10-29'], 'Today', 'Thursday, Oct 29']);
+  assert.deepEqual(groupCounts(thu.shown[0].html), { music: [1, 1, 1] });
+  assert.match(thu.shown[0].html, /data-day-link="2026-10-30" data-count="1"/);
+  // Nothing for that night on a very old copy: point at its date page instead.
+  const old = visit(homeHtml, '2026-11-20T18:00:00Z');
+  assert.deepEqual([old.shown.length, old.stale, old.staleLink], [0, true, '/date/2026-11-20']);
+});
+
+test('built between midnight and 4 AM, last night keeps its weekly events', () => {
+  const { homeHtml } = buildAt('2026-11-05T08:17:00Z', { data: FIXTURES }); // Thu 2:17 AM: the CI build
+  const { shown } = visit(homeHtml, '2026-11-05T08:30:00Z');
+  assert.equal(shown[0].date, '2026-11-04');
+  assert.match(shown[0].html, /2026-11-04-fixture-open-mic-wednesday/);
+  assert.ok(existsSync('dist/shows/2026-11-04-fixture-open-mic-wednesday.html'));
+  assert.doesNotMatch(readFileSync('dist/sitemap.xml', 'utf8'), /2026-11-04/);
 });
 
 test('submit page: mailto with a template, in the nav and the sitemap', () => {
@@ -169,7 +256,7 @@ test('submit page: mailto with a template, in the nav and the sitemap', () => {
 });
 
 test('date pages: 56 days (the recurring horizon), own titles, empty ones noindexed and out of the sitemap', () => {
-  buildAt('2026-10-24T23:00:00Z');
+  buildAt('2026-10-24T23:00:00Z', { data: FIXTURES });
   const files = readdirSync('dist/date').sort();
   assert.equal(files.length, 56);
   assert.equal(files[0], '2026-10-24.html');
@@ -181,7 +268,7 @@ test('date pages: 56 days (the recurring horizon), own titles, empty ones noinde
   for (const f of files) {
     const html = readFileSync(`dist/date/${f}`, 'utf8');
     const date = f.slice(0, -5);
-    const hasShows = html.includes('class="show-card');
+    const hasShows = html.includes('data-row=');
     const inSitemap = sitemap.includes(`/date/${date}</loc>`);
     assert.equal(html.includes('<meta name="robots" content="noindex">'), !hasShows, f);
     assert.equal(inSitemap, hasShows, f);
@@ -211,14 +298,18 @@ test('listings show their source, last-checked date and a report link', () => {
   assert.match(page, /Last checked<\/dt>\s*<dd><time datetime="2026-10-26">/);
   assert.match(page, /href="mailto:shows@815live.com\?subject=Change%3A%20The%20Shifty%20Boys%20Unplugged%20at%20Best%20Dam%20Bar/);
   assert.match(page, /<footer[\s\S]*Shows change; check with the venue before heading out\./);
-  // Every card on the home page carries the trust line.
-  const home = readFileSync('dist/index.html', 'utf8');
-  const cards = home.match(/class="show-card/g)!.length;
-  assert.equal(home.match(/class="trust"/g)?.length, cards);
-  assert.equal(home.match(/>Report a change</g)?.length, cards);
-  assert.doesNotMatch(home, /Checked [A-Z][a-z]{2} \d/); // the checked date is on show pages only
+  // Rows don't carry source or report links; every show page has both.
+  for (const f of ['index.html', 'tonight.html', 'this-weekend.html', 'karaoke.html', 'venues/best-dam-bar.html'])
+    assert.doesNotMatch(readFileSync(`dist/${f}`, 'utf8').replace(/<footer[\s\S]*/, ''), /Report a change|class="trust"/, f);
+  for (const f of readdirSync('dist/shows')) {
+    const html = readFileSync(`dist/shows/${f}`, 'utf8');
+    assert.match(html, /<dt>Source<\/dt>\s*<dd>\s*\S/, f);
+    assert.match(html, /href="mailto:shows@815live.com\?subject=Change[^"]*">Report a change</, f);
+  }
   // Partial line-ups say more acts are coming.
-  assert.match(readFileSync('dist/shows/2026-11-07-cahoots-rockford.html', 'utf8'), /Sunset Strip, more TBA/);
+  buildAt('2026-10-27T18:00:00Z', { data: FIXTURES });
+  assert.match(readFileSync('dist/shows/2026-10-28-fixture-hall.html', 'utf8'), /Fixture Band, more TBA/);
+  assert.match(readFileSync('dist/tomorrow.html', 'utf8'), /Fixture Band, more TBA/);
 });
 
 test('tonight, tomorrow and free landing pages', () => {
@@ -279,12 +370,13 @@ test('internal links: home, header, day strip and filters reach /tonight, /tomor
   const read = (f: string) => readFileSync(`dist/${f}`, 'utf8');
   const home = read('index.html');
   assert.match(home, /<nav aria-label="Main">\s*<a href="\/tonight">Tonight<\/a>/);
-  assert.match(home, /href="\/tonight" data-day-link="2026-10-27" class="day-chip/);
-  assert.match(home, /href="\/tomorrow" data-day-link="2026-10-28" class="day-chip/);
-  assert.match(home, /href="\/date\/2026-10-29" data-day-link="2026-10-29" class="day-chip/);
-  assert.doesNotMatch(home, /href="\/date\/2026-10-2[78]"/);
-  assert.match(home, /<nav class="home-quick"[\s\S]*href="\/tomorrow"[\s\S]*href="\/free"/);
-  assert.match(home, /<nav class="filters"[\s\S]*?<a href="\/free">Free<\/a>/);
+  const strip = read('date/2026-10-28.html');
+  assert.match(strip, /href="\/tonight" data-day-link="2026-10-27" class="day-chip/);
+  assert.match(strip, /href="\/tomorrow" data-day-link="2026-10-28" class="day-chip/);
+  assert.match(strip, /href="\/date\/2026-10-29" data-day-link="2026-10-29" class="day-chip/);
+  assert.match(shownNight(home).html, /href="\/tomorrow" data-day-link="2026-10-28"/);
+  assert.match(shownNight(home).html, /href="\/date\/2026-10-29" data-day-link="2026-10-29"/);
+  assert.match(home, /<nav class="jump"[\s\S]*?href="\/free">Free<\/a>/);
   assert.match(read('karaoke.html'), /<nav class="filters"[\s\S]*?<a href="\/free">Free<\/a>/);
   assert.match(read('free.html'), /<a href="\/free" aria-current="page">Free<\/a>/);
   // Home and /tonight, and the date pages and the landing pages, don't share a title or h1.
@@ -344,26 +436,20 @@ test('past shows keep their pages but leave the sitemap', () => {
   assert.doesNotMatch(readFileSync('dist/sitemap.xml', 'utf8'), /\/shows\/2026-10-2[78]-fixture-(hall|bar)</);
 });
 
-test('other events: music first, then "Also happening", on home, /tonight and date pages', () => {
+test('other events: after the music, each in its own group; category pages linked from every footer', () => {
   buildAt('2026-10-28T17:00:00Z', { data: FIXTURES }); // Wed noon: open mic, a band, then trivia
   const read = (f: string) => readFileSync(`dist/${f}`, 'utf8');
   const home = read('index.html');
-  const night = home.slice(home.indexOf('data-night="2026-10-28"'));
-  assert.ok(night.indexOf('Wednesday Fixture Show') < night.indexOf('data-also'));
-  assert.ok(night.indexOf('data-also') < night.indexOf('Fixture Trivia'));
-  for (const f of ['tonight.html', 'date/2026-10-28.html']) {
-    const html = main(read(f));
-    const also = html.indexOf('<section class="also"');
-    assert.ok(also > 0, `${f} has an Also happening section`);
-    assert.ok(html.indexOf('Fixture Open Mic') < also && html.indexOf('Wednesday Fixture Show') < also);
-    assert.ok(html.indexOf('Fixture Trivia') > also);
-    assert.match(html.slice(also), /<a href="\/trivia">Trivia<\/a>[\s\S]*<a href="\/other-events">All other events<\/a>/);
+  for (const html of [shownNight(home).html, main(read('tonight.html')), main(read('date/2026-10-28.html'))]) {
+    assert.deepEqual(Object.keys(groupCounts(html)), ['music', 'trivia']);
+    const trivia = html.indexOf('data-group="trivia"');
+    assert.ok(html.indexOf('Fixture Open Mic') < trivia && html.indexOf('Wednesday Fixture Show') < trivia && html.indexOf('Fixture Trivia') > trivia);
   }
-  // The filter row: music, Free, then Other events, off by default.
-  const filters = home.match(/<nav class="filters"[^>]*>([\s\S]*?)<\/nav>/)![1];
-  assert.deepEqual([...filters.matchAll(/href="([^"]+)"/g)].map((m) => m[1]), ['/', '/live-music', '/open-mic', '/free', '/other-events']);
-  assert.match(filters, /href="\/free"[^>]*>Free<\/a>\s*<a href="\/other-events" class="side"\s*>/);
-  assert.doesNotMatch(filters, /href="\/(karaoke|trivia|bingo)"/);
+  const filters = read('free.html').match(/<nav class="filters"[^>]*>([\s\S]*?)<\/nav>/)![1];
+  assert.deepEqual([...filters.matchAll(/href="([^"]+)"/g)].map((m) => m[1]), ['/', '/live-music', '/open-mic', '/free', '/weekly', '/other-events']);
+  const footer = home.slice(home.indexOf('<footer'));
+  for (const p of ['live-music', 'open-mic', 'trivia', 'bingo', 'karaoke', 'other-events', 'weekly']) assert.match(footer, new RegExp(`href="/${p}"`));
+  assert.doesNotMatch(footer, /href="\/comedy"/);
   // Category pages: their own titles; 'other' has no page; empty ones stay noindexed and out of the sitemap.
   assert.match(read('trivia.html'), /<title>Trivia nights in Rockford, IL \| 815live<\/title>/);
   assert.match(read('trivia.html'), /<h1>Trivia nights<\/h1>/);
@@ -419,21 +505,18 @@ test('JSON-LD: MusicEvent for music, SocialEvent for games and karaoke, no bands
   assert.equal(ld('2026-10-31-fixture-karaoke-saturday')['@type'], 'SocialEvent');
 });
 
-test('no music tonight: the quiet note, the next 7 days (music nights only), then Also happening tonight', () => {
+test("a quiet night's other events come first as tonight's, then the note and the music ahead", () => {
   buildAt('2027-06-04T18:00:00Z', { data: FIXTURES }); // Fri: bingo only; Sat: karaoke only; Wed: open mic
   const read = (f: string) => readFileSync(`dist/${f}`, 'utf8');
   const home = read('index.html');
   assert.doesNotMatch(home, /no live music/i);
-  assert.match(home, /<p class="tonight-empty" data-home-empty>Quiet night for live music\./);
-  assert.match(home, /Sat, Jun 5 – Fri, Jun 11/);
-  const slot = home.slice(home.indexOf('data-quiet-slot'), home.indexOf('class="tonight-list"'));
-  assert.deepEqual([...slot.matchAll(/data-night="([\d-]+)">/g)].map((m) => m[1]), ['2027-06-09']); // Sat is karaoke only
-  assert.match(home, /class="tonight-list" data-home-list>/); // shown, for the bingo, after the week
-  assert.match(home, /data-night="2027-06-04">[\s\S]*?data-also[\s\S]*?Also happening<span class="also-tonight"> tonight[\s\S]*?Fixture Bingo/);
-  assert.match(home, /<h2>Every week<\/h2>[\s\S]*Fixture Open Mic[\s\S]*<h2>Also every week<\/h2>[\s\S]*Fixture Karaoke/);
+  const n = shownNight(home);
+  assert.deepEqual(groupCounts(n.html), { bingo: [1, 1, 1] });
+  assert.ok(n.html.indexOf('Fixture Bingo') < n.html.indexOf('Quiet night for live music'));
+  assert.deepEqual([...n.html.matchAll(/data-quiet-day="([\d-]+)"/g)].map((m) => m[1]), ['2027-06-09', '2027-06-16']); // Sat is karaoke only
   const tonight = main(read('tonight.html'));
-  assert.match(tonight, /Quiet night for live music/);
-  assert.ok(tonight.indexOf('Fixture Bingo') > tonight.indexOf('<section class="also"'));
+  assert.match(tonight, /Quiet night for live music\. Try tomorrow or this weekend\./);
+  assert.match(tonight, /Fixture Bingo/);
   const free = main(read('free.html'));
   assert.ok(free.indexOf('Fixture Bingo') > free.indexOf('Also free') && free.indexOf('Fixture Open Mic') < free.indexOf('Also free'));
 });

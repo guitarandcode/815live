@@ -8,11 +8,9 @@ import ShowList from './ShowList.astro';
 interface Props {
   shows: Show[];
   heading?: string;
-  /** One night's events (/tonight, /tomorrow, a date page): no day headings. */
-  oneNight?: boolean;
 }
 
-const { shows, heading = 'Also happening', oneNight = false } = Astro.props;
+const { shows, heading = 'Also happening' } = Astro.props;
 const counts = await categoryCounts();
 const pages = OTHER_CATEGORIES.filter((c) => c !== 'other' && counts[c] > 0);
 ---
@@ -21,7 +19,7 @@ const pages = OTHER_CATEGORIES.filter((c) => c !== 'other' && counts[c] > 0);
   shows.length > 0 && (
     <section class="also" aria-label={heading}>
       <h2 class="also-heading">{heading}</h2>
-      <ShowList shows={shows} dayHeadings={!oneNight} />
+      <ShowList shows={shows} />
       <p class="also-links">
         {pages.map((c) => (
           <>

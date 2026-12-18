@@ -5,8 +5,8 @@ import { CATEGORIES, isMusic, type Category } from './categories.ts';
 import { namesNotInTitle } from './names.ts';
 import { DATA_DIR } from './paths.ts';
 import type { SOURCE_KINDS } from './sources.ts';
-import { buildNow, byStart, dedupeRecurring, listing, recurringDates, upcoming, WEEKDAYS } from './shows.ts';
-import { addDays, chicagoDate, formatDay, formatShortDay, formatTime } from './time.ts';
+import { buildNow, byStart, dedupeRecurring, listing, nightOf, recurringDates, upcoming, WEEKDAYS } from './shows.ts';
+import { addDays, chicagoDate, chicagoHour, formatDay, formatShortDay, formatTime } from './time.ts';
 
 export type Venue = CollectionEntry<'venues'>;
 export type Artist = CollectionEntry<'artists'>;
@@ -69,8 +69,11 @@ export function loadAll() {
       }),
     );
     const today = chicagoDate(NOW);
+    // Built between midnight and 4 AM, the home page still shows last night, so
+    // its weekly events are expanded too.
+    const lastNight = chicagoHour(NOW) < 4 ? addDays(today, -1) : undefined;
     const expanded = rules.flatMap(({ id, data: r }) =>
-      recurringDates(r, today, RECURRING_HORIZON_WEEKS).map(
+      [...(lastNight ? recurringDates(r, lastNight, 1).filter((d) => d === lastNight) : []), ...recurringDates(r, today, RECURRING_HORIZON_WEEKS)].map(
         (date): Show => ({
           id: `${date}-${id}`,
           date,
@@ -99,7 +102,7 @@ export function loadAll() {
         ...data,
         id,
         venue: venueById.get(data.venue.id)!,
-        next: shows.find((s) => s.recurring === id),
+        next: shows.find((s) => s.recurring === id && s.date >= today),
       }))
       .filter((r) => r.next)
       .sort((a, b) => WEEKDAYS.indexOf(a.weekday) - WEEKDAYS.indexOf(b.weekday) || a.startTime.localeCompare(b.startTime));
@@ -157,7 +160,7 @@ export function showPageTitles(): Promise<Map<string, { title: string; stage?: s
   return pageTitles;
 }
 
-/** Music first; the rest goes under "Also happening". Order within each is kept. */
+/** Music first, then the rest. Order within each is kept. */
 export function splitMusic<T extends { category: Category }>(list: T[]): { music: T[]; other: T[] } {
   return { music: list.filter((x) => isMusic(x.category)), other: list.filter((x) => !isMusic(x.category)) };
 }
@@ -267,10 +270,10 @@ export function hasDatePage(date: string): boolean {
   return date >= today && date < addDays(today, DATE_PAGE_DAYS);
 }
 
-/** All listings (one-off and recurring) on each date page's date, soonest first. */
+/** All listings (one-off and recurring) on each date page's night (the 4 AM rule applies), soonest first. */
 export async function showsByDate(): Promise<Map<string, Show[]>> {
   const { shows } = await loadAll();
   const byDate = new Map(datePageDates().map((d): [string, Show[]] => [d, []]));
-  for (const s of shows) byDate.get(s.date)?.push(s);
+  for (const s of shows) byDate.get(nightOf(s))?.push(s);
   return byDate;
 }

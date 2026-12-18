@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import AlsoHappening from '../components/AlsoHappening.astro';
-import ShowList from '../components/ShowList.astro';
+import NightGroups from '../components/NightGroups.astro';
 import StaleNote from '../components/StaleNote.astro';
 import { loadAll, NOW, showTitle, splitMusic } from '../lib/data.ts';
 import { itemList } from '../lib/jsonld.ts';
@@ -26,7 +25,9 @@ const description = shows.length
   <h1>Live music in Rockford tomorrow</h1>
   <p class="lede">{day} in Rockford, Loves Park, Belvidere and the 815.</p>
   <StaleNote offset={1} />
-  <ShowList shows={music} empty="A quiet night for live music so far. Try this weekend or the calendar." />
-  <AlsoHappening shows={other} oneNight />
+  {!music.length && <p class="quiet-note">A quiet night for live music so far. Try this weekend or the calendar.</p>}
+  <div data-show-date={tomorrow}>
+    <NightGroups date={tomorrow} shows={shows} jump />
+  </div>
   <p><a href="/tonight">← Tonight</a> · <a href="/this-weekend">This weekend</a> · <a href="/free">Free shows</a></p>
 </Base>

@@ -1,32 +1,77 @@
 ---
-// One night on the home page. index.astro's inline script moves these
-// between sections by their data-night date. Music comes first; other events
-// sit in [data-also], which only the Tonight section shows (global.css).
+// One whole night of the home page: buttons, groups, the Tomorrow banner and
+// the days after. index.astro prints one per nearby night and shows the
+// visitor's; everything in it is worked out for its own date at build time.
 import { dayHref, hasDatePage, splitMusic, type Show } from '../lib/data.ts';
-import { formatMediumDay } from '../lib/time.ts';
-import ShowCard from './ShowCard.astro';
+import { eventCount, groupNight, rowCount } from '../lib/night.ts';
+import { groupByNight, onNight } from '../lib/shows.ts';
+import { addDays, formatDay, formatMediumDay, formatShortDay } from '../lib/time.ts';
+import NightGroups from './NightGroups.astro';
+import TimeSlots from './TimeSlots.astro';
 
 interface Props {
   date: string;
   shows: Show[];
-  where?: string;
+  hidden: boolean;
 }
 
-const { date, shows, where } = Astro.props;
-const { music, other } = splitMusic(shows);
+/** Quiet night: this many of the next nights with music, looking this far. */
+const QUIET_NIGHTS = 3;
+const QUIET_DAYS = 14;
+
+const { date, shows: all, hidden } = Astro.props;
+const shows = onNight(all, date);
+const quiet = !splitMusic(shows).music.length;
+const ahead = quiet
+  ? groupByNight(splitMusic(all).music)
+      .filter((n) => n.date > date && n.date <= addDays(date, QUIET_DAYS))
+      .slice(0, QUIET_NIGHTS)
+  : [];
+const tomorrow = addDays(date, 1);
+const tomorrowCount = rowCount(onNight(all, tomorrow));
+const nextDays = [2, 3, 4, 5, 6].map((n) => {
+  const d = addDays(date, n);
+  return { date: d, count: rowCount(onNight(all, d)) };
+});
 ---
 
-<section class="day" data-night={date} hidden={!where}>
-  <h3 class="day-heading">
-    {hasDatePage(date) ? <a href={dayHref(date)} data-day-link={date}>{formatMediumDay(date)}</a> : formatMediumDay(date)}
-  </h3>
-  {music.map((show) => <ShowCard show={show} />)}
+<div class="home-night" data-home-night={date} data-day={formatMediumDay(date)} data-quiet={quiet ? '' : undefined} hidden={hidden}>
+  <NightGroups date={date} shows={shows} jump />
+
   {
-    other.length > 0 && (
-      <div class="also-night" data-also>
-        <h4 class="also-heading">Also happening<span class="also-tonight"> tonight</span></h4>
-        {other.map((show) => <ShowCard show={show} />)}
-      </div>
+    quiet && (
+      <section class="quiet" aria-labelledby={`quiet-${date}`}>
+        <h2 class="quiet-note" id={`quiet-${date}`}>Quiet night for live music. Here's what's coming up.</h2>
+        {ahead.map((n) => (
+          <div class="quiet-day" data-quiet-day={n.date}>
+            <h3 class="day-heading">
+              {hasDatePage(n.date) ? <a href={dayHref(n.date)} data-day-link={n.date}>{formatMediumDay(n.date)}</a> : formatMediumDay(n.date)}
+            </h3>
+            <TimeSlots times={groupNight(n.shows)[0].times} level={4} />
+          </div>
+        ))}
+      </section>
     )
   }
-</section>
+
+  <a class="tomorrow-banner" href={dayHref(tomorrow)} data-day-link={tomorrow} data-count={tomorrowCount}>
+    <span>Tomorrow: {tomorrowCount ? eventCount(tomorrowCount) : 'see the day'}</span><span aria-hidden="true">→</span>
+  </a>
+  <nav class="next-days" aria-label="More days">
+    <ul>
+      {nextDays.map((d) => (
+        <li>
+          <a href={dayHref(d.date)} data-day-link={d.date}>
+            <span class="nd-day" aria-hidden="true">{formatShortDay(d.date)}</span><span class="sr-only">{formatDay(d.date)}: </span>
+            <span class="nd-count">{d.count ? eventCount(d.count) : 'Nothing listed yet'}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="nd-more">
+      <a href="/this-weekend">This weekend</a>
+      <a href="/calendar">Calendar</a>
+      <a href="/weekly">Every week</a>
+    </p>
+  </nav>
+</div>

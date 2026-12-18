@@ -1,0 +1,23 @@
+---
+// Weekly nights, by type. They're also in each day's list; this is the
+// "what's on every Tuesday" view that used to be at the foot of the home page.
+import Base from '../layouts/Base.astro';
+import CategoryNav from '../components/CategoryNav.astro';
+import WeeklyList from '../components/WeeklyList.astro';
+import { pageListing } from '../lib/data.ts';
+import { GROUPS } from '../lib/night.ts';
+
+const { weekly } = await pageListing();
+---
+
+<Base
+  title="Every Week in Rockford: Live Music, Karaoke and Trivia"
+  description="Weekly nights out in Rockford, Loves Park, Belvidere and the 815: regular live music, open mics, karaoke, trivia and bingo, by day of the week."
+  noindex={weekly.length === 0}
+>
+  <h1>Every week</h1>
+  <p class="lede">Regular weekly nights. One-off shows are on the <a href="/calendar">calendar</a>.</p>
+  <CategoryNav current="weekly" />
+  {weekly.length === 0 && <p class="empty">No weekly nights listed right now.</p>}
+  {GROUPS.map((g) => <WeeklyList rules={weekly.filter((r) => g.categories.includes(r.category))} heading={g.label} />)}
+</Base>
