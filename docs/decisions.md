@@ -2418,3 +2418,19 @@ Fifteen files (Thu Dec 17 2026; weekdays checked against dates).
 - **Jan 9, Mary's Place:** The Anys replaces King of the Demons; Middle Class
   Fashion stays. The page's address changed with the act.
 - **Jan 2, Shattered Bar:** now No Dice, 7 PM. Random AF's farewell show is held.
+
+## Four more for Fri Dec 18 (2026-12-18, user)
+
+- **Trinadora, Stockholm Inn**, 5:30-7:30 PM: her AllEvents page, third Fridays.
+- **Carson Hall, Beloit Club**, 6-9 PM: the club's own event page. New venue
+  `beloit-club` (Census match). Its site lists Friday music and allows bots.
+- **Mike Williamson Trio, The Butterfly Club**, 7-11 PM: Visit Beloit's standing
+  listing (every Friday and Saturday; Patti Armatto Trio on last Fridays), not a
+  post for this date. Billed as the Trio there, so it's a new artist next to
+  `mike-williamson-and-friends`.
+- **Ryan V, Coach's Corner, Belvidere**, 7 PM: his AllEvents event. Ryan V is
+  our `ryan-vyborny` (Hard Rock's page for Ryan Vyborny bills him as "Ryan V").
+  New venue `coachs-corner` (Census match). The bar's own calendar doesn't list
+  bands, so it neither confirms nor contradicts this.
+- **Held:** Jones and Owen's Trio, Ho-Chunk Gaming Beloit, Dec 18 and 19 (no
+  start time). All five are in the miss log.

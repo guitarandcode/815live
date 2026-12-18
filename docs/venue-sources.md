@@ -93,6 +93,8 @@ venue's own found by search (directories and Facebook only).
 | Pig Minds Brewing | pigmindsbrewing.com | n/a | **no**: Cloudflare challenge (403) |
 | Murphy's Pub & Grill | murphyspubandgrillrockford.com | n/a | **no**: bot challenge (403) |
 | The Butterfly Club | thebutterflyclub.com | n/a | **no**: robots.txt times out (treated as disallowed) |
+| Beloit Club | beloitclub.com/events/... (`event-pages-sitemap.xml`) | Wix Events; JSON-LD with start and end times | yes (Content-Signal ai-input=yes; HTML; by hand so far) |
+| Coach's Corner | coachscornerbelvidere.com/events | Hosted calendar; weekly Game Night only, no bands | yes, nothing to read for music |
 | Whiskey's Roadhouse | whiskeysroadhouse.com (HTTP only) | WordPress, no calendar | yes, nothing to read |
 | Windsor Pizza Parlor | windsorpizzaparlor.com | WordPress, no events (old ai1ec paths in robots.txt, `/calendar/` 404) | yes, nothing to read |
 | Freeport Eagles Club | freeporteaglesfoe679.com | WordPress + Elementor events add-on, no events page | yes, nothing to read |

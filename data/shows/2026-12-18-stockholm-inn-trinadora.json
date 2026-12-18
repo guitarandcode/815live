@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-18",
+  "startTime": "17:30",
+  "endTime": "19:30",
+  "venue": "stockholm-inn",
+  "category": "live-music",
+  "artists": [
+    "trinadora"
+  ],
+  "checked": "2026-12-18",
+  "source": {
+    "type": "manual",
+    "url": "https://allevents.in/rockford/trinadoras-3rd-friday-musical-potpourri/200030975761838",
+    "kind": "artist"
+  }
+}

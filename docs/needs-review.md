@@ -1152,3 +1152,16 @@ Published since November at 8 PM from the band's event. The venue now lists No
 Dice that night (7 PM, confirmed by the user and published), so the farewell
 show is held: confirm whether it moved or was cancelled. Files in `waiting/`:
 `2027-01_random-af-farewell-event.png`, `-2` and `-3`.
+
+## 2026-12-18: Beloit and Belvidere follow-ups
+
+- **Ho-Chunk Gaming Beloit: Jones and Owen's Trio, Fri Dec 18 and Sat Dec 19.**
+  No start time; the user is getting it. Both dates are in `data/held.json`.
+- **The Butterfly Club: weekly music?** Visit Beloit says every Friday and
+  Saturday, 7-11 PM, Mike Williamson Trio, with Patti Armatto Trio on the last
+  Friday of the month. Only Dec 18 is published. Make it weekly rules?
+- **Coach's Corner: Game Night**, Thursdays 6:30 PM (music bingo, trivia and
+  games; the venue's calendar). Not listed: mixed, so is it bingo or trivia?
+- **Trinadora at the Stockholm Inn:** AllEvents also has her there on first
+  Saturdays, 5-7 PM (next Jan 2), and at a Christmas Eve brunch, Dec 24, 10 AM.
+  Not added.

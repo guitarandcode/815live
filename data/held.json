@@ -28,6 +28,16 @@
     ]
   },
   {
+    "id": "2026-12-18-ho-chunk-jones-and-owens-trio",
+    "date": "2026-12-18",
+    "venue": "Ho-Chunk Gaming Beloit",
+    "act": "Jones and Owen's Trio",
+    "category": "live-music",
+    "missing": [
+      "start time"
+    ]
+  },
+  {
     "id": "2026-12-19-mullarkeys-the-killer-bs",
     "date": "2026-12-19",
     "startTime": "14:00",
@@ -39,6 +49,16 @@
     ],
     "files": [
       "waiting/2026-12_mullarkeys-december-lineup.jpg"
+    ]
+  },
+  {
+    "id": "2026-12-19-ho-chunk-jones-and-owens-trio",
+    "date": "2026-12-19",
+    "venue": "Ho-Chunk Gaming Beloit",
+    "act": "Jones and Owen's Trio",
+    "category": "live-music",
+    "missing": [
+      "start time"
     ]
   },
   {

@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-18",
+  "startTime": "18:00",
+  "endTime": "21:00",
+  "venue": "beloit-club",
+  "category": "live-music",
+  "artists": [
+    "carson-hall"
+  ],
+  "checked": "2026-12-18",
+  "source": {
+    "type": "manual",
+    "url": "https://www.beloitclub.com/events/live-music-carson-hall-20",
+    "kind": "venue"
+  }
+}

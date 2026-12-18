@@ -1,0 +1,19 @@
+{
+  "name": "Coach's Corner",
+  "aliases": [
+    "Coach's Corner Bar & Grill",
+    "Coaches Corner"
+  ],
+  "address": "622 S State St",
+  "city": "Belvidere",
+  "state": "IL",
+  "zip": "61008",
+  "lat": 42.25447,
+  "lng": -88.83898,
+  "website": "https://coachscornerbelvidere.com/",
+  "description": "Bar and grill on South State Street in Belvidere.",
+  "social": {
+    "ig_verified": false,
+    "fb_verified": false
+  }
+}

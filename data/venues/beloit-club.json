@@ -1,0 +1,18 @@
+{
+  "name": "Beloit Club",
+  "aliases": [
+    "The Beloit Club"
+  ],
+  "address": "2327 S Riverside Dr",
+  "city": "Beloit",
+  "state": "WI",
+  "zip": "53511",
+  "lat": 42.53647,
+  "lng": -89.03616,
+  "website": "https://www.beloitclub.com/",
+  "description": "Golf club and restaurant on the Rock River in Beloit, with live music on Friday nights.",
+  "social": {
+    "ig_verified": false,
+    "fb_verified": false
+  }
+}
