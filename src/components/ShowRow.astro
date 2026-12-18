@@ -24,7 +24,7 @@ const cover = covers.size === 1 ? coverLabel(show.cover) : undefined;
 const tag = show.category === 'dj' || show.category === 'open-mic' ? CATEGORY_LABEL[show.category] : undefined;
 const status = show.status === 'scheduled' ? undefined : show.status === 'cancelled' ? 'Cancelled' : 'Postponed';
 const more = show.lineupPartial ? ', more TBA' : '';
-const dot = '\u00a0· '; // the dot stays on the line it follows
+const dot = ' ·\u00a0'; // a wrapped line starts with the dot, never ends on it
 ---
 
 <li class:list={['row', status && 'is-off']} data-row={show.id}>

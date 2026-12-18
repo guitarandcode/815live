@@ -278,6 +278,18 @@ nav {
   color: var(--paper);
 }
 
+/* Narrow phones: tighten the menu so all five links fit (320px up). */
+@media (max-width: 24rem) {
+  .site-header nav {
+    gap: 0;
+    justify-content: space-between;
+  }
+
+  .site-header nav a {
+    font-size: clamp(0.9rem, 4.7vw, 1.1rem);
+  }
+}
+
 /* "Submit a show": beside the wordmark on phones, after the nav on wider screens. */
 .site-header nav {
   order: 3;
