@@ -5,7 +5,7 @@ import { categoryCounts, loadAll, showsByDate, upcomingShows } from '../lib/data
 // Placeholder records, empty category pages and empty date pages (all noindex) are left out; a noindex URL in a sitemap is a mixed signal.
 // Past shows keep their pages (links to them still work) but no listing links them any more, so they're left out too.
 export const GET: APIRoute = async ({ site }) => {
-  const { venues, artists } = await loadAll();
+  const { venues, artists, recurring } = await loadAll();
   const shows = await upcomingShows();
   const counts = await categoryCounts();
   const byDate = await showsByDate();
@@ -16,6 +16,7 @@ export const GET: APIRoute = async ({ site }) => {
     '/this-weekend',
     '/free',
     '/calendar',
+    ...(recurring.length ? ['/weekly'] : []),
     '/venues',
     '/artists',
     '/about',

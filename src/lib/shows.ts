@@ -26,10 +26,10 @@ export function upcoming<T extends Dated>(shows: T[], now: Date): T[] {
   return shows.filter((s) => s.date >= today).sort(byStart);
 }
 
-/** Upcoming shows that fall in this (or the next) Fri–Sun weekend, by Chicago date. */
+/** Upcoming shows on this (or the next) Fri–Sun weekend's nights (a 1 AM set Monday is Sunday's). */
 export function thisWeekend<T extends Dated>(shows: T[], now: Date): T[] {
   const { start, end } = weekendRange(chicagoDate(now));
-  return upcoming(shows, now).filter((s) => s.date >= start && s.date <= end);
+  return upcoming(shows, now).filter((s) => nightOf(s) >= start && nightOf(s) <= end);
 }
 
 /** Days ahead (from today, inclusive) that recurring listings appear in dated lists. */
@@ -58,22 +58,6 @@ export const nightOf = (s: Dated) => (s.startTime < NIGHT_ENDS ? addDays(s.date,
  * because the daily build runs around 3 AM and is read all day.
  */
 export const dayPart = (now: Date): 'Today' | 'Tonight' => (chicagoHour(now) >= 17 ? 'Tonight' : 'Today');
-
-/**
- * The home page's second section after a given night: tomorrow through
- * Sunday, or the next 7 days on Saturday and Sunday so it never shows a
- * single day. A quiet night (no music today) also gets the next 7 days, shown
- * right under the "Quiet night" note. index.astro's inline script repeats this.
- */
-export function laterWindow(night: string, quiet = false): { start: string; end: string; label: string } {
-  const wd = weekday(night);
-  const week = quiet || wd === 0 || wd === 6;
-  return {
-    start: addDays(night, 1),
-    end: addDays(night, week ? 7 : 7 - wd),
-    label: week ? 'Next 7 days' : 'Later this week',
-  };
-}
 
 /**
  * One night's shows (the 4 AM rule applies, so a 1 AM set counts as the

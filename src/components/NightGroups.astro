@@ -1,0 +1,42 @@
+---
+// One night by type (src/lib/night.ts): each group opens on an ink bar.
+import type { Show } from '../lib/data.ts';
+import { groupNight } from '../lib/night.ts';
+import TimeSlots from './TimeSlots.astro';
+
+interface Props {
+  date: string;
+  shows: Show[];
+  /** Buttons that jump to each group (one-night pages). */
+  jump?: boolean;
+  /** Heading level for the bars; 3 under a day heading. */
+  level?: 2 | 3;
+}
+
+const { date, shows, jump = false, level = 2 } = Astro.props;
+const groups = groupNight(shows);
+const Bar = `h${level}` as 'h2';
+---
+
+{
+  jump && (
+    <nav class="jump" aria-label="Jump to a type">
+      {groups.map((g) => (
+        <a href={`#${g.id}-${date}`} data-jump={g.id}>
+          {g.label}{' '}<span class="n">{g.count}</span>
+        </a>
+      ))}
+      <a class="to-free" href="/free">Free</a>
+    </nav>
+  )
+}
+{
+  groups.map((g) => (
+    <section class="group" id={`${g.id}-${date}`} aria-labelledby={`${g.id}-${date}-h`} data-group={g.id}>
+      <Bar class="group-bar" id={`${g.id}-${date}-h`}>
+        {g.label}{' '}<span class="n">{g.count}</span>
+      </Bar>
+      <TimeSlots times={g.times} level={level + 1} />
+    </section>
+  ))
+}

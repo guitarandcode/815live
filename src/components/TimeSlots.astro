@@ -1,0 +1,29 @@
+---
+// Each start time once, with its shows under it.
+import type { Show } from '../lib/data.ts';
+import type { Group } from '../lib/night.ts';
+import { chicagoIso, formatTime } from '../lib/time.ts';
+import ShowRow from './ShowRow.astro';
+
+interface Props {
+  times: Group<Show>['times'];
+  /** Heading level for the times. */
+  level: number;
+}
+
+const { times, level } = Astro.props;
+const Time = `h${level}` as 'h3';
+---
+
+{
+  times.map(({ start, rows }) => (
+    <div class="slot">
+      <Time class="slot-time">
+        <time datetime={chicagoIso(rows[0].show.date, start)}>{formatTime(start)}</time>
+      </Time>
+      <ul class="rows">
+        {rows.map((row) => <ShowRow row={row} />)}
+      </ul>
+    </div>
+  ))
+}

@@ -2,7 +2,8 @@
 import '../styles/global.css';
 import Mark815 from '../components/Mark815.astro';
 import RockfordSkyline from '../components/RockfordSkyline.astro';
-import { NOW } from '../lib/data.ts';
+import { CATEGORY_PAGE, PAGE_CATEGORIES } from '../lib/categories.ts';
+import { categoryCounts, NOW } from '../lib/data.ts';
 import { OG_IMAGE, SITE_NAME } from '../lib/jsonld.ts';
 import { chicagoDate, formatStamp, TZ } from '../lib/time.ts';
 
@@ -23,6 +24,9 @@ const fullTitle = path === '/' ? title : `${title} | ${SITE_NAME}`;
 const ogImage = new URL(OG_IMAGE, site).href;
 // The Rockford skyline: a band under the header on the home page, above the footer everywhere else.
 const home = path === '/';
+// Category pages hang off the footer, so every page (the home page too) reaches them.
+const counts = await categoryCounts();
+const types = PAGE_CATEGORIES.filter((c) => counts[c] > 0);
 const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
 // Phones scroll this row sideways already; Tomorrow is linked from the home page instead.
 const nav = [
@@ -78,11 +82,15 @@ const social = [
     <script is:inline define:vars={{ tz: TZ }}>
       // The visitor's night in Chicago: a night out runs until 4 AM, so at 1 AM
       // "tonight" is still yesterday's date. 'Tonight' from 5 PM, 'Today' before.
-      const now = new Date();
-      const hour = Number(new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', hourCycle: 'h23' }).format(now));
-      const night = new Intl.DateTimeFormat('en-CA', { timeZone: tz }).format(new Date(now - 4 * 3600e3));
+      window.chicagoNight = () => {
+        const now = new Date();
+        const hour = Number(new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', hourCycle: 'h23' }).format(now));
+        const night = new Intl.DateTimeFormat('en-CA', { timeZone: tz }).format(new Date(now - 4 * 3600e3));
+        return { night, part: hour >= 17 || hour < 4 ? 'Tonight' : 'Today' };
+      };
+      const { night, part } = window.chicagoNight();
       document.documentElement.dataset.nowNight = night;
-      document.documentElement.dataset.nowPart = hour >= 17 || hour < 4 ? 'Tonight' : 'Today';
+      document.documentElement.dataset.nowPart = part;
     </script>
     <meta name="theme-color" content="#e4e2dd" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)" />
@@ -107,8 +115,11 @@ const social = [
       <div class="wrap">
         <p class="footer-mark"><span class="wordmark small"><Mark815 class="wm-mark" /><span class="wm-live">live</span></span> Live music in Rockford, Loves Park, Belvidere and the 815.</p>
         <p>
-          <a href="/tonight">Tonight</a> · <a href="/tomorrow">Tomorrow</a> · <a href="/this-weekend">This weekend</a> ·
-          <a href="/free">Free shows</a>
+          <a href="/tonight">Tonight</a> · <a href="/tomorrow">Tomorrow</a> · <a href="/this-weekend">This weekend</a> ·{' '}
+          <a href="/free">Free shows</a> · <a href="/weekly">Every week</a>
+        </p>
+        <p>
+          {types.map((c) => <><a href={`/${c}`}>{CATEGORY_PAGE[c].heading}</a> · </>)}<a href="/other-events">Other events</a>
         </p>
         <p>
           <a href="/about">About</a> · <a href="/calendar.ics">Calendar (.ics)</a> · <a href="/rss.xml">RSS</a>

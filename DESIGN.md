@@ -53,23 +53,48 @@ Atkinson → `system-ui, sans-serif`.
 
 | Element | Font | Size / line height | Notes |
 | --- | --- | --- | --- |
-| Home "Tonight in the 815" | Anton | `clamp(3rem, 15vw, 5.5rem)` / 0.88 | "815" in pink |
+| Home "Tonight in the 815" | Anton | `clamp(2.4rem, 11.6vw, 5.4rem)` / 1 | "815" in pink; one line on a phone |
 | Page h1 | Anton | `clamp(2.4rem, 10vw, 3.6rem)` / 0.95 | uppercase |
 | Section heading (h2) | Anton | 2rem / 1 | uppercase |
 | Day tape | Anton | 1.4rem / 1.15 | black on yellow, rotated −1.2°, 2px offset shadow |
-| Show time | Anton | 1.35rem / 1.1 | 4.6rem column (5.5rem ≥ 40rem) |
-| Category label | Anton | 0.95rem | pink, uppercase |
+| Multi-day page day heading | Anton | 2rem / 1 | full-width yellow strip, 6px rule above, "N events" at 1.1rem |
+| Group bar (Music, Karaoke…) | Anton | 1.6rem / 1.15 | paper on a full-width ink bar, count at the right |
+| Type button | Atkinson 700 | 1rem, 2.75rem tall | 2.5px ink border, count in pink; Free uses the Free badge's colours |
+| Start time | Anton | 1.35rem / 1.2 | on its own line, once, above its shows (a 4.6rem column on category, venue and artist pages) |
+| DJ / Open mic tag, cancelled / postponed | Atkinson 700 | 0.75rem, uppercase | white on pink |
+| Tomorrow banner | Anton | 1.7rem / 1.15 | white on pink, full width |
+| Category label | Anton | 0.95rem | pink, uppercase; category, venue and artist pages only |
 | Show title | Atkinson 700 | 1.12rem / 1.25 | |
 | Body | Atkinson 400 | 16.5px / 1.55 | |
 | Venue · town · cover | Atkinson 400 | 0.95rem | venue link 700 in ink |
-| Source / report links | Atkinson 400 | 0.8rem / 1.8 | muted |
 | Nav | Anton | 1.1rem | current page: paper on ink |
 | Buttons | Atkinson 700 | 0.85–1rem, uppercase | pink, square, 3px ink offset shadow |
 
+## Night layout
+
+The home page, `/tonight`, `/tomorrow`, `/this-weekend` and the date pages all
+print a night the same way (`src/lib/night.ts`, `NightGroups.astro`):
+
+- **Groups** in this order: Music (live music, DJ, open mic), Karaoke, Bingo,
+  Trivia, Comedy, Other. Each opens on an ink bar with its count; types with
+  nothing on are left out. One-night pages put type buttons above, plus Free.
+- **Start times** once each, shows under them, 2px ink rule between times.
+- **Rows:** act or title in bold, the line-up if the title doesn't name it,
+  then venue · town (unless Rockford) · cover. DJ and open mic get a pink tag;
+  there's no "Live music" label. Karaoke titled just "Karaoke" leads with the
+  venue. Source and "Report a change" are on the show's page, not the row.
+- **One row per act per venue per night** (`scripts/social/lineup.mjs`, shared
+  with the images): "also at 9", linked to that slot's page. Every count on
+  the site counts these rows.
+- **Home is tonight only.** It ends with the pink Tomorrow banner, then the
+  next days and links on black stock. It carries a finished copy of each nearby
+  night and shows the visitor's, so it turns over at 4 AM by itself.
+- **Several days on one page:** each day opens on the wide yellow strip.
+
 ## Shapes and pieces
 
-- **Rules, not cards.** 2px ink rules between shows; 6px rules open each home
-  section and sit under the header. Square corners everywhere (radius 0).
+- **Rules, not cards.** 2px ink rules between shows; 6px rules
+  open each day on multi-day pages and sit under the header. Square corners everywhere (radius 0).
 - **Offset print shadow:** `3px 3px 0` ink on buttons, `5px 5px 0` on the
   facts box. No blurred shadows.
 - **Tape strip:** yellow, Anton, slightly rotated: dates and day headings.
@@ -130,5 +155,6 @@ images. Quiet nights (fewer than 3 music listings) are one "Tonight + coming
 up" image; posts never say "no live music listed".
 
 The site follows the same rule: it never says "no live music". A quiet night
-on the home page reads "Quiet night for live music. Here's what's coming up."
-with the next 7 days right under it, then "Also happening tonight".
+on the home page lists tonight's other events, then reads "Quiet night for live
+music. Here's what's coming up." over the next three nights with music, each
+under its own day tape.

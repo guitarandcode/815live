@@ -1,12 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
-import ShowList from '../components/ShowList.astro';
-import { loadAll, NOW } from '../lib/data.ts';
-import { thisWeekend } from '../lib/shows.ts';
-import { chicagoDate, formatShortDay, weekendRange } from '../lib/time.ts';
+import NightGroups from '../components/NightGroups.astro';
+import { dayHref, hasDatePage, loadAll, NOW } from '../lib/data.ts';
+import { eventCount, rowCount } from '../lib/night.ts';
+import { groupByNight, thisWeekend } from '../lib/shows.ts';
+import { chicagoDate, formatDay, formatShortDay, weekendRange } from '../lib/time.ts';
 
 const { shows: all } = await loadAll();
-const shows = thisWeekend(all, NOW);
+const days = groupByNight(thisWeekend(all, NOW));
 const { start, end } = weekendRange(chicagoDate(NOW));
 const range = `${formatShortDay(start)} – ${formatShortDay(end)}`;
 ---
@@ -17,5 +18,18 @@ const range = `${formatShortDay(start)} – ${formatShortDay(end)}`;
 >
   <h1>This weekend</h1>
   <p class="lede">{range}</p>
-  <ShowList shows={shows} empty="Nothing listed for this weekend yet." />
+  <div data-show-list>
+    {
+      days.map((day) => (
+        <section class="big-day" aria-labelledby={`day-${day.date}`} data-show-date={day.date}>
+          <h2 class="big-day-heading" id={`day-${day.date}`}>
+            {hasDatePage(day.date) ? <a href={dayHref(day.date)} data-day-link={day.date}>{formatDay(day.date)}</a> : formatDay(day.date)}
+            {' '}<span class="n">{eventCount(rowCount(day.shows))}</span>
+          </h2>
+          <NightGroups date={day.date} shows={day.shows} level={3} />
+        </section>
+      ))
+    }
+    <p class="empty" data-empty hidden={days.length > 0}>Nothing listed for this weekend yet.</p>
+  </div>
 </Base>

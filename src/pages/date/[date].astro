@@ -2,9 +2,8 @@
 import type { GetStaticPaths } from 'astro';
 import Base from '../../layouts/Base.astro';
 import DateJump from '../../components/DateJump.astro';
-import AlsoHappening from '../../components/AlsoHappening.astro';
 import DayStrip from '../../components/DayStrip.astro';
-import ShowCard from '../../components/ShowCard.astro';
+import NightGroups from '../../components/NightGroups.astro';
 import { datePageDates, NOW, showsByDate, showTitle, splitMusic } from '../../lib/data.ts';
 import { itemList } from '../../lib/jsonld.ts';
 import { addDays, chicagoDate, formatDay, formatShortDay } from '../../lib/time.ts';
@@ -13,7 +12,7 @@ export const getStaticPaths = (() => datePageDates().map((date) => ({ params: { 
 
 const { date } = Astro.params as { date: string };
 const shows = (await showsByDate()).get(date)!;
-// Music first; other events go under "Also happening".
+// Music first in the description and structured data, as on the page.
 const { music, other } = splitMusic(shows);
 const dates = datePageDates();
 const today = chicagoDate(NOW);
@@ -43,20 +42,11 @@ const description = shows.length
 
   <DayStrip current={date} />
 
-  <div class="show-list" data-show-list>
-    {
-      music.length > 0 && (
-        <section class="day" data-show-date={date}>
-          {music.map((show) => <ShowCard show={show} />)}
-        </section>
-      )
-    }
-    <p class="empty" data-empty hidden={music.length > 0}>
-      A quiet night for live music so far. Playing or booking a show? Send it to{' '}
-      <a href="mailto:shows@815live.com">shows@815live.com</a>.
-    </p>
-  </div>
-  <AlsoHappening shows={other} oneNight />
+  <p class="empty" hidden={music.length > 0}>
+    A quiet night for live music so far. Playing or booking a show? Send it to{' '}
+    <a href="mailto:shows@815live.com">shows@815live.com</a>.
+  </p>
+  <NightGroups date={date} shows={shows} jump={shows.length > 0} />
 
   <nav class="pager" aria-label="Other days">
     {dates.includes(prev) ? <a href={`/date/${prev}`} rel="prev">← {formatShortDay(prev)}</a> : <span />}

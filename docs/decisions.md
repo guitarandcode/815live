@@ -2396,6 +2396,19 @@ Fifteen files (Thu Dec 17 2026; weekdays checked against dates).
   ingest log and the 9 AM notification) warns when none is today or later.
   SALT., Inscape and the library get a longer grace; they're normally sparse.
 
+## Tonight-first layout (2026-12-18, user)
+
+- The home page shows one night only, grouped by type, then a Tomorrow banner.
+  The seven-day strip, date picker, filter row, "Later this week" and "Coming
+  up" left the home page; the picker and filters are on `/calendar`, and the
+  type pages are linked from every footer. Layout rules: DESIGN.md, "Night layout".
+- "Every week" moved to `/weekly`. Type pages keep their own weekly list.
+- Counts (strip, calendar, banner) are rows, so two sets by one act count once.
+- Date pages, the calendar and `/this-weekend` now follow the 4 AM rule too: a
+  12:30 AM set is on the night before's page, as on `/tonight`.
+- A build between midnight and 4 AM also expands last night's weekly events,
+  because the home page still shows last night until 4 AM.
+
 ## Tonight's gaps and two January changes (2026-12-18, user)
 
 - **Published for Fri Dec 18** from the venues' Facebook pages: La Noche Buena

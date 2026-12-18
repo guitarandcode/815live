@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { chicagoDate, chicagoIso, chicagoInstant, weekendRange, formatTime, formatTimeRange } from '../src/lib/time.ts';
-import { upcoming, thisWeekend, groupByDay, recurringDates, dedupeRecurring, listing, nightOf, groupByNight, laterWindow, dayPart, onNight, freeShows } from '../src/lib/shows.ts';
+import { upcoming, thisWeekend, groupByDay, recurringDates, dedupeRecurring, listing, nightOf, groupByNight, dayPart, onNight, freeShows } from '../src/lib/shows.ts';
 
 const shows = [
   { id: 'fri-early', date: '2026-10-23', startTime: '20:00' },
@@ -107,14 +107,6 @@ test('a show before 4 AM belongs to the previous night', () => {
     { id: 'fri', date: '2026-10-30', startTime: '21:00' },
   ]);
   assert.deepEqual(nights.map((n) => [n.date, ids(n.shows)]), [['2026-10-30', ['fri', 'late']]]);
-});
-
-test('later window: through Sunday on weekdays, next 7 days on weekends', () => {
-  assert.deepEqual(laterWindow('2026-10-26'), { start: '2026-10-27', end: '2026-11-01', label: 'Later this week' }); // Mon
-  assert.deepEqual(laterWindow('2026-10-30'), { start: '2026-10-31', end: '2026-11-01', label: 'Later this week' }); // Fri
-  assert.deepEqual(laterWindow('2026-10-31'), { start: '2026-11-01', end: '2026-11-07', label: 'Next 7 days' }); // Sat
-  assert.deepEqual(laterWindow('2026-11-01'), { start: '2026-11-02', end: '2026-11-08', label: 'Next 7 days' }); // Sun
-  assert.deepEqual(laterWindow('2026-10-26', true), { start: '2026-10-27', end: '2026-11-02', label: 'Next 7 days' }); // quiet Mon
 });
 
 test('build day part: Today before 5 PM Chicago, Tonight after', () => {
