@@ -1,15 +1,15 @@
 {
   "date": "2027-01-02",
-  "startTime": "20:00",
+  "startTime": "19:00",
   "venue": "shattered-saloon",
   "category": "live-music",
-  "title": "Random AF Farewell Show",
   "artists": [
-    "random-af"
+    "no-dice"
   ],
-  "checked": "2026-11-16",
+  "checked": "2026-12-18",
   "source": {
     "type": "manual",
-    "file": "venues/shattered-saloon/2027-01_random-af-farewell-event.png"
+    "url": "https://www.facebook.com/p/Shattered-Bar-Loves-Park-61580061670808/",
+    "kind": "venue"
   }
 }

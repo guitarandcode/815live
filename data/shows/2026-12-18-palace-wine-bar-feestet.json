@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-18",
+  "startTime": "20:30",
+  "venue": "palace-wine-bar",
+  "category": "live-music",
+  "title": "Downtown After Dark",
+  "artists": [
+    "feestet"
+  ],
+  "checked": "2026-12-18",
+  "source": {
+    "type": "manual",
+    "url": "https://facebook.com/palacewinebar815",
+    "kind": "venue"
+  }
+}

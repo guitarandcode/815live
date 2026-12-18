@@ -1119,14 +1119,8 @@ Published: Grand Avenue Pub Jan 9, Buster's May 15 and Aug 7, Life Church
 
 ## Inbox 2026-12-13 (scheduled): held items
 
-- **District: "La Noche Buena Suena Así" baile, Fri Dec 18.** Facebook
-  event by RKFD/Co and District Bar and Grill ("BAILE: La Noche Buena
-  Suena Asi", ugly Christmas sweaters), shown as Sat Dec 19, 2:45–7 AM
-  GMT, which is Fri Dec 18, 8:45 PM–1 AM Chicago. The image shows a
-  five-piece "Grupo" whose name is only an unreadable logo, and the
-  screenshot doesn't say whether the music is a live band or DJs. Not
-  published. Once the act is known, publish as `live-music` (or `dj`).
-  In `waiting/` as `2026-12_district-la-noche-buena-baile-dec-18.png`.
+- ~~District: "La Noche Buena Suena Así", Fri Dec 18~~: resolved 2026-12-18.
+  The user confirmed the four acts and the $25 cover; published.
 - ~~Mary's Place: House Brotherhood, Fri Jan 22 or "Jan 27"?~~: resolved
   2026-12-18. The user confirmed Fri Jan 22, 8 PM; published.
 
@@ -1151,3 +1145,10 @@ Published: Grand Avenue Pub Jan 9, Buster's May 15 and Aug 7, Life Church
   the Some Friends of Mine account; it isn't clear the commenter speaks for
   the band. Left at 8 PM. In `waiting/` as
   `2027-01_grand-avenue-pub-january-calendar-comments.png`.
+
+## 2026-12-18: Shattered Bar, Sat Jan 2, 2027: Random AF Farewell Show
+
+Published since November at 8 PM from the band's event. The venue now lists No
+Dice that night (7 PM, confirmed by the user and published), so the farewell
+show is held: confirm whether it moved or was cancelled. Files in `waiting/`:
+`2027-01_random-af-farewell-event.png`, `-2` and `-3`.

@@ -14,20 +14,6 @@
     ]
   },
   {
-    "id": "2026-12-18-district-la-noche-buena",
-    "date": "2026-12-18",
-    "startTime": "20:45",
-    "endTime": "01:00",
-    "venue": "District, Rockford",
-    "act": "BAILE: La Noche Buena Suena Así",
-    "missing": [
-      "who plays, and whether it is a live band or DJs"
-    ],
-    "files": [
-      "waiting/2026-12_district-la-noche-buena-baile-dec-18.png"
-    ]
-  },
-  {
     "id": "2026-12-18-tipsys-tavern-dj-graves",
     "date": "2026-12-18",
     "startTime": "21:00",
@@ -156,6 +142,22 @@
     "category": "live-music",
     "missing": [
       "start time"
+    ]
+  },
+  {
+    "id": "2027-01-02-shattered-saloon-random-af",
+    "date": "2027-01-02",
+    "startTime": "20:00",
+    "venue": "Shattered Bar, Loves Park",
+    "act": "Random AF Farewell Show",
+    "category": "live-music",
+    "missing": [
+      "venue now lists No Dice that night, confirm"
+    ],
+    "files": [
+      "waiting/2027-01_random-af-farewell-event.png",
+      "waiting/2027-01_random-af-farewell-event-2.png",
+      "waiting/2027-01_random-af-farewell-event-3.png"
     ]
   },
   {
