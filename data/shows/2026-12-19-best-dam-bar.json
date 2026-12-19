@@ -1,14 +1,15 @@
 {
   "date": "2026-12-19",
   "startTime": "20:00",
+  "endTime": "00:00",
   "venue": "best-dam-bar",
   "category": "live-music",
   "artists": [
     "hanks-neighbors"
   ],
-  "checked": "2026-12-03",
+  "checked": "2026-12-19",
   "source": {
     "type": "manual",
-    "file": "venues/best-dam-bar/2026-10_facebook-events.txt"
+    "file": "venues/best-dam-bar/2026-12_hanks-neighbors-dec-19.jpg"
   }
 }
