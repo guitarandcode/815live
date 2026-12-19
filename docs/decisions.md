@@ -2436,3 +2436,34 @@ Fifteen files (Thu Dec 17 2026; weekdays checked against dates).
   start time). All five are in the miss log.
 - **Butterfly Club, Sat Dec 19 added** (Mike Williamson Trio, 7-11 PM, same
   listing). No weekly rule until the club confirms the holidays and 2027 (user).
+
+## One image for the daily feed post (2026-12-19, user)
+
+- **Replaces "music is never dropped" (2026-10-28) for the feed image only.**
+  Facebook crops a multi-page post into a collage that cuts the text off on
+  both sides, so the feed post is now exactly one 1080x1350 JPG,
+  `social/tonight-DATE.jpg`, with 3 shows and a bar counting the rest ("22 more
+  shows tonight at 815live.com"; no bar when there are none). The site still
+  lists everything, and so do the Stories, the Reel, the group post and the new
+  `-fb-comment.txt`. The numbered feed pages (`-1.png`, `-2.png`) are gone.
+- **Which 3** (`scripts/social/picks.mjs`): acts first, favoring multi-band
+  bills, then touring acts and special events, one per venue, with venues picked
+  in the last 7 days stepping back. "Touring" means the artist record has a
+  hometown outside the 815 area; most records have no hometown, so it seldom
+  applies. With 1 or 2 named acts, other events fill in (also open mics and
+  fests with a name but no act), then upcoming live music labelled with its day.
+  A bare "Live Music" is used only if there's nothing else.
+- **Saved picks** live in `social/picks/DATE.json`. Later runs keep them, and
+  `npm run social:swap 2 5` changes one. Untouched suggestions are saved too,
+  from the day's first run, so the 5 PM run doesn't change a posted image. A pick
+  that's cancelled, postponed, moved or delisted is replaced in its spot and
+  reported ("PICK REPLACED").
+- **The bar's number** is every other listing tonight, counted in rows (an act
+  with two sets is one), other events included, postponed shows left out.
+- **Captions** lead with the top pick, then the other two, then the link. The
+  full lineup moved to `-fb-comment.txt`. The tag-by-hand list puts the picks'
+  venues first.
+- **The Reel is unchanged.** It was built from the numbered feed pages, so those
+  pages are still drawn, as working files in `social/reel-frames/`.
+- `sharp` (already installed through Astro) is now a listed dev dependency: it
+  writes the JPG.

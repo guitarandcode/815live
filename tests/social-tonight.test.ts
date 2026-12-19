@@ -1,0 +1,155 @@
+// Runs the real daily script on small fixture data: the files it writes, the
+// captions, and saved picks across runs. The clock is pinned to Dec 19, 2026.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import sharp from 'sharp';
+
+const D = '2026-12-19';
+type Show = { act?: string; title?: string; category?: string; date?: string; startTime?: string; status?: string; acts?: string[] };
+
+function site(shows: Show[]) {
+  const dir = mkdtempSync(join(tmpdir(), 'social-tonight-'));
+  const data = join(dir, 'data');
+  const out = join(dir, 'social');
+  for (const d of ['venues', 'artists', 'shows', 'recurring']) mkdirSync(join(data, d), { recursive: true });
+  const put = (path: string, o: object) => writeFileSync(join(data, `${path}.json`), JSON.stringify(o));
+  const set = (i: number, s: Show) => {
+    const names = s.acts ?? (s.act ? [s.act] : []);
+    const slugs = names.map((n) => n.toLowerCase().replace(/\W+/g, '-'));
+    names.forEach((n, j) => put(`artists/${slugs[j]}`, { name: n }));
+    put(`venues/venue-${i}`, { name: `Venue ${i}`, city: 'Rockford', state: 'IL', address: `${i} Main St`, social: { ig: `venue${i}`, ig_verified: true } });
+    put(`shows/show-${i}`, { date: s.date ?? D, startTime: s.startTime ?? '20:00', venue: `venue-${i}`, category: s.category ?? 'live-music', artists: slugs, ...(s.title && { title: s.title }), ...(s.status && { status: s.status }) });
+  };
+  shows.forEach((s, i) => set(i, s));
+  const run = (...args: string[]) => {
+    const r = spawnSync(process.execPath, [join(import.meta.dirname, '../scripts/social/tonight.mjs'), '--out', out, ...args], {
+      encoding: 'utf8', env: { ...process.env, SITE_DATA: data, BUILD_NOW: `${D}T18:00:00Z` },
+    });
+    return { ...r, text: r.stdout + r.stderr };
+  };
+  const read = (name: string) => readFileSync(join(out, `tonight-${D}${name}`), 'utf8');
+  return { out, set, run, read, done: () => rmSync(dir, { recursive: true }) };
+}
+const top = (post: string) => post.split('\n')[0];
+const acts = (n: number) => Array.from({ length: n }, (_, i) => ({ act: `Band ${String.fromCharCode(65 + i)}x` }));
+
+async function oneImage(out: string) {
+  const files = readdirSync(out);
+  assert.deepEqual(files.filter((f) => /^tonight-[\d-]+\.(png|jpg)$/.test(f)), [`tonight-${D}.jpg`]);
+  const m = await sharp(join(out, `tonight-${D}.jpg`)).metadata();
+  assert.deepEqual([m.format, m.width, m.height, m.hasAlpha], ['jpeg', 1080, 1350, false]);
+}
+
+test('tonight: 20+ acts make one JPG, short captions and a full-lineup comment; reel pages stay separate', async () => {
+  const s = site([...acts(24), { title: 'Live Music' }]);
+  const r = s.run();
+  assert.equal(r.status, 0, r.text);
+  await oneImage(s.out);
+  assert.ok(existsSync(join(s.out, 'reel-frames', `${D}-2.png`)));
+  assert.ok(existsSync(join(s.out, `tonight-${D}-story-2.png`)));
+
+  const fb = s.read('-fb.txt');
+  assert.match(top(fb), /^Band \wx at Venue \d+, tonight at 8 PM 🎶$/);
+  assert.equal(fb.split('\n').filter((l) => l.startsWith('• ')).length, 2);
+  assert.match(fb, /\n\nFull calendar: https:\/\/815live\.com\n/);
+  assert.doesNotMatch(fb, /@(?!815live\.com)|\u2014/);
+  const ig = s.read('-instagram.txt');
+  assert.match(top(ig), /^Band \wx at @venue\d+, tonight/);
+  assert.match(ig, /Full calendar: link in bio/);
+  const comment = s.read('-fb-comment.txt');
+  assert.equal(comment.split('\n').filter((l) => l.startsWith('• ')).length, 25);
+  assert.equal(top(comment), 'Tonight in the 815 🎶');
+  assert.equal(s.read('-rockford-group.txt').match(/^Sat 12\/19/gm)!.length, 25);
+  assert.equal((r.text.match(/^ {2}\d\. /gm) ?? []).length, 6);
+  assert.match(s.read('-notes.txt'), /social:swap/);
+  s.done();
+});
+
+for (const n of [1, 2, 3]) {
+  test(`tonight: ${n} music act${n > 1 ? 's' : ''}${n < 3 ? ', filled with other events' : ''}`, async () => {
+    const s = site([...acts(n), { title: 'Karaoke', category: 'karaoke' }, { title: 'Comedy Night', category: 'comedy' }, { act: 'Later', date: '2026-12-21' }]);
+    const r = s.run();
+    assert.equal(r.status, 0, r.text);
+    await oneImage(s.out);
+    const fb = s.read('-fb.txt');
+    assert.match(top(fb), /^Band/);
+    assert.equal((fb.match(/Band \wx/g) ?? []).length, n);
+    assert.equal(/Comedy Night/.test(fb), n < 3);
+    assert.equal(/Karaoke at/.test(fb), n < 2);
+    assert.doesNotMatch(fb, /Later/);
+    s.done();
+  });
+}
+
+test('tonight: no music fills with events, then upcoming shows under their day', async () => {
+  const s = site([{ title: 'Bingo', category: 'bingo' }, { act: 'Later', date: '2026-12-21' }]);
+  assert.equal(s.run().status, 0);
+  await oneImage(s.out);
+  const fb = s.read('-fb.txt');
+  assert.match(top(fb), /^Bingo at Venue 0, tonight at 8 PM/);
+  assert.match(fb, /Coming up:\n• Mon, Dec 21: Later at Venue 1, 8 PM/);
+  assert.doesNotMatch(fb, /no live music/i);
+  s.done();
+});
+
+test('tonight: nothing at all, or only a postponed show, makes no files', () => {
+  for (const shows of [[], [{ act: 'Off', status: 'postponed' }]]) {
+    const s = site(shows);
+    const r = s.run();
+    assert.equal(r.status, 0, r.text);
+    assert.match(r.text, /No image made/);
+    assert.ok(!existsSync(s.out) || !readdirSync(s.out).some((f) => f.startsWith('tonight-')));
+    s.done();
+  }
+});
+
+test('tonight: very long names still make one image', async () => {
+  const long = 'The Extraordinarily Long Winded Rock and Roll Revival Orchestra';
+  const s = site([{ acts: [`${long} One`, `${long} Two`] }, { act: `${long} of Northern Illinois` }, { act: `${long} Unplugged` }]);
+  const r = s.run();
+  assert.equal(r.status, 0, r.text);
+  await oneImage(s.out);
+  s.done();
+});
+
+test('tonight: a swap is saved, survives later runs and new shows, and a cancelled pick is replaced and reported', () => {
+  const s = site(acts(8));
+  s.run();
+  const listed = [...s.read('-notes.txt').matchAll(/^ {2}\d\. (Band \wx)/gm)].map((m) => m[1]);
+  const swap = s.run('--swap', '1', '5');
+  assert.equal(swap.status, 0, swap.text);
+  assert.ok(top(s.read('-fb.txt')).startsWith(listed[4]));
+
+  s.set(20, { acts: ['Huge', 'Festival', 'Bill'], title: 'Big Party' });
+  // The daily job deletes the day's tonight-* files before each run.
+  for (const f of readdirSync(s.out)) if (f.startsWith('tonight-')) rmSync(join(s.out, f));
+  assert.doesNotMatch(s.run().text, /PICK REPLACED/);
+  assert.ok(top(s.read('-fb.txt')).startsWith(listed[4]));
+
+  s.set(listed[4].charCodeAt(5) - 65, { act: listed[4], status: 'cancelled' });
+  const r = s.run();
+  assert.match(r.text, new RegExp(`PICK REPLACED: ${listed[4]} at Venue \\d is cancelled\\. Spot 1 is now `));
+  const fb = s.read('-fb.txt');
+  assert.ok(!fb.includes(listed[4]) && fb.includes(listed[1]) && fb.includes(listed[2]));
+  assert.match(s.read('-notes.txt'), /^PICK REPLACED/);
+
+  const bad = s.run('--swap', '1', 'zzz');
+  assert.equal(bad.status, 1);
+  assert.equal(bad.stderr.trim(), 'No show matches "zzz".');
+  assert.equal(s.read('-fb.txt'), fb);
+  s.done();
+});
+
+test('tonight: suggestions for a later date are not saved until you swap', () => {
+  const s = site(acts(5).map((a) => ({ ...a, date: '2026-12-22' })));
+  const file = join(s.out, 'picks', '2026-12-22.json');
+  s.run('--date', '2026-12-22');
+  assert.ok(!existsSync(file));
+  assert.equal(s.run('--swap', '1', '2', '--date', '2026-12-22').status, 0);
+  assert.equal(JSON.parse(readFileSync(file, 'utf8')).chosen, true);
+  s.done();
+});

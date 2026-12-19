@@ -63,9 +63,13 @@ area. Astro static site; data is one JSON file per record in `data/`
 - Lineup images: one entry per act per venue per day; multiple slots merge
   onto one line as 'at 6:30 and 9'. (`scripts/social/lineup.mjs`, used by
   `tonight.mjs` for tonight and the "Coming up" week rows, on the images and
-  in the Instagram and Facebook captions. The site's night lists merge
+  in the post texts. The site's night lists merge
   the same way, "also at 9" (`src/lib/night.ts`); `data/` keeps one listing per
   slot, each with its own page.)
+- The daily feed post is one image with 3 picks (`npm run social:swap` changes
+  them; saved in `social/picks/`, which scheduled runs never overwrite). Don't
+  edit or delete those files. The full lineup is in the Stories, the Reel and
+  the first-comment text.
 - Before pushing: `npm test` and `npm run build` must pass. The daily bot
   also pushes, so `git pull --rebase` if a push is rejected.
 

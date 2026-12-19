@@ -5,6 +5,7 @@
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import satori from 'satori';
+import sharp from 'sharp';
 import { Resvg } from '@resvg/resvg-js';
 
 const ROOT = join(import.meta.dirname, '../..');
@@ -93,6 +94,26 @@ export function tape(text, size, style = {}) {
   }, text);
 }
 
+/**
+ * The daily lineup's header, `width` px wide: wordmark (and "1 of 2"), the
+ * title in Anton with 815 in pink, the date on a strip of tape.
+ */
+export function lineupHeader(width, title, dateText, { badge = null, titleGap = 20 } = {}) {
+  const words = title.split(' ');
+  return h(
+    'div',
+    { width, flexDirection: 'column', flexShrink: 0 },
+    h('div', { justifyContent: 'space-between', alignItems: 'center' },
+      wordmark(58),
+      badge ? h('div', { background: C.ink, color: C.yellow, fontFamily: 'Anton', fontSize: 36, lineHeight: 1, padding: '10px 16px 8px', textTransform: 'uppercase' }, badge) : null,
+    ),
+    h('div', { flexWrap: 'wrap', marginTop: titleGap, fontFamily: 'Anton', fontSize: 88, lineHeight: 0.95, textTransform: 'uppercase' },
+      words.map((w, n) => h('div', { color: w === '815' ? C.accent : C.ink, marginRight: n < words.length - 1 ? 20 : 0 }, w)),
+    ),
+    tape(dateText, 42, { marginTop: 18, marginLeft: -4 }),
+  );
+}
+
 // The skyline, read from the site's component so both stay identical. Each
 // <g class="sk-…"> gets its DESIGN.md ink as a plain fill (resvg, no CSS vars).
 const INKS = {
@@ -157,10 +178,24 @@ export async function measure(element, width) {
   return Number(svg.match(/height="([\d.]+)"/)[1]);
 }
 
+/** Width of `text` on one line at `fontSize` px. */
+export async function textWidth(text, style) {
+  const width = 200 + text.length * style.fontSize * 2;
+  const svg = await satori(h('div', { ...style, display: 'flex', whiteSpace: 'nowrap' }, text), { width, height: style.fontSize * 2, fonts: FONTS });
+  return new Resvg(svg).getBBox()?.width ?? 0;
+}
+
+const toPng = async (element, width, height) =>
+  new Resvg(await satori(element, { width, height, fonts: FONTS }), { fitTo: { mode: 'width', value: width } }).render().asPng();
+
+/** The element as a JPG (no transparency). Full colour detail, so pink and yellow type stays sharp. */
+export const jpg = async (element, width, height) =>
+  sharp(await toPng(element, width, height)).flatten({ background: C.bg }).jpeg({ quality: 93, chromaSubsampling: '4:4:4' }).toBuffer();
+
+/** Renders to `outPath`: a .jpg or a .png, by its extension. */
 export async function render(element, width, height, outPath) {
-  const svg = await satori(element, { width, height, fonts: FONTS });
-  const png = new Resvg(svg, { fitTo: { mode: 'width', value: width } }).render().asPng();
+  const image = await (outPath.endsWith('.jpg') ? jpg : toPng)(element, width, height);
   mkdirSync(dirname(outPath), { recursive: true });
-  writeFileSync(outPath, png);
+  writeFileSync(outPath, image);
   console.log(`wrote ${outPath}`);
 }

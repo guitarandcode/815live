@@ -9,8 +9,9 @@
 //   node scripts/social/reel.mjs                 # today (Chicago)
 //   node scripts/social/reel.mjs --date 2026-10-31
 //
-// Reads social/tonight-YYYY-MM-DD.png (or -1.png, -2.png, ... on busy
-// nights) and its -instagram.txt caption from `npm run social:tonight`. Writes
+// Reads the lineup pages social/reel-frames/YYYY-MM-DD.png (or -1.png, -2.png,
+// ... on busy nights), the title line of tonight-YYYY-MM-DD-fb-comment.txt and
+// the hashtags of -instagram.txt, all from `npm run social:tonight`. Writes
 // social/tonight-YYYY-MM-DD.mp4 and social/tonight-YYYY-MM-DD-reel.txt.
 // No graphic for the date (nothing listed) means no reel, and exit 0.
 //
@@ -61,10 +62,11 @@ const CX = 470;
 const CY = 900;
 
 // Pages in order: the single graphic, or -1, -2, ... until one is missing.
-const single = join(OUT, `tonight-${date}.png`);
+const frame = (n) => join(OUT, 'reel-frames', `${date}${n}.png`);
+const single = frame('');
 const pages = [];
 if (existsSync(single)) pages.push(single);
-else for (let i = 1; existsSync(join(OUT, `tonight-${date}-${i}.png`)); i++) pages.push(join(OUT, `tonight-${date}-${i}.png`));
+else for (let i = 1; existsSync(frame(`-${i}`)); i++) pages.push(frame(`-${i}`));
 if (!pages.length) {
   console.log(`no graphic for ${date} (nothing listed?); no reel`);
   process.exit(0);
@@ -127,8 +129,8 @@ for (let n = 0; n < FRAMES; n++) {
     + `<rect width="${W}" height="${H}" fill="${C.bg}"/>`
     + `<image xlink:href="${png}" width="${pw}" height="${ph}" ${f.opacity < 1 ? ` opacity="${f.opacity}"` : ''} transform="translate(${CX - (s * pw) / 2} ${CY - (s * ph) / 2}) scale(${s})"/>`
     + '</svg>';
-  const frame = new Resvg(svg).render().pixels;
-  if (!enc.stdin.write(frame)) await new Promise((r) => enc.stdin.once('drain', r));
+  const pixels = new Resvg(svg).render().pixels;
+  if (!enc.stdin.write(pixels)) await new Promise((r) => enc.stdin.once('drain', r));
 }
 enc.stdin.end();
 const status = await done;
@@ -136,10 +138,13 @@ if (status !== 0) throw new Error(`ffmpeg exited ${status}`);
 console.log(`wrote ${mp4} (${pages.length} page${multi ? 's' : ''}, ${SECONDS} s)${audio ? ` (audio: ${audio})` : ' (silent)'}`);
 
 // ---------- caption ----------
-// The post caption's title line and hashtags; the video carries the listings.
-const post = join(OUT, `tonight-${date}-instagram.txt`);
-const postLines = existsSync(post) ? readFileSync(post, 'utf8').split('\n') : [];
-const title = postLines[0] || 'Tonight in the 815 🎶';
+// The lineup's title line and the post's hashtags; the video carries the listings.
+const linesOf = (name) => {
+  const file = join(OUT, `tonight-${date}-${name}.txt`);
+  return existsSync(file) ? readFileSync(file, 'utf8').split('\n') : [];
+};
+const postLines = linesOf('instagram');
+const title = linesOf('fb-comment')[0] || 'Tonight in the 815 🎶';
 const tags = postLines.find((l) => l.startsWith('#')) ?? '#Rockford #RockfordIL #LiveMusic #815';
 const reelTxt = join(OUT, `tonight-${date}-reel.txt`);
 writeFileSync(reelTxt, [title, 'Times, covers and the full calendar: 815live.com', 'Got a show? shows@815live.com', '', tags, ''].join('\n'));

@@ -136,10 +136,24 @@ this palette (`C`), the fonts, `ticket()`, `wordmark()`, `tape()` and
 | Link preview (og:image) | 1200×630 | `npm run social:brand` | The cover's layout; written to `public/og.png`. |
 | Intro post, feed | 1080×1350 | `npm run social:brand` | `social/brand/intro.png` (not committed). Wordmark; "Who's playing tonight?" (Anton 116); "Now you know." on tape (76); 6px rule; subline (Atkinson 34, "Posted daily." 700 on its own line); Live bands, Karaoke, Open mics, Trivia & comedy as Anton 64 rows numbered 01–04 in pink, 6px rules top and bottom, 4px between; the lineup's footer with "Playing a show? Send it in:". |
 | Intro post, Story | 1080×1920 | `npm run social:brand` | `social/brand/intro-story.png`: same sizes, top and bottom 250 px clear (the safe area leaves only ~70 px more room than the feed). |
-| Daily lineup, feed | 1080×1350 | `npm run social:tonight` | See below. |
-| Daily lineup, Story | 1080×1920 | `npm run social:tonight` | Same, with the top and bottom 250 px kept clear (the black under the footer is the river continuing). |
+| Daily post, feed | 1080×1350 JPG | `npm run social:tonight` | One image, 3 shows. See "Daily post" below. |
+| Daily lineup, Reel pages | 1080×1350 | `npm run social:tonight` | Working files for `social:reel`, not posted. See "Daily lineup" below. |
+| Daily lineup, Story | 1080×1920 | `npm run social:tonight` | The daily lineup with the top and bottom 250 px kept clear (the black under the footer is the river continuing). |
 
-Daily lineup (`scripts/social/tonight.mjs`), as a show flyer:
+Daily post (`scripts/social/feed-image.mjs`): always one image. The title, the
+shows and the bar stay inside the centre 1080×1080 (y 135–1215), so a square
+crop keeps them.
+
+| Part | Font | Size |
+| --- | --- | --- |
+| Wordmark, title, date tape, footer | as the daily lineup; the title sits 16 px lower, inside the square | |
+| Act(s), 3 of them | Anton, uppercase | 92 px; shrinks to fit one line down to 72, else wraps and shrinks to 36 at the least. On a shared bill each band's name stays on one line |
+| Time · venue · town | Atkinson 700 in ink, town 400 muted | 46 px (down to 30) |
+| Upcoming show's day ("Coming up Saturday, Dec 26") | Anton, pink, above the act | 34 px |
+| Rules above each act | ink | 5 px |
+| "22 more shows tonight at 815live.com" | Anton, ink on a yellow bar 952×84, 16 px above the skyline; left out when there are none | up to 56 px |
+
+Daily lineup (`scripts/social/tonight.mjs`; Stories and the Reel), as a show flyer:
 
 | Part | Font | Size |
 | --- | --- | --- |
