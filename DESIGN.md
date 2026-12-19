@@ -140,7 +140,7 @@ this palette (`C`), the fonts, `ticket()`, `wordmark()`, `tape()` and
 | Intro post, Story | 1080×1920 | `npm run social:brand` | `social/brand/intro-story.png`: same sizes, top and bottom 250 px clear (the safe area leaves only ~70 px more room than the feed). |
 | Daily lineup, feed | 1080×1350 | `npm run social:tonight` | See below. |
 | Daily lineup, Story | 1080×1920 | `npm run social:tonight` | Same, with the top and bottom 250 px kept clear (the black under the footer is the river continuing). |
-| New Year's Eve guide | 1080×1350 and 1080×1920 | `npm run social:nye` | The daily flyer's rows at full size, pages marked 1/4. Page 1: two-line headline, date tape, counts, pink link bar and skyline, all the message inside the middle square. Later pages: small header, no skyline. |
+| New Year's Eve guide | 1080×1350 and 1080×1920 | `npm run social:nye` | The daily flyer's rows at full size, pages marked 1/4. Page 1: two-line headline, date tape, counts, a hand-picked "Big ones" section, pink link bar and skyline, all the message inside the middle square. Later pages: small header, no skyline. |
 
 Daily lineup (`scripts/social/tonight.mjs`), as a show flyer:
 
