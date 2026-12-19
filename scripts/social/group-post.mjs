@@ -55,7 +55,7 @@ export function groupPost(rows, venues, { tonightOnly = false, musicOnly = true 
     if (!v) throw new Error(`Unknown venue "${e.venue}"`);
     if (!v.address) missingAddress.add(e.venue);
     const where = [clean(v.name), v.address && clean(v.address), townOf(v)].filter(Boolean).join(', ');
-    lines.push(`${dayDate(e.date)}, ${groupTime(e.times ?? [e.startTime])}: ${clean(e.act)} at ${where}`);
+    lines.push(`${dayDate(e.date)}, ${e.startIsDoors && !(e.times?.length > 1) ? 'doors ' : ''}${groupTime(e.times ?? [e.startTime])}: ${clean(e.act)} at ${where}`);
   }
   lines.push('', 'Full list: 815live.com');
   return { lines, missingAddress: [...missingAddress] };

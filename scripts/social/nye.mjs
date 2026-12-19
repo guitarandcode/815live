@@ -72,7 +72,7 @@ if (!sections.length) {
 }
 
 // ---------- images ----------
-const d = { ...DENSITY.normal, pad: 10 }; // full text size, rows a hair closer
+const PADS = [12, 10, 8]; // space above and below a row
 const TITLE = "New Year's Eve in the 815";
 const words = (size, gap) =>
   TITLE.split(' ').map((w) => h('div', { color: w === '815' ? C.accent : C.ink, marginRight: gap, fontSize: size }, w));
@@ -107,7 +107,7 @@ const roomOn = (f, i) =>
   f.H - f.safeTop - f.safeBottom - TOP - GAP * 2 - (i === 0 ? HEAD_H[0] + LINK_H + GAP + SKY_H + STRIP_H : HEAD_H[1] + 6 + STRIP_H);
 
 /** Every row in order, filling page 1 and then pages of `later` px at most. */
-async function paginate(first, later) {
+async function paginate(first, later, d) {
   const pages = [[]];
   let used = 0;
   for (const { label, rows } of sections) {
@@ -132,18 +132,28 @@ async function paginate(first, later) {
   return pages;
 }
 /** The fewest pages, with the ones after the first about equally full. */
-async function plan(f) {
+async function balanced(f, d) {
   const [first, later] = [roomOn(f, 0), roomOn(f, 1)];
-  let best = await paginate(first, later);
+  let best = await paginate(first, later, d);
   const count = best.length;
   for (let room = later - 20; room > 300; room -= 20) {
-    const tighter = await paginate(first, room);
+    const tighter = await paginate(first, room, d);
     if (tighter.length > count) break;
     best = tighter;
   }
   return best;
 }
-const pageEl = (f, items, i, n) =>
+/** Full text size always; the rows sit closer together only when that saves a page. */
+async function plan(f) {
+  let best;
+  for (const pad of PADS) {
+    const d = { ...DENSITY.normal, pad };
+    const pages = await balanced(f, d);
+    if (!best || pages.length < best.pages.length) best = { pages, d };
+  }
+  return best;
+}
+const pageEl = (f, items, i, n, d) =>
   h('div', { width: f.W, height: f.H, background: C.bg, flexDirection: 'column', alignItems: 'center', overflow: 'hidden' },
     h('div', { width: f.W, height: f.safeTop + TOP, flexShrink: 0 }),
     header(i, n),
@@ -158,11 +168,11 @@ const stale = new RegExp(`^${base}-(story-)?\\d+\\.png$`);
 for (const f of readdirSync(OUT)) if (stale.test(f)) rmSync(join(OUT, f));
 const total = sections.reduce((n, s) => n + s.rows.length, 0);
 for (const f of Object.values(FORMATS)) {
-  const pages = await plan(f);
+  const { pages, d } = await plan(f);
   for (const [i, items] of pages.entries()) {
     const used = await sumH(items, d);
     if (used > roomOn(f, i)) throw new Error(`${f.suffix || 'feed'} page ${i + 1} overflows by ${Math.ceil(used - roomOn(f, i))} px`);
-    await render(pageEl(f, items, i, pages.length), f.W, f.H, join(OUT, `${base}${f.suffix}-${i + 1}.png`));
+    await render(pageEl(f, items, i, pages.length, d), f.W, f.H, join(OUT, `${base}${f.suffix}-${i + 1}.png`));
   }
   const shown = pages.flat().filter((it) => it.row).length;
   if (shown !== total) throw new Error(`images show ${shown} of ${total} listings`);

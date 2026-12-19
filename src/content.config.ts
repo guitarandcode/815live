@@ -117,6 +117,7 @@ const shows = defineCollection({
     .object({
       date: z.iso.date().describe('Chicago calendar date, YYYY-MM-DD'),
       startTime: time,
+      startIsDoors: z.boolean().default(false).describe('startTime is when doors open; the show time is not announced'),
       endTime: time.optional(),
       venue: reference('venues'),
       category,

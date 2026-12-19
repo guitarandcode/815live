@@ -5,7 +5,7 @@
 // Rules: "at" between act and venue, never "@"; one line per act per venue,
 // with every start time; never "no live music listed"; no em-dashes; the page
 // link in every text; nothing in a text but the post itself.
-import { clock } from './flyer.mjs';
+import { timeText } from './flyer.mjs';
 import { clean, groupTime, townOf } from './group-post.mjs';
 import { IG_CAP, igHandle, noEmDash, planTags } from './venue-tags.mjs';
 
@@ -60,8 +60,8 @@ export function nyeTexts(sections, venues, night) {
   const list = (line) => sections.flatMap(({ label, rows }) => [label.toUpperCase(), ...rows.map(line), '']);
   // "Easy Tiger (Loves Park)", but "The Overflowing Cup (Josiah's Place), Beloit".
   const town = (e) => (!e.town ? '' : e.venueName.endsWith(')') ? `, ${e.town}` : ` (${e.town})`);
-  // "8 PM", or "6:30 and 9 PM" for two sets.
-  const when = (e) => (e.times?.length > 1 ? groupTime(e.times) : clock(e.startTime));
+  // "8 PM", "doors 7 PM", or "6:30 and 9 PM" for two sets.
+  const when = (e) => (e.times?.length > 1 ? groupTime(e.times) : timeText(e));
 
   // Facebook: plain venue names.
   const fb = [

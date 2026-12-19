@@ -568,6 +568,12 @@ test("New Year's Eve guide: listed and linked until 4 AM on Jan 1, then kept wit
     const links = [...page.matchAll(/href="\/shows\/([^"]+)"/g)].map((m) => m[1]);
     assert.ok(links.length > 0);
     for (const id of new Set(links)) assert.match(read(`shows/${id}.html`), /"@type":"(Music|Social|Comedy)?Event"/, id);
+    // The Righteous Brothers: only the doors time is known, and every place says so.
+    const rb = '2026-12-31-hard-rock-the-righteous-brothers';
+    assert.match(rowLines(page, rb)[0], /doors 7 PM/);
+    const rbPage = read(`shows/${rb}.html`);
+    assert.match(rbPage, /doors at 7 PM[\s\S]{0,80}Show time not announced/);
+    assert.match(rbPage, /"startDate":"2026-12-31","doorTime":"2026-12-31T19:00:00-06:00"/);
     // No unconfirmed weekly night, and nothing the visitor's clock would hide.
     assert.ok(!page.includes('-thursday'));
     assert.ok(!page.slice(page.indexOf('<main')).includes('data-show-date="'));

@@ -90,6 +90,8 @@ Only `name` is required; `genres`, `hometown`, `website`, `bio` and every `socia
 - `status`: `scheduled` (default), `cancelled` or `postponed`. Cancelled shows
   stay listed, struck through.
 - `source.type`: `facebook`, `venue-site`, `submission` or `manual`.
+- `startIsDoors: true` when the source gives only a doors time: `startTime` is then the
+  doors, and the pages, images and posts say "doors 7 PM". Remove it with the show time known.
 - Optional: `endTime`, `category`, `title`/`artists` (one required), `cover`,
   `ticketUrl`, `notes`, `status`, `source.url`.
 - Manually entered listings use `source.type: "manual"` with `source.url`

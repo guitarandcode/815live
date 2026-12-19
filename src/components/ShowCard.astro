@@ -14,7 +14,7 @@ const bill = show.title ? lineupBesideTitle(show) : '';
 ---
 
 <article class="show-card" class:list={[show.status !== 'scheduled' && 'is-off']}>
-  <time class="show-time" datetime={chicagoIso(show.date, show.startTime)}>{formatTime(show.startTime)}</time>
+  <time class="show-time" datetime={chicagoIso(show.date, show.startTime)}>{show.startIsDoors && 'Doors '}{formatTime(show.startTime)}</time>
   <div class="show-body">
     {show.title !== CATEGORY_LABEL[show.category] && <p class="category">{CATEGORY_LABEL[show.category]}</p>}
     <h3><a href={`/shows/${show.id}`}>{showTitle(show)}</a></h3>

@@ -122,6 +122,13 @@ test('reconcile: replaces a refetched page, drops removed pages, keeps past and 
   // Running again with the same input changes nothing.
   const again = reconcile('hard-rock-rockford', new Map([['act-a', shows]]), new Set(['act-a', 'act-c']), '2026-10-24');
   assert.deepEqual([again.written, again.deleted], [[], []]);
+  // An end time added by hand stays, unless the set's start time changes.
+  const end = () => JSON.parse(readFileSync(join(dir, 'shows', '2026-11-08-hard-rock-act-a.json'), 'utf8')).endTime;
+  put('2026-11-08-hard-rock-act-a', { ...written, endTime: '20:00' });
+  reconcile('hard-rock-rockford', new Map([['act-a', shows]]), new Set(['act-a', 'act-c']), '2026-10-25');
+  assert.equal(end(), '20:00');
+  reconcile('hard-rock-rockford', new Map([['act-a', shows.map((s) => ({ ...s, startTime: '19:00' }))]]), new Set(['act-a', 'act-c']), '2026-10-25');
+  assert.equal(end(), undefined);
   delete process.env.INGEST_DATA;
 });
 

@@ -58,6 +58,7 @@ const sections = [
     row('hall', 'Night Owls', '18:30', { cover: 10 }),
     row('hall', 'Night Owls', '21:00', { cover: 10 }),
     row('nest', 'The Band — Live', '20:00'),
+    row('hall', 'Big Act', '19:00', { startIsDoors: true }),
   ], nightOf) },
   { label: 'Karaoke', rows: [
     row('cup', "New Year's Eve Karaoke", '19:00', { category: 'karaoke', artists: [], title: "New Year's Eve Karaoke", cover: null }),
@@ -100,6 +101,10 @@ test('covers: shown only when known; plain karaoke nights lead with the venue on
   assert.ok(onlyNye('NYE Bash') && onlyNye("New Year's Eve Karaoke"));
   assert.ok(!onlyNye('Black Light Disco NYE'));
   assert.equal(imageRow(sections[1].rows[0] as any).act, "The Cup (Joe's Place)");
+});
+
+test('a time that is only doors says so in every text', () => {
+  for (const [name, text] of Object.entries(texts)) assert.match(text.split('\n').find((l) => l.includes('Big Act'))!, /[:,] doors 7 PM$/, name);
 });
 
 test('a different opening line for Dec 26, 29 and 31', () => {

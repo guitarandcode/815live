@@ -174,7 +174,11 @@ export function reconcile(
       }
     }
     const path = join(DATA, 'shows', `${show.id}.json`);
-    const file = toFile(show, today);
+    // A feed that gives no end time must not wipe one added by hand from the
+    // venue's own graphic, as long as the set still starts when it did.
+    const prev = readJson<Partial<IngestedShow>>(path, {});
+    const endTime = show.endTime ?? (prev.startTime === show.startTime ? prev.endTime : undefined);
+    const file = toFile({ ...show, endTime }, today);
     const detail = describe(show.id, file, path);
     if (detail) changes.details.push(detail);
     if (dryRun ? detail : writeIfChanged(path, file)) changes.written.push(show.id);

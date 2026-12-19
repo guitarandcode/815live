@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-31",
+  "startTime": "19:00",
+  "startIsDoors": true,
+  "venue": "hard-rock-casino-rockford",
+  "category": "live-music",
+  "artists": [
+    "the-righteous-brothers"
+  ],
+  "ticketUrl": "https://www.ticketmaster.com/event/2100652AB3A543EE",
+  "notes": "On the Hard Rock Live stage.",
+  "checked": "2026-12-19",
+  "source": {
+    "type": "manual",
+    "url": "https://casino.hardrock.com/rockford/entertainment/hard-rock-live/righteous-brothers",
+    "kind": "venue",
+    "file": "venues/hard-rock-casino-rockford/2026-12_hard-rock-live-december-lineup-2.jpeg"
+  }
+}

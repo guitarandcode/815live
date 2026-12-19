@@ -923,7 +923,7 @@ Nothing changed in `data/`. If Gilded Cages is off the bill, remove
 showcase) is an act, add it. In `waiting/` as
 `2026-12_whiskeys-toys-for-tots-flyer-v2.png`.
 
-## Hard Rock Casino Rockford: December lounge lineup (Emily Wendy Dec 31 time; adapter duplicates)
+## Hard Rock Casino Rockford: December lounge lineup (adapter duplicates)
 
 A Facebook repost (2026-12-01) of the casino's December graphics: Hard Rock
 Cafe stage, Council Oak, and the Hard Rock Live lineup. The `hard-rock-rockford`
@@ -935,10 +935,6 @@ playing both stages the same night: Michael Paterson Dec 11, Jon Allegretto
 Dec 18, Carson Hall Dec 19). If the adapter later picks these up under a
 different casino slug, a duplicate will appear; delete the manual one.
 Open points:
-- **Emily Wendy, Thu Dec 31:** our listing
-  (`data/shows/2026-12-31-hard-rock-emily-wendy.json`, from her own post) says
-  6–8 PM, no stage; the casino graphic says 7–9 PM on the Hard Rock Cafe
-  stage. Not changed. Which time stands?
 - **New artist records, names as printed:** "The Real Deal Band" was kept
   separate from our `the-real-deal` (Best Dam Bar, Kings Bar & Grill)
   (resolved 2026-12-03: The Real Deal's own schedule lists Hard Rock Dec 18,
@@ -1180,10 +1176,13 @@ leave the `skip`.
 - **Murphy's Pub & Grill**: karaoke, 9 PM.
   https://www.facebook.com/150484878343634/
 
+**Show time not found.** The Righteous Brothers, Hard Rock Live: the casino's
+graphic and event page give only "Doors 7PM", so it's listed as doors
+(`startIsDoors`). With the show time known, set `startTime` and remove the flag.
+https://www.facebook.com/HardRockRockford
+
 **Start times that disagree.** Published with the first time given.
 
-- **Emily Wendy, Hard Rock Casino**: 6-8 PM (the act's own post) or 7-9 PM (the
-  casino's graphic). https://www.facebook.com/HardRockRockford
 - **Paul Bronson, SALT.**: 7 PM (the venue's Facebook, confirmed by the user) or
   6-8 PM (Bronson's own event,
   https://allevents.in/rockford/paul-bronson-acoustic-music-saltrockford-rockford-il-thursday-december-31st/200031051307653).
@@ -1211,3 +1210,6 @@ leave the `skip`.
 **After this branch merges:** move `waiting/2026-12_smsf-club-audiodrive-nye.jpeg`
 and `-2.png` to `venues/sm-sf-club/` and update the listing's `source.file`
 (published: SM&SF Club, 1010 Sandy Hollow Rd, Rockford).
+Also move `waiting/2026-12_hard-rock-december-cafe-stage.jpg` to
+`venues/hard-rock-casino-rockford/` (its question, Emily Wendy's time, is
+settled) and update the `source.file` of the listings that point to it.

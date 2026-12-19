@@ -2460,7 +2460,7 @@ Fifteen files (Thu Dec 17 2026; weekdays checked against dates).
   early-bird price ending Dec 20, so neither has a `cover`. Coyotes' 6 AM end is
   the event's listed hours, not a set time, so no `endTime`. Coyotes' title adds
   the kinds of music its event names, since no act is named.
-- **Not listed:** The Righteous Brothers at Hard Rock Live (touring), the
+- **Not listed:** the
   IceHogs game, dinners, bowling and kids' parties, a church service.
 - **`ageLimit`** is a new optional show field ("21+" or "All ages"), only when
   the source says so. No Dec 31 source does yet.
@@ -2471,3 +2471,18 @@ Fifteen files (Thu Dec 17 2026; weekdays checked against dates).
   Instagram text gives the page address plus "link in bio", since caption links
   can't be tapped. The flyer pieces moved from `tonight.mjs` to `flyer.mjs`;
   the daily images came out byte-identical for four test dates.
+- **Hard Rock, from the casino's December schedule** (2026-12-19, user; 3 inbox
+  images). Emily Wendy is 7-9 PM on the Hard Rock Cafe stage; the casino's
+  schedule wins over the act's own post (6-8 PM). 7th Heaven ends at 1 AM. The
+  other Dec 19, 26 and 31 sets on it match ours; earlier dates are past, and
+  Derek Hough (Dec 19) is touring.
+- **Exception to the touring-act rule, New Year's Eve guide only:** The
+  Righteous Brothers at Hard Rock Live are listed (user, 2026-12-19). Other
+  touring Hard Rock Live concerts stay out.
+- **`startIsDoors`**, a new show field: the casino gives only "Doors 7PM" for
+  them, Ticketmaster refuses bots, and a reseller's "7:00pm" looks like the
+  doors time again. Pages, images, posts, RSS and calendar say "doors 7 PM"; the
+  Event markup gives the day plus `doorTime`, not a wrong start time.
+- **Ingestion keeps a hand-added `endTime`** on a feed's listing when the feed
+  gives none and the start time hasn't changed. Otherwise the Hard Rock reader
+  would drop 7th Heaven's 1 AM the next time that page changes.

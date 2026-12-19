@@ -7,6 +7,7 @@ import { CATEGORY_LABEL } from '../lib/categories.ts';
 import { coverLabel, type Show } from '../lib/data.ts';
 import { rowWords } from '../lib/names.ts';
 import type { Row } from '../lib/night.ts';
+import { formatTime } from '../lib/time.ts';
 
 interface Props {
   row: Row<Show>;
@@ -33,7 +34,7 @@ const dot = ' ·\u00a0'; // a wrapped line starts with the dot, never ends on it
 
 <li class:list={['row', status && 'is-off']} data-row={show.id}>
   <p class="row-line">
-    <a class="row-lead" href={`/shows/${show.id}`}>{lead}</a>{!bill && more}{tag && <>{' '}<span class="tag">{tag}</span></>}{status && <>{' '}<span class="status">{status}</span></>}{beside && <>{dot}{beside}</>}{venueLeads ? <>{dot}{city}</> : <>{dot}<a class="row-link" href={`/venues/${show.venue.id}`}>{name}</a>{(city !== 'Rockford' || (guide && !show.venue.data.name.includes(city))) && `, ${city}`}</>}{cover && <>{dot}<span class:list={['cover', cover === 'Free' && 'free']}>{cover}</span></>}{guide && show.ageLimit && <>{dot}{show.ageLimit}</>}{guide && show.ticketUrl && <>{dot}<a class="row-link" href={show.ticketUrl}>Tickets</a></>}{also.length > 0 && <>{dot}also at{also.map((a, i) => <>{i > 0 && (i === also.length - 1 ? ' and' : ',')}{'\u00a0'}<a class="row-link row-also" href={`/shows/${a.show.id}`}>{a.time}</a></>)}</>}
+    <a class="row-lead" href={`/shows/${show.id}`}>{lead}</a>{!bill && more}{tag && <>{' '}<span class="tag">{tag}</span></>}{status && <>{' '}<span class="status">{status}</span></>}{beside && <>{dot}{beside}</>}{venueLeads ? <>{dot}{city}</> : <>{dot}<a class="row-link" href={`/venues/${show.venue.id}`}>{name}</a>{(city !== 'Rockford' || (guide && !show.venue.data.name.includes(city))) && `, ${city}`}</>}{show.startIsDoors && <>{dot}doors {formatTime(show.startTime)}</>}{cover && <>{dot}<span class:list={['cover', cover === 'Free' && 'free']}>{cover}</span></>}{guide && show.ageLimit && <>{dot}{show.ageLimit}</>}{guide && show.ticketUrl && <>{dot}<a class="row-link" href={show.ticketUrl}>Tickets</a></>}{also.length > 0 && <>{dot}also at{also.map((a, i) => <>{i > 0 && (i === also.length - 1 ? ' and' : ',')}{'\u00a0'}<a class="row-link row-also" href={`/shows/${a.show.id}`}>{a.time}</a></>)}</>}
   </p>
   {bill && <p class="row-bill">{bill}{more}</p>}
   {show.placeholder && <span class="badge">Sample listing</span>}

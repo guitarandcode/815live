@@ -2,7 +2,7 @@
 // every client converts correctly and avoids shipping a VTIMEZONE block.
 import { CATEGORY_LABEL } from './categories.ts';
 import { coverLabel, endDate, showTitle, type Show } from './data.ts';
-import { chicagoInstant } from './time.ts';
+import { chicagoInstant, formatTime } from './time.ts';
 
 const DEFAULT_HOURS = 3;
 
@@ -52,6 +52,7 @@ export function calendar(shows: Show[], site: URL, now: Date): string {
       show.artists.map((a) => a.data.name).join(', '),
       show.host && `Host: ${show.host}`,
       coverLabel(show.cover) && `Cover: ${coverLabel(show.cover)}`,
+      show.startIsDoors && `Doors ${formatTime(show.startTime)}; show time not announced`,
       show.notes,
       url,
     ].filter(Boolean);

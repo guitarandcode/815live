@@ -11,8 +11,8 @@ export function clock(t) {
   return m === '00' ? `${hr} ${ampm}` : `${hr}:${m} ${ampm}`;
 }
 
-// A row's time: "8 PM", or "at 6:30 and 9" for an act merged from more slots (lineup.mjs).
-export const timeText = (e) => (e.times?.length > 1 ? slotTimes(e.times) : clock(e.startTime));
+// A row's time: "8 PM", "doors 7 PM" when only that is known, or "at 6:30 and 9" for an act merged from more slots (lineup.mjs).
+export const timeText = (e) => (e.times?.length > 1 ? slotTimes(e.times) : `${e.startIsDoors ? 'doors ' : ''}${clock(e.startTime)}`);
 
 const dayFmt = new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
 export const shortDay = (d) => dayFmt.format(new Date(`${d}T12:00:00Z`)); // 'Thu, Oct 29'
@@ -46,7 +46,7 @@ function subLine(e, d, withDay) {
   const stages = [...new Set((e.slots ?? [e]).map(stageOf))];
   const stage = stages.length === 1 ? stages[0] : undefined;
   const time = timeText(e);
-  const when = withDay ? `${dayShort(e.date)} · ${time}` : time;
+  const when = withDay ? `${dayShort(e.date)} · ${time}` : time.replace(/^doors/, 'Doors');
   // The venue stands out: Atkinson 700 in ink like the time, at the same size;
   // the event title, stage and town stay 400 and muted (DESIGN.md).
   const parts = [
@@ -86,7 +86,7 @@ const moreEl = (n, d) =>
 export const itemEl = (it, d) => (it.label ? labelEl(it.label, d) : it.more ? moreEl(it.more, d) : rowEl(it.row, d, it));
 const heights = new Map();
 export async function itemH(it, d) {
-  const key = `${d.act}|${it.label ?? ''}|${it.more ?? ''}|${it.row ? `${it.row.venue}|${it.row.date}|${it.row.times?.join(',') ?? it.row.startTime}|${it.row.act}|${!!it.withDay}|${!!it.first}` : ''}`;
+  const key = `${d.act}|${d.pad}|${it.label ?? ''}|${it.more ?? ''}|${it.row ? `${it.row.venue}|${it.row.date}|${it.row.times?.join(',') ?? it.row.startTime}|${it.row.act}|${!!it.withDay}|${!!it.first}` : ''}`;
   if (!heights.has(key)) heights.set(key, await measure(itemEl(it, d), INNER));
   return heights.get(key);
 }

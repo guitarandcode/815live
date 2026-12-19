@@ -51,7 +51,10 @@ export function showEvent(show: Show, site: URL) {
     url,
     // Venues carry no images (we never copy them), so every event uses the site card.
     image: [abs(OG_IMAGE, site)],
-    startDate: chicagoIso(show.date, show.startTime),
+    // Only the doors time is known: give the day, not a wrong start time.
+    ...(show.startIsDoors
+      ? { startDate: show.date, doorTime: chicagoIso(show.date, show.startTime) }
+      : { startDate: chicagoIso(show.date, show.startTime) }),
     ...(show.endTime && { endDate: chicagoIso(endDate(show), show.endTime) }),
     eventStatus: STATUS[show.status],
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
