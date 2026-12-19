@@ -242,7 +242,7 @@ Rendered from `data/` with satori + resvg (no browser needed). Output goes to
 
 ```sh
 npm run social:tonight                      # today's "Tonight in the 815" post, Stories + captions
-npm run social:swap 2 5                     # change a show on the feed image (see below)
+npm run social:swap 2 6                     # change a show on the feed image (see below)
 npm run social:tonight -- --date 2026-10-31 # any date
 npm run social:reel                         # today's lineup as a 9:16 Reel + short caption (needs ffmpeg)
 npm run social:brand                        # profile picture + FB cover (docs/redesign/social/), public/og.png, intro post (social/brand/)
@@ -251,23 +251,24 @@ npm run social:handles                      # venues with missing or unverified 
 ```
 
 Each run makes the feed post, `tonight-YYYY-MM-DD.jpg`: always exactly one
-1080x1350 image (Facebook crops several into a collage) with 3 shows in large
-type and a bar with the number of other shows tonight. The title, the shows and
-the bar stay inside the centre 1080x1080, so a square crop keeps them. The run
-prints the 3 picks (1-3) and 3 alternates (4-6); to change one:
+1080x1350 image (Facebook crops several into a collage): "Going out tonight?",
+5 shows, and a bar pointing to the site. The headline, the shows and the bar stay inside the centre 1080x1080, so a square crop keeps them. The run
+prints the 5 picks (1-5) and the alternates (6 and up); to change one:
 
 ```sh
-npm run social:swap 2 5                       # put number 5 in spot 2
+npm run social:swap 2 6                       # put number 6 in spot 2
 npm run social:swap 1 3                       # trade spots 1 and 3
 npm run social:swap 2 groove hotel            # any listed show, by act or venue name
-npm run social:swap 2 5 -- --date 2026-12-24  # another date
+npm run social:swap 2 6 -- --date 2026-12-24  # another date
 ```
 
 That rewrites the image and texts. Picks are saved in
 `social/picks/YYYY-MM-DD.json` and every later run keeps them; a pick is only
 replaced when its show is cancelled, postponed, moved or no longer listed, and
 the run says so ("PICK REPLACED", also in the notes file). How shows are
-suggested: `scripts/social/picks.mjs`.
+suggested: `scripts/social/picks.mjs`. If an always-listed venue (Hard Rock, a
+VFW, The Music Box, Mary's Place) turns up after the picks were saved, the run
+prints "NOT ON THE IMAGE" with the command to add it.
 
 It also makes 1080x1920 Stories with the whole lineup
 (`tonight-YYYY-MM-DD-story.png`, content kept out of the top and bottom 250 px;
@@ -279,10 +280,10 @@ pages; don't post those. Next to the images, all ready to paste:
 
 - `tonight-YYYY-MM-DD-instagram.txt`: the Instagram caption. Venues whose Instagram
   is verified (`social.ig_verified` in `data/venues`) appear as @handle, and
-  the calendar line says "link in bio". Like the Facebook one, it leads with
-  the top pick, then the other two, then the link.
+  it points to the link in the bio. Same wording as the Facebook post
+  (`scripts/social/post-text.mjs`): one show opens it, then the other picks.
 - `tonight-YYYY-MM-DD-fb.txt`: the Facebook caption, with plain venue names
-  (no Instagram handles).
+  (no Instagram handles) and no web address; it's on the poster.
 - `tonight-YYYY-MM-DD-fb-comment.txt`: the full lineup, to paste as the first
   comment on the Facebook post.
 - `tonight-YYYY-MM-DD-tags.txt`: Instagram handles to tag on the image, the

@@ -96,9 +96,9 @@ export function tape(text, size, style = {}) {
 
 /**
  * The daily lineup's header, `width` px wide: wordmark (and "1 of 2"), the
- * title in Anton with 815 in pink, the date on a strip of tape.
+ * title in Anton with the `pink` words in pink, the date on a strip of tape.
  */
-export function lineupHeader(width, title, dateText, { badge = null, titleGap = 20 } = {}) {
+export function lineupHeader(width, title, dateText, { badge = null, titleGap = 20, titleSize = 88, pink = ['815'] } = {}) {
   const words = title.split(' ');
   return h(
     'div',
@@ -107,8 +107,8 @@ export function lineupHeader(width, title, dateText, { badge = null, titleGap = 
       wordmark(58),
       badge ? h('div', { background: C.ink, color: C.yellow, fontFamily: 'Anton', fontSize: 36, lineHeight: 1, padding: '10px 16px 8px', textTransform: 'uppercase' }, badge) : null,
     ),
-    h('div', { flexWrap: 'wrap', marginTop: titleGap, fontFamily: 'Anton', fontSize: 88, lineHeight: 0.95, textTransform: 'uppercase' },
-      words.map((w, n) => h('div', { color: w === '815' ? C.accent : C.ink, marginRight: n < words.length - 1 ? 20 : 0 }, w)),
+    h('div', { flexWrap: 'wrap', marginTop: titleGap, fontFamily: 'Anton', fontSize: titleSize, lineHeight: 0.95, textTransform: 'uppercase' },
+      words.map((w, n) => h('div', { color: pink.includes(w) ? C.accent : C.ink, marginRight: n < words.length - 1 ? 20 : 0 }, w)),
     ),
     tape(dateText, 42, { marginTop: 18, marginLeft: -4 }),
   );

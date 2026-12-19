@@ -1,13 +1,14 @@
-// The 3 shows on the daily feed image, and 3 alternates (user, 2026-12-19).
-//
-// Suggestions, best first:
-//   1. Tonight's music with a named act: multi-band bills, touring acts and
-//      special events lead; venues picked in the last 7 days step back.
-//   2. Tonight's other events, and music nights that have a name but no act
-//      (an open mic, a fest). One-offs lead; a mix of kinds before repeats.
-//   3. Upcoming live music, soonest first, then as in 1 (labelled with its day on the image).
-//   4. Last resort: a bare "Live Music" with no act.
-// One show per venue within each step, as long as there are enough venues.
+// The 5 shows on the daily feed image, and the alternates (user rules,
+// 2026-12-19). Suggestions go in this order:
+//   1. Hard Rock Casino  2. any VFW event  3. The Music Box  4. Mary's Place
+//      (always listed when they have an act that night)
+//   5. Big, topical or holiday events, named ones like "Final Acoustic Fest" too
+//   6. Other music acts, venues that haven't been picked lately first
+//   7. Other event types: comedy, bingo, karaoke, open mics, weekly nights
+//   8. Upcoming live music, soonest first (the image shows its day)
+//   9. Last resort: a bare "Live Music" with no act
+// One spot per venue. Where several acts play one venue, the one with two sets
+// is picked; the others are alternates.
 //
 // Saved in social/picks/YYYY-MM-DD.json (outside the tonight-* names, so the
 // daily job's cleanup and the archive leave it alone). Saved picks stay put on
@@ -17,20 +18,47 @@ import { isMusic } from '../../src/lib/categories.ts';
 import { addDays } from '../../src/lib/time.ts';
 import { actKey } from './lineup.mjs';
 
-export const PICKS = 3;
+export const PICKS = 5;
 export const ALTERNATES = 3;
 
-const GENERIC = /^(live (music|bands?|entertainment)|music|djs?|dj night|dj and dancing|tba)( (at|@) .+)?$/i;
-const FILL_ORDER = ['comedy', 'other', 'bingo', 'trivia', 'karaoke'];
-// Home turf (CLAUDE.md, "815 area only"); an act from any other "City, ST" is touring.
-const LOCAL = new Set([
-  'Rockford', 'Loves Park', 'Machesney Park', 'Belvidere', 'Roscoe', 'Rockton', 'South Beloit', 'Beloit', 'Freeport',
-  'Oregon', 'Davis', 'Cherry Valley', 'Winnebago', 'Pecatonica', 'Durand', 'Poplar Grove', 'Byron',
-]);
-const isTouring = (town) => /, [A-Z]{2}$/.test(town) && !LOCAL.has(town.replace(/, [A-Z]{2}$/, ''));
+const HARD_ROCK = 'hard-rock-casino-rockford';
+const MUSIC_BOX = 'the-music-box';
+const MARYS = 'marys-place';
+const VFW = /\bVFW\b/i;
 
-// Points off for a venue picked this many days ago.
-const recentCost = (days) => (!days ? 0 : days === 1 ? 10 : days === 2 ? 6 : days === 3 ? 3 : 1);
+const GENERIC = /^(live (music|bands?|entertainment)|music|djs?|dj night|dj and dancing|tba)( (at|@) .+)?$/i;
+// Words beside an act's name that describe the act, not an event.
+export const NOT_EVENT = /^(acoustic|unplugged|solo|duo|trio|band|live)$/i;
+const TOPICAL = /christmas|x-?mas|holiday|santa|grinch|onesie|ugly sweater|solstice|hanukkah|new year|\bnye\b|halloween|helloween|spook|boo bash|zombie|thanksgiving|thanks ?killing|turkey day|friendsgiving|black(out)? wednesday|valentine|st\.? pat|mardi gras|july|independence|memorial day|labor day|veterans|cinco|easter|juneteenth/i;
+const BIG = /\bfest(ival)?\b|fundraiser|benefit|charity|toy drive|toys for tots|anniversary|farewell|takeover|tribute|awareness/i;
+const FILL_ORDER = ['comedy', 'other', 'bingo', 'trivia', 'karaoke'];
+
+const hasAct = (e) => isMusic(e.category) && e.artists?.length > 0;
+const eventOf = (e) => (hasAct(e) ? e.eventTitle : isMusic(e.category) && e.category !== 'open-mic' ? e.title : undefined);
+const isBigEvent = (e) => {
+  const title = eventOf(e);
+  return !e.weekly && ((title && !NOT_EVENT.test(title) && !GENERIC.test(title)) || (hasAct(e) && e.artists.length >= 3));
+};
+
+function stepOf(e) {
+  // An act, or a one-off music night named in its title; not their karaoke or open mic.
+  const plays = hasAct(e) || isBigEvent(e);
+  if (e.venue === HARD_ROCK && plays) return 1;
+  if (VFW.test(e.venueName) || VFW.test(e.title ?? '')) return 2;
+  if (e.venue === MUSIC_BOX && plays) return 3;
+  if (e.venue === MARYS && plays) return 4;
+  if (isBigEvent(e)) return 5;
+  if (hasAct(e)) return 6;
+  return isMusic(e.category) && GENERIC.test(e.act.trim()) ? 9 : 7;
+}
+
+// Inside a step. Big events: topical first, then size. Fills: one-offs, then by kind.
+function points(e, step) {
+  if (step === 7) return (e.weekly ? 0 : 3) - 2 * (FILL_ORDER.indexOf(e.category) + 1);
+  if (step >= 6) return 0;
+  const title = eventOf(e) ?? '';
+  return (TOPICAL.test(title) ? 3 : 0) + (BIG.test(title) ? 1 : 0) + Math.max(0, Math.min(e.artists.length, 4) - 1) + (hasAct(e) ? 1 : 0);
+}
 
 // A fixed shuffle per date, so equal shows don't always sort the same way.
 function shuffle(s) {
@@ -42,45 +70,44 @@ function shuffle(s) {
   return (x ^ (x >>> 16)) >>> 0;
 }
 
-const hasAct = (e) => isMusic(e.category) && e.artists?.length > 0;
-const stepOf = (e, upcoming) => {
-  if (upcoming) return 3;
-  if (hasAct(e)) return 1;
-  return isMusic(e.category) && GENERIC.test(e.act.trim()) ? 4 : 2;
-};
-
-function points(e, step) {
-  if (step === 1 || step === 3) {
-    return (e.artists.length > 1 ? Math.min(e.artists.length, 4) * 2 : 0)
-      + (e.hometowns?.some(isTouring) ? 3 : 0)
-      + (e.eventTitle && !e.weekly ? 2 : 0)
-      + (e.ticketUrl || e.cover > 0 ? 1 : 0)
-      + (e.weekly ? 0 : 1);
-  }
-  if (step === 2) return (e.weekly ? 0 : 3) - 2 * (FILL_ORDER.indexOf(e.category) + 1);
-  return 0;
-}
-
-/** Every candidate, best first. `recent` maps venue -> days since it was last picked. */
+/**
+ * Every candidate: the best show of each venue in order, then the venues' other
+ * shows. `recent` maps venue -> days since it was last picked.
+ */
 export function rankPicks({ date, tonight, week, recent }) {
-  const out = [];
+  const rows = [
+    ...tonight.map((e) => ({ e, step: stepOf(e), sub: 0, day: '' })),
+    ...week.map((e) => ({ e, step: 8, sub: stepOf(e), day: e.date })),
+  ].map((r) => ({
+    ...r,
+    sets: r.e.times?.length > 1 ? 1 : 0,
+    score: points(r.e, r.sub || r.step),
+    // Longer ago is better; not picked in the last 7 days is best.
+    rest: recent.get(r.e.venue) ?? 8,
+    tie: shuffle(`${date}${r.e.id}`),
+  }));
+  const compare = (a, b) =>
+    a.step - b.step || a.day.localeCompare(b.day) || a.sub - b.sub || b.score - a.score || b.rest - a.rest || a.tie - b.tie;
+  rows.sort(compare);
+  // A venue's spot goes to its act with two sets, if it has one.
+  const twoSets = new Set(rows.filter((r) => r.sets && r.step < 8).map((r) => r.e.venue));
+  const best = [];
+  const others = [];
   const venues = new Set();
-  const kinds = new Set();
-  const all = [...tonight.map((e) => ({ e, upcoming: false })), ...week.map((e) => ({ e, upcoming: true }))];
-  for (const step of [1, 2, 3, 4]) {
-    const pool = all
-      .filter((x) => stepOf(x.e, x.upcoming) === step)
-      .map(({ e }) => ({ e, score: points(e, step) - recentCost(recent.get(e.venue)), tie: shuffle(`${date}${e.id}`) }));
-    while (pool.length) {
-      const rank = ({ e, score }) => score - (venues.has(e.venue) ? 100 : 0) - (step === 2 && kinds.has(e.category) ? 20 : 0);
-      pool.sort((a, b) => (step === 3 ? a.e.date.localeCompare(b.e.date) : 0) || rank(b) - rank(a) || a.tie - b.tie);
-      const { e } = pool.shift();
-      out.push(e);
-      venues.add(e.venue);
-      kinds.add(e.category);
-    }
+  for (const r of rows) {
+    const second = venues.has(r.e.venue) || (twoSets.has(r.e.venue) && !r.sets);
+    (second ? others : best).push(r);
+    if (!second) venues.add(r.e.venue);
   }
-  return out;
+  // Fills: a mix of kinds before a second of the same.
+  const kinds = new Map();
+  const nth = (r) => {
+    const n = kinds.get(r.e.category) ?? 0;
+    kinds.set(r.e.category, n + 1);
+    return n;
+  };
+  const fills = best.filter((r) => r.step === 7).map((r) => ({ r, n: nth(r) })).sort((a, b) => a.n - b.n).map((x) => x.r);
+  return [...best.filter((r) => r.step < 7), ...fills, ...best.filter((r) => r.step > 7), ...others].map((r) => r.e);
 }
 
 /** Venues in the last 7 days' saved picks -> days ago (nearest). `load(date)` returns a saved file or nothing. */
@@ -103,34 +130,37 @@ const find = (saved, rows) =>
  * Today's picks: the saved ones, or fresh suggestions. `why(saved)` says what
  * happened to a pick that's gone. `keepAlternates` holds the saved alternates
  * in place (a swap's numbers are the ones printed last). Returns { picks, alternates (rows), replaced
- * (messages new this run), state (to save) }.
+ * (messages new this run), leftOut (rows), state (to save) }.
  */
 export function resolvePicks({ saved, date, tonight, week, recent, why, keepAlternates = false }) {
   const rows = [...tonight, ...week];
   const ranked = rankPicks({ date, tonight, week, recent });
-  const picks = (saved?.picks ?? []).map((p) => find(p, rows));
-  const keep = (list) => list.filter(Boolean);
-  let alternates = saved && keepAlternates ? keep(saved.alternates.map((a) => find(a, rows))) : [];
-  const next = () => {
-    const free = (e) => !picks.includes(e);
-    const old = keep((saved?.alternates ?? []).map((a) => find(a, rows))).find(free);
-    return old ?? ranked.find((e) => free(e) && !picks.some((p) => p?.venue === e.venue)) ?? ranked.find(free);
-  };
+  const found = (list) => (list ?? []).map((p) => find(p, rows));
+  const picks = found(saved?.picks);
+  const taken = (venue) => picks.some((p) => p?.venue === venue);
   const replaced = [];
   picks.forEach((p, i) => {
     if (p) return;
     const was = saved.picks[i];
-    picks[i] = next();
+    // Another act at the same venue ranks first again if it's an always-list one.
+    picks[i] = ranked.find((e) => !taken(e.venue));
     replaced.push(`${label(was)} is ${why(was)}. ${picks[i] ? `Spot ${i + 1} is now ${label(picks[i])}.` : 'Nothing left to take its place.'}`);
   });
-  const full = keep(picks);
-  for (const e of ranked) if (full.length < PICKS && !full.includes(e)) full.push(e);
-  alternates = alternates.filter((e) => !full.includes(e));
-  for (const e of ranked) if (alternates.length < ALTERNATES && !full.includes(e) && !alternates.includes(e)) alternates.push(e);
+  const full = picks.filter(Boolean);
+  for (const e of ranked) if (full.length < PICKS && !full.some((p) => p.venue === e.venue)) full.push(e);
+  const free = ranked.filter((e) => !full.includes(e));
+  const atPicked = (e) => full.some((p) => p.venue === e.venue) && !week.includes(e);
+  const alternates = saved && keepAlternates
+    ? found(saved.alternates).filter((e) => e && !full.includes(e))
+    // The other acts at tonight's picked venues, then the next best shows.
+    : [...free.filter(atPicked).slice(0, ALTERNATES), ...free.filter((e) => !atPicked(e)).slice(0, ALTERNATES)];
   return {
     picks: full,
     alternates,
     replaced,
+    // Always-list venues that saved picks leave out.
+    leftOut: rankPicks({ date, tonight, week: [], recent }).filter((e, i, all) =>
+      stepOf(e) <= 4 && !full.some((p) => p.venue === e.venue) && all.findIndex((x) => x.venue === e.venue) === i),
     state: {
       date,
       chosen: saved?.chosen ?? false,
@@ -141,15 +171,15 @@ export function resolvePicks({ saved, date, tonight, week, recent, why, keepAlte
   };
 }
 
-const USAGE = 'To swap: npm run social:swap 2 5 (puts number 5 in spot 2), or npm run social:swap 2 band name';
+const USAGE = 'To swap: npm run social:swap 2 6 (puts number 6 in spot 2), or npm run social:swap 2 band name';
 
-/** `args` from the command line: a spot (1-3), then a number from the printed list or part of an act or venue name. */
+/** `args` from the command line: a spot (1-5), then a number from the printed list or part of an act or venue name. */
 export function swapPicks(state, args, rows) {
   const [spotArg, ...rest] = args;
   const want = rest.join(' ').trim();
   if (!spotArg || !want) throw new Error(USAGE);
   const spot = Number(spotArg) - 1;
-  if (!state.picks[spot]) throw new Error(`The first number is the spot to change: 1, 2 or 3. ${USAGE}`);
+  if (!state.picks[spot]) throw new Error(`The first number is the spot to change, 1 to ${state.picks.length}. ${USAGE}`);
   const picks = [...state.picks];
   const alternates = [...state.alternates];
   const all = [...picks, ...alternates];
@@ -172,5 +202,6 @@ export function swapPicks(state, args, rows) {
   picks[spot] = incoming;
   if (from >= 0 && from < picks.length) picks[from] = from === spot ? incoming : outgoing;
   else if (from >= 0) alternates[from - picks.length] = outgoing;
+  else alternates.push(outgoing);
   return { ...state, chosen: true, picks, alternates };
 }

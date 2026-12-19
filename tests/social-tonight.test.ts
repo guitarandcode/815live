@@ -32,7 +32,7 @@ function site(shows: Show[]) {
     return { ...r, text: r.stdout + r.stderr };
   };
   const read = (name: string) => readFileSync(join(out, `tonight-${D}${name}`), 'utf8');
-  return { out, set, run, read, done: () => rmSync(dir, { recursive: true }) };
+  return { out, put, set, run, read, done: () => rmSync(dir, { recursive: true }) };
 }
 const top = (post: string) => post.split('\n')[0];
 const acts = (n: number) => Array.from({ length: n }, (_, i) => ({ act: `Band ${String.fromCharCode(65 + i)}x` }));
@@ -53,34 +53,37 @@ test('tonight: 20+ acts make one JPG, short captions and a full-lineup comment; 
   assert.ok(existsSync(join(s.out, `tonight-${D}-story-2.png`)));
 
   const fb = s.read('-fb.txt');
-  assert.match(top(fb), /^Band \wx at Venue \d+, tonight at 8 PM 🎶$/);
-  assert.equal(fb.split('\n').filter((l) => l.startsWith('• ')).length, 2);
-  assert.match(fb, /\n\nFull calendar: https:\/\/815live\.com\n/);
-  assert.doesNotMatch(fb, /@(?!815live\.com)|\u2014/);
+  assert.match(top(fb), /^Band \wx is playing Venue \d+ tonight, 8 PM\.$/);
+  assert.equal(fb.split('\n').filter((l) => l.startsWith('• ')).length, 4);
+  assert.match(fb, /the address is on the poster/);
+  assert.doesNotMatch(fb, /@|\u2014|https?:|\.com/);
   const ig = s.read('-instagram.txt');
-  assert.match(top(ig), /^Band \wx at @venue\d+, tonight/);
-  assert.match(ig, /Full calendar: link in bio/);
+  assert.match(top(ig), /^Band \wx is playing @venue\d+ tonight/);
+  assert.match(ig, /link in our bio/);
+  assert.doesNotMatch(ig, /\.com/);
   const comment = s.read('-fb-comment.txt');
   assert.equal(comment.split('\n').filter((l) => l.startsWith('• ')).length, 25);
   assert.equal(top(comment), 'Tonight in the 815 🎶');
+  assert.match(comment, /the address is on the poster/);
+  assert.doesNotMatch(comment, /https?:|\.com/);
   assert.equal(s.read('-rockford-group.txt').match(/^Sat 12\/19/gm)!.length, 25);
-  assert.equal((r.text.match(/^ {2}\d\. /gm) ?? []).length, 6);
+  assert.equal((r.text.match(/^ {2}\d\. /gm) ?? []).length, 8);
   assert.match(s.read('-notes.txt'), /social:swap/);
   s.done();
 });
 
-for (const n of [1, 2, 3]) {
-  test(`tonight: ${n} music act${n > 1 ? 's' : ''}${n < 3 ? ', filled with other events' : ''}`, async () => {
+for (const n of [1, 2, 3, 5]) {
+  test(`tonight: ${n} music act${n > 1 ? 's' : ''}${n < 5 ? ', filled up to 5 spots' : ''}`, async () => {
     const s = site([...acts(n), { title: 'Karaoke', category: 'karaoke' }, { title: 'Comedy Night', category: 'comedy' }, { act: 'Later', date: '2026-12-21' }]);
     const r = s.run();
     assert.equal(r.status, 0, r.text);
     await oneImage(s.out);
     const fb = s.read('-fb.txt');
     assert.match(top(fb), /^Band/);
-    assert.equal((fb.match(/Band \wx/g) ?? []).length, n);
-    assert.equal(/Comedy Night/.test(fb), n < 3);
-    assert.equal(/Karaoke at/.test(fb), n < 2);
-    assert.doesNotMatch(fb, /Later/);
+    assert.equal(new Set(fb.match(/Band \wx/g)).size, n);
+    assert.equal(/Comedy Night at/.test(fb), n < 5);
+    assert.equal(/Karaoke at/.test(fb), n < 4);
+    assert.equal(/Mon, Dec 21: Later at/.test(fb), n < 3);
     s.done();
   });
 }
@@ -90,9 +93,20 @@ test('tonight: no music fills with events, then upcoming shows under their day',
   assert.equal(s.run().status, 0);
   await oneImage(s.out);
   const fb = s.read('-fb.txt');
-  assert.match(top(fb), /^Bingo at Venue 0, tonight at 8 PM/);
+  assert.match(top(fb), /^Bingo is tonight at Venue 0, 8 PM\./);
   assert.match(fb, /Coming up:\n• Mon, Dec 21: Later at Venue 1, 8 PM/);
   assert.doesNotMatch(fb, /no live music/i);
+  s.done();
+});
+
+test('tonight: weekly nights (no artists field) can fill, and kinds a week out count as "all week"', () => {
+  const s = site([{ title: 'Stand-Up', category: 'comedy', date: '2026-12-26' }]);
+  s.put('recurring/trivia', { venue: 'venue-0', category: 'trivia', title: 'Name That Tune', weekday: 'saturday', startTime: '19:00' });
+  const r = s.run();
+  assert.equal(r.status, 0, r.text);
+  const fb = s.read('-fb.txt');
+  assert.match(top(fb), /^Name That Tune is tonight at Venue 0, 7 PM\./);
+  assert.match(fb, /plus comedy all week/);
   s.done();
 });
 
@@ -120,27 +134,40 @@ test('tonight: a swap is saved, survives later runs and new shows, and a cancell
   const s = site(acts(8));
   s.run();
   const listed = [...s.read('-notes.txt').matchAll(/^ {2}\d\. (Band \wx)/gm)].map((m) => m[1]);
-  const swap = s.run('--swap', '1', '5');
+  const swap = s.run('--swap', '1', '7');
   assert.equal(swap.status, 0, swap.text);
-  assert.ok(top(s.read('-fb.txt')).startsWith(listed[4]));
+  assert.ok(top(s.read('-fb.txt')).startsWith(listed[6]));
 
   s.set(20, { acts: ['Huge', 'Festival', 'Bill'], title: 'Big Party' });
   // The daily job deletes the day's tonight-* files before each run.
   for (const f of readdirSync(s.out)) if (f.startsWith('tonight-')) rmSync(join(s.out, f));
   assert.doesNotMatch(s.run().text, /PICK REPLACED/);
-  assert.ok(top(s.read('-fb.txt')).startsWith(listed[4]));
+  assert.ok(top(s.read('-fb.txt')).startsWith(listed[6]));
 
-  s.set(listed[4].charCodeAt(5) - 65, { act: listed[4], status: 'cancelled' });
+  s.set(listed[6].charCodeAt(5) - 65, { act: listed[6], status: 'cancelled' });
   const r = s.run();
-  assert.match(r.text, new RegExp(`PICK REPLACED: ${listed[4]} at Venue \\d is cancelled\\. Spot 1 is now `));
+  assert.match(r.text, new RegExp(`PICK REPLACED: ${listed[6]} at Venue \\d is cancelled\\. Spot 1 is now `));
   const fb = s.read('-fb.txt');
-  assert.ok(!fb.includes(listed[4]) && fb.includes(listed[1]) && fb.includes(listed[2]));
+  assert.ok(!fb.includes(listed[6]) && [1, 2, 3, 4].every((i) => fb.includes(listed[i])));
   assert.match(s.read('-notes.txt'), /^PICK REPLACED/);
 
   const bad = s.run('--swap', '1', 'zzz');
   assert.equal(bad.status, 1);
   assert.equal(bad.stderr.trim(), 'No show matches "zzz".');
   assert.equal(s.read('-fb.txt'), fb);
+  s.done();
+});
+
+test('tonight: an always-list venue missing from your own picks is pointed out, not forced in', () => {
+  const s = site(acts(8));
+  s.run();
+  s.run('--swap', '1', '7');
+  const before = s.read('-fb.txt');
+  s.put('venues/the-music-box', { name: 'The Music Box', city: 'Rockford', state: 'IL' });
+  s.put('artists/late', { name: 'Late Add' });
+  s.put('shows/late', { date: D, startTime: '19:00', venue: 'the-music-box', category: 'live-music', artists: ['late'] });
+  assert.match(s.run().text, /NOT ON THE IMAGE: Late Add at The Music Box.*social:swap 5 "Late Add"/);
+  assert.equal(s.read('-fb.txt'), before);
   s.done();
 });
 
@@ -151,5 +178,12 @@ test('tonight: suggestions for a later date are not saved until you swap', () =>
   assert.ok(!existsSync(file));
   assert.equal(s.run('--swap', '1', '2', '--date', '2026-12-22').status, 0);
   assert.equal(JSON.parse(readFileSync(file, 'utf8')).chosen, true);
+  s.done();
+});
+
+test('tonight: a word like "Unplugged" beside the act is not shown as an event', () => {
+  const s = site([{ act: 'Long-Shot', title: 'Long-Shot Unplugged' }]);
+  s.run();
+  assert.equal(top(s.read('-fb.txt')), 'Long-Shot is playing Venue 0 tonight, 8 PM.');
   s.done();
 });

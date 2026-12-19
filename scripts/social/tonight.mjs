@@ -1,22 +1,22 @@
 // "Tonight in the 815": the daily lineup as a show flyer (DESIGN.md), built
-// from data/: one 1080x1350 feed image with 3 picks, 1080x1920 Stories with
+// from data/: one 1080x1350 feed image with 5 picks, 1080x1920 Stories with
 // the whole lineup, and ready-to-paste captions with tags.
 //
 //   node scripts/social/tonight.mjs                 # today (Chicago)
 //   node scripts/social/tonight.mjs --date 2026-10-31
 //   node scripts/social/tonight.mjs --date 2026-10-31 --out /some/dir   # samples
-//   node scripts/social/tonight.mjs --swap 2 5      # npm run social:swap 2 5
+//   node scripts/social/tonight.mjs --swap 2 6      # npm run social:swap 2 6
 //
 // Feed post (user, 2026-12-19): social/tonight-YYYY-MM-DD.jpg, always exactly
-// one image (Facebook crops several into a collage): 3 acts in large type and
-// "22 more shows tonight at 815live.com" (feed-image.mjs). picks.mjs suggests
-// the 3 and 3 alternates; they're printed, written to -notes.txt and saved in
+// one image (Facebook crops several into a collage): "Going out tonight?", 5
+// acts and where to see the rest (feed-image.mjs). picks.mjs suggests the 5 and
+// the alternates; they're printed, written to -notes.txt and saved in
 // social/picks/YYYY-MM-DD.json, which later runs keep. --swap changes one and
 // rewrites the files. Suggestions for a date ahead aren't saved until the day
 // itself, or until you swap one.
 //
 // Text: the Instagram caption -instagram.txt and the Facebook caption -fb.txt
-// (the 3 picks and the link), the full lineup as the first Facebook comment
+// (post-text.mjs: the 5 picks, in the user's own style), the full lineup as the first Facebook comment
 // -fb-comment.txt, the image-tag list -tags.txt, the Facebook venues to tag by
 // hand -fb-tag-by-hand.txt and the Facebook group post -rockford-group.txt
 // (group-post.mjs), then a report of venues missing social handles or addresses.
@@ -50,11 +50,12 @@ import { CATEGORIES, CATEGORY_LABEL, isMusic } from '../../src/lib/categories.ts
 import { titleBesideNames } from '../../src/lib/names.ts';
 import { buildNow, nightOf } from '../../src/lib/shows.ts';
 import { addDays, chicagoDate } from '../../src/lib/time.ts';
-import { FEED, feedImage } from './feed-image.mjs';
-import { groupPost } from './group-post.mjs';
+import { FEED, feedImage, posterTime, posterVenue } from './feed-image.mjs';
+import { groupPost, groupTime } from './group-post.mjs';
 import { mergeSlots, slotTimes } from './lineup.mjs';
 import { C, FOOTER_H, footer, h, lineupHeader, measure, render } from './lib.mjs';
-import { recentVenues, resolvePicks, swapPicks } from './picks.mjs';
+import { NOT_EVENT, recentVenues, resolvePicks, swapPicks } from './picks.mjs';
+import { postText } from './post-text.mjs';
 import { FB_TOP, IG_CAP, fbPage, handleStatus, igHandle, noEmDash, planTags } from './venue-tags.mjs';
 
 const ROOT = join(import.meta.dirname, '../..');
@@ -112,6 +113,7 @@ const toEvent = (e) => {
   const names = (e.artists ?? []).map((a) => artists[a]?.name ?? a);
   return {
     ...e,
+    artists: e.artists ?? [],
     category: e.category ?? 'live-music',
     act: names.length ? names.join(' + ') : e.title,
     // The title beside the acts, minus any act it repeats (names.ts):
@@ -121,7 +123,8 @@ const toEvent = (e) => {
     city: v.city,
     // Town shown after the venue: none for Rockford or when the name already says it.
     town: v.city === 'Rockford' || v.name.toLowerCase().includes(v.city.toLowerCase()) ? null : v.city,
-    hometowns: (e.artists ?? []).map((a) => artists[a]?.hometown).filter(Boolean),
+    downtown: v.city === 'Rockford' && /\bdowntown Rockford\b/i.test(v.description ?? ''),
+    ig: igHandle(v),
     artistPages: (e.artists ?? []).map((a) => artists[a]?.socials?.facebook).filter(Boolean),
   };
 };
@@ -440,6 +443,12 @@ if (picked.state.chosen || isToday) {
   writeFileSync(picksFile(date), `${JSON.stringify(picked.state, null, 2)}\n`);
 }
 const isUpcoming = (e) => nightOf(e) > date;
+// The picks as the image and posts show them: "Long-Shot Unplugged" isn't an event called "Unplugged".
+const shown = picked.picks.map((e) => ({
+  ...e,
+  eventTitle: e.eventTitle && !NOT_EVENT.test(e.eventTitle) ? e.eventTitle : undefined,
+  upcoming: isUpcoming(e) ? shortDay(nightOf(e)) : undefined,
+}));
 mkdirSync(OUT, { recursive: true });
 // Old Reel pages go first: this date's (there may be fewer now) and past days'.
 mkdirSync(FRAMES, { recursive: true });
@@ -462,32 +471,31 @@ for (const [name, f] of Object.entries(FORMATS)) {
 }
 
 // ---------- the feed image ----------
-const feedTitle = !picked.picks.some(isUpcoming) ? `${heading} in the 815`
-  : picked.picks.every(isUpcoming) ? 'Coming up in the 815' : `${heading} + coming up`;
-const longDay = (d) => new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`));
-const moreCount = tonightRows.length - picked.picks.filter((e) => !isUpcoming(e)).length;
+const noneTonight = picked.picks.every(isUpcoming);
 const feed = await feedImage({
-  title: feedTitle,
+  headline: ['Going out', noneTonight ? 'this week?' : `${heading}?`],
   dateText: dateLine,
-  acts: picked.picks.map((e) => ({
+  acts: shown.map((e) => ({
     name: e.act,
-    when: timeText(e),
-    venue: e.venueName,
-    town: e.town,
-    label: isUpcoming(e) ? `Coming up ${longDay(nightOf(e))}` : undefined,
+    day: e.upcoming,
+    when: posterTime(e.times),
+    venue: posterVenue(e.venueName),
+    event: [e.eventTitle, e.town].filter(Boolean).join(', '),
+    extra: e.eventTitle && e.downtown ? 'downtown' : undefined,
   })),
-  more: moreCount,
-  moreWhen: heading,
+  bar: [
+    `See ${noneTonight ? 'the' : isToday ? "tonight's" : `${heading}'s`} full lineup at 815live.com`,
+    'Plus karaoke, comedy, bingo + DJ nights all week',
+  ],
 });
 await render(feed.element, FEED.W, FEED.H, join(OUT, `tonight-${date}.jpg`));
 
 // ---------- caption ----------
 // Post files hold ONLY the post text, ready to paste (user rule, 2026-11-07):
 // tonight-DATE-instagram.txt is the Instagram caption (verified venues as
-// @handle; reel.mjs reads its hashtag line) and -fb.txt the Facebook caption
-// (plain venue names, never IG handles; pasted @mentions don't link there).
-// Both lead with the top pick, then the other two, then the link (user,
-// 2026-12-19). -fb-comment.txt is the full lineup, for the first comment;
+// @handle) and -fb.txt the Facebook caption (plain venue names, never IG
+// handles; pasted @mentions don't link there). Their wording is post-text.mjs.
+// No web address in the Facebook texts (user, 2026-12-19). -fb-comment.txt is the full lineup, for the first comment;
 // reel.mjs reads its title line. Anything meant for the poster goes elsewhere:
 // -notes.txt (the picks, how to swap, artist Facebook Pages to tag; also
 // printed here), -tags.txt the Instagram handles to tag on the image, and
@@ -504,33 +512,20 @@ const appearances = [
 ];
 const plan = planTags(appearances, venues);
 
-const townText = (e) => (e.town ? ` (${e.town})` : '');
+// The post: the 5 picks. "All week" only names kinds listed in the next 7 days.
+const weekDates = Array.from({ length: WEEK_DAYS + 1 }, (_, i) => addDays(date, i));
+const kinds = [...new Set([
+  ...allShows.filter((s) => on(s) && weekDates.includes(nightOf(s))),
+  ...weekDates.flatMap(rulesOn),
+].map((s) => s.category ?? 'live-music'))];
+const { fb: fbLines, instagram: igLines } = postText({
+  picks: shown,
+  day: isToday ? 'tonight' : `on ${longDate}`,
+  more: tonightRows.length - picked.picks.filter((e) => !isUpcoming(e)).length,
+  kinds,
+});
 // Facebook: "at", never "@" (every @ fires FB's Page search; user rule 2026-11-07).
-const line = (e, where = e.venueName) => `• ${isUpcoming(e) ? `${shortDay(e.date)}: ` : ''}${e.act} at ${where}${townText(e)}, ${timeText(e)}`;
-
-// The picks: the top one opens the post, then the other two, then the link.
-function caption(where, calendar) {
-  const [top, ...rest] = picked.picks;
-  const day = isUpcoming(top) ? longDay(nightOf(top)) : isToday ? 'tonight' : longDate;
-  const time = top.times?.length > 1 ? timeText(top) : `at ${timeText(top)}`;
-  const block = (head, rows) => (rows.length ? [head, ...rows.map((e) => line(e, where(e))), ''] : []);
-  return [
-    `${top.act} at ${where(top)}${townText(top)}, ${day} ${time} 🎶`,
-    '',
-    ...block(isToday ? 'Also tonight:' : `Also ${heading}:`, rest.filter((e) => !isUpcoming(e))),
-    ...block('Coming up:', rest.filter(isUpcoming)),
-    `Full calendar: ${calendar}`,
-    'Got a show? shows@815live.com',
-    '',
-    '#Rockford #RockfordIL #LiveMusic #815',
-  ];
-}
-// Instagram: a verified venue is its @handle. Lines read "Act at Venue" so a
-// handle never follows a bare @. Links don't work in IG captions, so the
-// calendar line says "link in bio".
-const igWhere = (e) => (igHandle(venues[e.venue]) ? `@${igHandle(venues[e.venue])}` : e.venueName);
-const igLines = caption(igWhere, 'link in bio');
-const fbLines = caption((e) => e.venueName, 'https://815live.com');
+const line = (e) => `• ${isUpcoming(e) ? `${shortDay(e.date)}: ` : ''}${e.act} at ${e.venueName}${e.town ? ` (${e.town})` : ''}, ${groupTime(e.times)}`;
 
 // The whole lineup, ready to paste as the first comment on the Facebook post.
 const commentLines = [nothingTonight ? 'Coming Up in the 815 🎶' : `${isToday ? 'Tonight' : longDate}${weekShown.length ? ' + Coming Up' : ''} in the 815 🎶`, ''];
@@ -540,7 +535,7 @@ for (const [cat, label] of SECTIONS) {
 }
 const comingUp = weekShown.filter(on);
 if (comingUp.length) commentLines.push('COMING UP', ...comingUp.map((e) => line(e)), '');
-commentLines.push('Full calendar: https://815live.com');
+commentLines.push('The full calendar is on our site (the address is on the poster).');
 
 const pagesToTag = [...new Set([...events, ...weekShown].flatMap((e) => e.artistPages))];
 const pickLine = (e, n) => `  ${n}. ${isUpcoming(e) ? `${shortDay(e.date)}: ` : ''}${e.act} at ${e.venueName}, ${timeText(e)}`;
@@ -549,6 +544,7 @@ const noteLines = [
   ...picked.state.replaced.map((r) => `PICK REPLACED: ${r}`),
   `Picks on the image${picked.state.chosen ? ' (your choice, saved)' : ''}:`,
   ...picked.picks.map((e, i) => pickLine(e, i + 1)),
+  ...picked.leftOut.map((e) => `NOT ON THE IMAGE: ${e.act} at ${e.venueName}, ${timeText(e)} (a venue you always list). Add it: npm run social:swap ${picked.picks.length} "${e.act}"${dateFlag}`),
   ...(picked.alternates.length
     ? ['Alternates:', ...picked.alternates.map((e, i) => pickLine(e, picked.picks.length + i + 1)),
       `To swap: npm run social:swap 1 ${picked.picks.length + 1}${dateFlag} (puts number ${picked.picks.length + 1} in spot 1), or use part of a name instead of the second number`]
