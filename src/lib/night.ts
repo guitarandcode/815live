@@ -6,8 +6,15 @@ import { MUSIC_CATEGORIES, type Category } from './categories.ts';
 import { byStart, nightOf } from './shows.ts';
 import { formatTime } from './time.ts';
 
+/** A type's bar and the categories under it. */
+export interface GroupDef {
+  id: string;
+  label: string;
+  categories: readonly Category[];
+}
+
 /** Page order. 'music' holds live music, DJ nights and open mics. */
-export const GROUPS: { id: string; label: string; categories: readonly Category[] }[] = [
+export const GROUPS: GroupDef[] = [
   { id: 'music', label: 'Music', categories: MUSIC_CATEGORIES },
   { id: 'karaoke', label: 'Karaoke', categories: ['karaoke'] },
   { id: 'bingo', label: 'Bingo', categories: ['bingo'] },
@@ -71,8 +78,8 @@ export function mergeRows<T extends NightShow>(shows: T[]): Row<T>[] {
 }
 
 /** A night's shows as groups in page order; types with nothing on are left out. */
-export function groupNight<T extends NightShow>(shows: T[]): Group<T>[] {
-  return GROUPS.flatMap(({ id, label, categories }) => {
+export function groupNight<T extends NightShow>(shows: T[], groups: GroupDef[] = GROUPS): Group<T>[] {
+  return groups.flatMap(({ id, label, categories }) => {
     const rows = mergeRows(shows.filter((s) => categories.includes(s.category)));
     if (!rows.length) return [];
     const times: Group<T>['times'] = [];

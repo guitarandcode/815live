@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-31",
+  "startTime": "20:00",
+  "venue": "coyotes-of-rock-county",
+  "category": "live-music",
+  "title": "NYE 2027: Norteñas, Cumbias & Corridos",
+  "artists": [],
+  "ticketUrl": "https://www.eventbrite.com/e/nye-2027-tickets-2006892308920",
+  "notes": "Six live groups (norteñas, huapangos, cumbias, corridos) and four DJs; acts not named.",
+  "checked": "2026-12-18",
+  "source": {
+    "type": "manual",
+    "url": "https://www.eventbrite.com/e/nye-2027-tickets-2006892308920",
+    "kind": "presenter"
+  }
+}

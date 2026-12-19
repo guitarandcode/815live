@@ -1,11 +1,12 @@
 import type { APIRoute } from 'astro';
 import { OTHER_CATEGORIES, PAGE_CATEGORIES } from '../lib/categories.ts';
-import { categoryCounts, loadAll, showsByDate, upcomingShows } from '../lib/data.ts';
+import { categoryCounts, loadAll, NOW, showsByDate, upcomingShows } from '../lib/data.ts';
+import { NYE_PATH, nyePassed, onNye } from '../lib/nye.ts';
 
 // Placeholder records, empty category pages and empty date pages (all noindex) are left out; a noindex URL in a sitemap is a mixed signal.
 // Past shows keep their pages (links to them still work) but no listing links them any more, so they're left out too.
 export const GET: APIRoute = async ({ site }) => {
-  const { venues, artists, recurring } = await loadAll();
+  const { venues, artists, recurring, shows: all } = await loadAll();
   const shows = await upcomingShows();
   const counts = await categoryCounts();
   const byDate = await showsByDate();
@@ -16,6 +17,8 @@ export const GET: APIRoute = async ({ site }) => {
     '/this-weekend',
     '/free',
     '/calendar',
+    // Like past shows: the page stays up, but leaves the sitemap with its home page link.
+    ...(!nyePassed(NOW) && onNye(all).length ? [NYE_PATH] : []),
     ...(recurring.length ? ['/weekly'] : []),
     '/venues',
     '/artists',

@@ -9,9 +9,11 @@
   ],
   "notes": "Linkin Park tribute; also an LOL acoustic set. Special guests TBA.",
   "lineupPartial": true,
-  "checked": "2026-11-07",
+  "checked": "2026-12-18",
   "source": {
     "type": "manual",
+    "url": "https://allevents.in/loves-park/nye-bash-with-land-of-linkin/200031059730900",
+    "kind": "artist",
     "file": "venues/neighbors-bar-and-grill/2026-12_nye-land-of-linkin.jpg"
   }
 }

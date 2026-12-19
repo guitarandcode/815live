@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import HomeNight from '../components/HomeNight.astro';
 import { loadAll, NOW } from '../lib/data.ts';
+import { eventCount, rowCount } from '../lib/night.ts';
+import { NYE, NYE_PATH, nyePassed, onNye } from '../lib/nye.ts';
 import { website } from '../lib/jsonld.ts';
 import { dayPart } from '../lib/shows.ts';
 import { addDays, chicagoDate, formatMediumDay } from '../lib/time.ts';
@@ -13,6 +15,7 @@ import { addDays, chicagoDate, formatMediumDay } from '../lib/time.ts';
 // night, and the later ones cover a missed rebuild.
 const { shows } = await loadAll();
 const today = chicagoDate(NOW);
+const nye = nyePassed(NOW) ? 0 : rowCount(onNye(shows));
 const nights = [-1, 0, 1, 2, 3].map((n) => addDays(today, n));
 ---
 
@@ -24,6 +27,12 @@ const nights = [-1, 0, 1, 2, 3].map((n) => addDays(today, n));
   <div class="tonight">
     <h1 id="tonight-heading"><span data-home-part>{dayPart(NOW)}</span> in the <span class="accent">815</span></h1>
     <p class="day-heading tonight-date" data-home-date>{formatMediumDay(today)}</p>
+    {/* Gone once the night has passed: Base's script hides it by date, the next build drops it. */}
+    {nye > 0 && (
+      <p class="nye-link" data-show-date={NYE}>
+        <a href={NYE_PATH}><span>New Year's Eve guide: {eventCount(nye)}</span><span aria-hidden="true">→</span></a>
+      </p>
+    )}
     {nights.map((date) => <HomeNight date={date} shows={shows} hidden={date !== today} />)}
     <p class="lede" data-home-stale hidden>
       This page hasn't been updated in a while. <a href="/calendar">See tonight on the calendar</a>.

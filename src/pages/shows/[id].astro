@@ -50,6 +50,7 @@ const mapUrl = `https://www.openstreetmap.org/?mlat=${v.data.lat}&mlon=${v.data.
       {show.host && <dd>{show.host}</dd>}
       <dt>Cover</dt>
       <dd>{cover ?? 'Not announced'}</dd>
+      {show.ageLimit && <><dt>Ages</dt><dd>{show.ageLimit}</dd></>}
     </dl>
     {show.ticketUrl && <p><a class="button" href={show.ticketUrl} rel="noopener">Tickets</a></p>}
     {show.artists.length > 0 && <section>

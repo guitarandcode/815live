@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-31",
+  "startTime": "21:00",
+  "endTime": "00:00",
+  "venue": "abc-supply-stadium",
+  "category": "live-music",
+  "title": "Rewind & Ring In: New Year's Eve at the Ballpark",
+  "artists": [
+    "dirty-pop"
+  ],
+  "cover": 45,
+  "notes": "Party 8 PM to 1 AM; the band plays 9 PM to midnight. Tickets $45 or $65, light show included.",
+  "checked": "2026-12-18",
+  "source": {
+    "type": "manual",
+    "url": "https://www.milb.com/beloit/news/nye-x5743",
+    "kind": "venue"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-31",
+  "startTime": "18:00",
+  "endTime": "21:00",
+  "venue": "beloit-club",
+  "category": "live-music",
+  "artists": [
+    "emilio-salinas"
+  ],
+  "checked": "2026-12-18",
+  "source": {
+    "type": "manual",
+    "url": "https://www.beloitclub.com/events/nye-live-music-emilio-salinas",
+    "kind": "venue"
+  }
+}

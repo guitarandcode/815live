@@ -578,6 +578,50 @@ main.wrap:has(> .tonight) {
   margin: 0.35rem 0 0.75rem;
 }
 
+/* Keeps "in the 815" together when the headline wraps. */
+.nowrap {
+  white-space: nowrap;
+}
+
+/* The New Year's Eve guide's strip on the home page. */
+.nye-link {
+  margin: 0 0 0.9rem;
+}
+
+.nye-link a {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.75rem 0.45rem;
+  background: var(--yellow);
+  color: var(--on-yellow);
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 5.4vw, 1.35rem);
+  line-height: 1.4;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.nye-link a:hover {
+  text-decoration: underline;
+}
+
+.guide-notes {
+  margin: 0 0 1.25rem;
+  padding: 0.75rem 0;
+  border-top: 2px solid var(--rule);
+  border-bottom: 2px solid var(--rule);
+}
+
+.guide-notes p {
+  margin: 0;
+}
+
+.guide-notes p + p {
+  margin-top: 0.4rem;
+}
+
 /* One night by type (NightGroups): buttons, then an ink bar per group. */
 .jump {
   gap: 0.4rem;

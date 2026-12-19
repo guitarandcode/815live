@@ -243,6 +243,7 @@ Rendered from `data/` with satori + resvg (no browser needed). Output goes to
 ```sh
 npm run social:tonight                      # today's "Tonight in the 815" post + caption
 npm run social:tonight -- --date 2026-10-31 # any date
+npm run social:nye                          # New Year's Eve guide images and texts; rerun each posting day
 npm run social:reel                         # today's graphic as a 15 s 9:16 Reel + short caption (needs ffmpeg)
 npm run social:brand                        # profile picture + FB cover (docs/redesign/social/), public/og.png, intro post (social/brand/)
 npm run social:archive                      # move past days' tonight-* files to social/archive/YYYY-MM/

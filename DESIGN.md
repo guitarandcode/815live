@@ -104,6 +104,8 @@ print a night the same way (`src/lib/night.ts`, `NightGroups.astro`):
   night and shows the visitor's, so it turns over at 4 AM by itself.
 - **Several days on one page:** each day opens on the wide yellow strip.
 
+**New Year's Eve guide** (`/new-years-eve`): the night layout with its own order (live music, DJs & parties, comedy, karaoke, other). Its rows also name Rockford, the age limit and Tickets. The home page links to it with one yellow strip (`.nye-link`) under the date, until the night has passed.
+
 ## Shapes and pieces
 
 - **Rules, not cards.** 2px ink rules between shows; 6px rules
@@ -138,6 +140,7 @@ this palette (`C`), the fonts, `ticket()`, `wordmark()`, `tape()` and
 | Intro post, Story | 1080×1920 | `npm run social:brand` | `social/brand/intro-story.png`: same sizes, top and bottom 250 px clear (the safe area leaves only ~70 px more room than the feed). |
 | Daily lineup, feed | 1080×1350 | `npm run social:tonight` | See below. |
 | Daily lineup, Story | 1080×1920 | `npm run social:tonight` | Same, with the top and bottom 250 px kept clear (the black under the footer is the river continuing). |
+| New Year's Eve guide | 1080×1350 and 1080×1920 | `npm run social:nye` | The daily flyer's rows at full size, pages marked 1/4. Page 1: two-line headline, date tape, counts, pink link bar and skyline, all the message inside the middle square. Later pages: small header, no skyline. |
 
 Daily lineup (`scripts/social/tonight.mjs`), as a show flyer:
 

@@ -16,7 +16,7 @@
 // line per act per venue per night (lineup.mjs), with every start time.
 
 const EMOJI = /[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}️‍⃣]/gu;
-const clean = (s) => String(s).replace(EMOJI, '').replace(/\s*[—–]\s*/g, ', ').replace(/\s+/g, ' ').trim();
+export const clean = (s) => String(s).replace(EMOJI, '').replace(/\s*[—–]\s*/g, ', ').replace(/\s+/g, ' ').trim();
 
 // "Wed 12/9" for 2026-12-09.
 export function dayDate(d) {

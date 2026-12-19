@@ -577,14 +577,6 @@ In `waiting/` as `2026-11_district-hunks-bingo.png`.
   Gardner St (from the bar's Halloween flyer); the bar's comedy flyer
   (2026-11-10) says 472 Gardner St, South Beloit. The comedy night is
   published under the existing venue. Confirm the number.
-- **Audiodrive: New Year's Eve party at "the SM&SF Club", Thu Dec 31,
-  7–10 PM.** The band's flyer gives no town or address, and a web search
-  found no "SM&SF Club" (maybe a sportsmen's or fraternal club). `audio-drive`
-  exists. Publish once the venue's name and address are known. In `waiting/`
-  as `2026-12_smsf-club-audiodrive-nye.jpeg`. A second screenshot (2026-11-21,
-  the band's Oct 28 post, "More details coming soon") shows the club has a
-  Facebook page ("SM&SF CLUB") but still no town, address or time. In
-  `waiting/` as `2026-12_smsf-club-audiodrive-nye-2.png`.
 - **Lino's (State St location): "Jazz Thursday".** Lino's Facebook post
   mentions a weekly Jazz Thursday at its State St location, with no time or
   performer. No venue record. Add a Thursday `live-music` rule once there's a
@@ -1169,3 +1161,53 @@ show is held: confirm whether it moved or was cancelled. Files in `waiting/`:
 - **Trinadora at the Stockholm Inn:** AllEvents also has her there on first
   Saturdays, 5-7 PM (next Jan 2), and at a Christmas Eve brunch, Dec 24, 10 AM.
   Not added.
+
+## New Year's Eve 2026 (Thu Dec 31): to confirm by hand (2026-12-18)
+
+Check each venue's Facebook events tab first. The guide (`/new-years-eve`) and
+its posts pick up a fix as soon as the listing changes.
+
+**Weekly Thursday nights: is it on, cancelled or changed?** All five are off the
+site for Dec 31 (the date is in each rule's `skip`) and in `data/held.json`. If
+one is on, add a dated Dec 31 show in `data/shows` and delete its held entry;
+leave the `skip`.
+
+- **Sheila's Daiquiri Lounge**: karaoke, 7-11 PM.
+  https://www.facebook.com/p/Sheilas-Daiquiri-Lounge-61558605670373/
+- **Benny's @ Nest**: karaoke, 8 PM-midnight. No Facebook page on file.
+- **District**: karaoke, 9 PM, and The Hideaway with DJ Nunu, 9:30 PM.
+  https://www.facebook.com/districtbarandgrillrockford/
+- **Murphy's Pub & Grill**: karaoke, 9 PM.
+  https://www.facebook.com/150484878343634/
+
+**Start times that disagree.** Published with the first time given.
+
+- **Emily Wendy, Hard Rock Casino**: 6-8 PM (the act's own post) or 7-9 PM (the
+  casino's graphic). https://www.facebook.com/HardRockRockford
+- **Paul Bronson, SALT.**: 7 PM (the venue's Facebook, confirmed by the user) or
+  6-8 PM (Bronson's own event,
+  https://allevents.in/rockford/paul-bronson-acoustic-music-saltrockford-rockford-il-thursday-december-31st/200031051307653).
+  https://www.facebook.com/salt.rockford/
+- **The Spins + Stereotype, Shattered Bar**: 7 PM (the venue's flyer) or music
+  at 7:30 PM, to 1 AM (Stereotype's event,
+  https://allevents.in/loves-park/nye-masquerade-shattered-w-stereotype-and-the-spins/200031195268118).
+  https://www.facebook.com/p/Shattered-Bar-Loves-Park-61580061670808/
+
+**Parties that don't say what the entertainment is.** Not listed.
+
+- **Rural On Tap**: NYE Balloon Drop & Champagne Toast. No start time either.
+  https://www.facebook.com/RuralOnTapRockford/
+- **The Glen**, 722 7th St, Rockford: "815 New Years Eve Players Ball", 8 PM-2 AM,
+  "grown folk music". DJ, live or neither? No venue record.
+  https://www.eventbrite.com/e/2005937601364
+- **The Top, Embassy Suites Riverfront**, Rockford: New Year's Eve Celebration.
+  Details are on Tock, which refuses bots.
+- **Buchanan St Pub**, Belvidere: New Year's Eve Party, 8 PM.
+- **Mary's Market, Roscoe**: its site says only "Holiday Hours".
+  https://www.facebook.com/marysmarketcafe
+- **The Lombardi Club**: The Rat Pack Review, 3-6 PM. The flyer says Wednesday
+  (Dec 31, 2026 is a Thursday), and the town is unknown.
+
+**After this branch merges:** move `waiting/2026-12_smsf-club-audiodrive-nye.jpeg`
+and `-2.png` to `venues/sm-sf-club/` and update the listing's `source.file`
+(published: SM&SF Club, 1010 Sandy Hollow Rd, Rockford).

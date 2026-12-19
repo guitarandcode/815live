@@ -7,6 +7,9 @@
   "host": "DJ Nunu",
   "cover": null,
   "notes": "Doors 9:30 PM.",
+  "skip": [
+    "2026-12-31"
+  ],
   "checked": "2026-12-08",
   "source": {
     "type": "manual",
