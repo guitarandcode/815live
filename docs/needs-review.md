@@ -945,12 +945,8 @@ Open points:
   they're the same act. "Alika Arylnn Band" is spelled as on the graphic
   (possibly "Arlynn").
 
-The Cafe-stage screenshot is in `waiting/` as
-`2026-12_hard-rock-december-cafe-stage.jpg` (the Cafe-stage listings point
-there; update their `source.file` when it moves to
-`venues/hard-rock-casino-rockford/`). Exception since 2026-12-07: The Real
-Deal Dec 18 now points to the band's own event screenshot in
-`bands/the-real-deal/`.
+The Cafe-stage screenshot is in `venues/hard-rock-casino-rockford/` since
+2026-12-19, like the others.
 
 ## ~~Sunset Strip at Grand Avenue Pub, Sat Dec 19: 8 PM or 8:30 PM?~~
 
@@ -1195,10 +1191,3 @@ https://www.facebook.com/HardRockRockford
   https://www.facebook.com/marysmarketcafe
 - **The Lombardi Club**: The Rat Pack Review, 3-6 PM. The flyer says Wednesday
   (Dec 31, 2026 is a Thursday), and the town is unknown.
-
-**After this branch merges:** move `waiting/2026-12_smsf-club-audiodrive-nye.jpeg`
-and `-2.png` to `venues/sm-sf-club/` and update the listing's `source.file`
-(published: SM&SF Club, 1010 Sandy Hollow Rd, Rockford).
-Also move `waiting/2026-12_hard-rock-december-cafe-stage.jpg` to
-`venues/hard-rock-casino-rockford/` (its question, Emily Wendy's time, is
-settled) and update the `source.file` of the listings that point to it.
