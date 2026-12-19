@@ -2486,3 +2486,7 @@ Fifteen files (Thu Dec 17 2026; weekdays checked against dates).
 - **Ingestion keeps a hand-added `endTime`** on a feed's listing when the feed
   gives none and the start time hasn't changed. Otherwise the Hard Rock reader
   would drop 7th Heaven's 1 AM the next time that page changes.
+- **Two more times settled** (user, 2026-12-19). Paul Bronson at SALT. is 7-9 PM,
+  per SALT.'s own Facebook post (over Bronson's event, 6-8 PM). Shattered Bar
+  stays at 7 PM per its December flyer; the 7:30 PM to 1 AM in Stereotype's event
+  is in the notes. SALT.'s DJ night also notes the photo booth and champagne toast.

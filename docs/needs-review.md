@@ -1181,17 +1181,6 @@ graphic and event page give only "Doors 7PM", so it's listed as doors
 (`startIsDoors`). With the show time known, set `startTime` and remove the flag.
 https://www.facebook.com/HardRockRockford
 
-**Start times that disagree.** Published with the first time given.
-
-- **Paul Bronson, SALT.**: 7 PM (the venue's Facebook, confirmed by the user) or
-  6-8 PM (Bronson's own event,
-  https://allevents.in/rockford/paul-bronson-acoustic-music-saltrockford-rockford-il-thursday-december-31st/200031051307653).
-  https://www.facebook.com/salt.rockford/
-- **The Spins + Stereotype, Shattered Bar**: 7 PM (the venue's flyer) or music
-  at 7:30 PM, to 1 AM (Stereotype's event,
-  https://allevents.in/loves-park/nye-masquerade-shattered-w-stereotype-and-the-spins/200031195268118).
-  https://www.facebook.com/p/Shattered-Bar-Loves-Park-61580061670808/
-
 **Parties that don't say what the entertainment is.** Not listed.
 
 - **Rural On Tap**: NYE Balloon Drop & Champagne Toast. No start time either.
