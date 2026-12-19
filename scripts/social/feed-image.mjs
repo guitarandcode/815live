@@ -85,7 +85,7 @@ async function subSize(a) {
 
 // ---------- the image ----------
 /**
- * headline: [black words, pink words]; bar: [big line, small line];
+ * headline: [black words, pink words]; bar: [big line, small line or ''];
  * acts: 1-5 of { name, when, venue, event?, extra?, day? }; `extra`
  * follows the event only if the line still fits at full size.
  * Returns { element, boxes: { title, date, acts, bar, skyline } } with each
@@ -155,7 +155,7 @@ export async function feedImage({ headline, dateText, acts, bar }) {
     els,
     h('div', { position: 'absolute', left: 0, top: barTop, width: FEED.W, height: BAR.h, background: C.yellow, color: C.ink, flexDirection: 'column', alignItems: 'center', justifyContent: 'center' },
       h('div', { ...BOLD, fontSize: BAR.big, lineHeight: 1.1 }, bar[0]),
-      h('div', { ...PLAIN, fontSize: BAR.small, lineHeight: 1.2 }, bar[1])),
+      bar[1] ? h('div', { ...PLAIN, fontSize: BAR.small, lineHeight: 1.2 }, bar[1]) : null),
     h('div', { position: 'absolute', left: 0, top: skylineTop }, footer(FEED.W, { note: 'Playing soon? Send it in:' })),
   );
   return { element, boxes };

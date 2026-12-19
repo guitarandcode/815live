@@ -153,7 +153,7 @@ crop keeps them.
 | Event name, then town or "downtown" | Atkinson 400, muted, beside the venue | 32 px |
 | Upcoming show's day ("Wed, Dec 23") | Anton on yellow, before the time | 29 px |
 | Rules above each act | ink | 3 px |
-| Bar: "See tonight's full lineup at 815live.com" / "Plus karaoke, comedy, bingo + DJ nights all week" | Atkinson 700 38 px / 400 32 px | full width, 100 px tall, on the skyline's rule; always shown |
+| Bar: "See tonight's full lineup at 815live.com" ("See the full week at 815live.com" when the poster already lists all of tonight) / "Plus karaoke, comedy, bingo + DJ nights all week" (only kinds listed in the next 7 days) | Atkinson 700 38 px / 400 32 px | full width, 100 px tall, on the skyline's rule; always shown |
 
 Daily lineup (`scripts/social/tonight.mjs`; Stories and the Reel), as a show flyer:
 

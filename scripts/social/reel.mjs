@@ -10,7 +10,7 @@
 //   node scripts/social/reel.mjs --date 2026-10-31
 //
 // Reads the lineup pages social/reel-frames/YYYY-MM-DD.png (or -1.png, -2.png,
-// ... on busy nights), and the title line of tonight-YYYY-MM-DD-fb-comment.txt,
+// ... on busy nights), and the caption's title line in YYYY-MM-DD-title.txt there,
 // all from `npm run social:tonight`. Writes
 // social/tonight-YYYY-MM-DD.mp4 and social/tonight-YYYY-MM-DD-reel.txt.
 // No graphic for the date (nothing listed) means no reel, and exit 0.
@@ -139,8 +139,8 @@ console.log(`wrote ${mp4} (${pages.length} page${multi ? 's' : ''}, ${SECONDS} s
 
 // ---------- caption ----------
 // The lineup's title line; the video carries the listings.
-const comment = join(OUT, `tonight-${date}-fb-comment.txt`);
-const title = (existsSync(comment) ? readFileSync(comment, 'utf8').split('\n')[0] : '') || 'Tonight in the 815 🎶';
+const titleFile = join(OUT, 'reel-frames', `${date}-title.txt`);
+const title = (existsSync(titleFile) ? readFileSync(titleFile, 'utf8').split('\n')[0] : '') || 'Tonight in the 815 🎶';
 const tags = '#Rockford #RockfordIL #LiveMusic #815';
 const reelTxt = join(OUT, `tonight-${date}-reel.txt`);
 writeFileSync(reelTxt, [title, 'Times, covers and the full calendar: 815live.com', 'Got a show? shows@815live.com', '', tags, ''].join('\n'));

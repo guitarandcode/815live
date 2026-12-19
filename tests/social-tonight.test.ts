@@ -44,7 +44,7 @@ async function oneImage(out: string) {
   assert.deepEqual([m.format, m.width, m.height, m.hasAlpha], ['jpeg', 1080, 1350, false]);
 }
 
-test('tonight: 20+ acts make one JPG, short captions and a full-lineup comment; reel pages stay separate', async () => {
+test('tonight: 20+ acts make one JPG, the whole night in the text; reel pages stay separate', async () => {
   const s = site([...acts(24), { title: 'Live Music' }]);
   const r = s.run();
   assert.equal(r.status, 0, r.text);
@@ -62,11 +62,8 @@ test('tonight: 20+ acts make one JPG, short captions and a full-lineup comment; 
   assert.match(top(ig), /^Band \wx is playing @venue\d+ tonight/);
   assert.match(ig, /link in bio/);
   assert.doesNotMatch(ig, /\.com/);
-  const comment = s.read('-fb-comment.txt');
-  assert.equal(comment.split('\n').filter((l) => l.startsWith('• ')).length, 25);
-  assert.equal(top(comment), 'Tonight in the 815 🎶');
-  assert.match(comment, /the address is on the poster/);
-  assert.doesNotMatch(comment, /https?:|\.com/);
+  assert.ok(!existsSync(join(s.out, `tonight-${D}-fb-comment.txt`)));
+  assert.equal(readFileSync(join(s.out, 'reel-frames', `${D}-title.txt`), 'utf8'), 'Tonight in the 815 🎶\n');
   assert.equal(s.read('-rockford-group.txt').match(/^Sat 12\/19/gm)!.length, 25);
   assert.equal((r.text.match(/^ {2}\d\. /gm) ?? []).length, 8);
   assert.match(s.read('-notes.txt'), /social:swap/);
@@ -188,4 +185,20 @@ test('tonight: a word like "Unplugged" beside the act is not shown as an event',
   s.run();
   assert.equal(top(s.read('-fb.txt')), 'Long-Shot is playing Venue 0 tonight, 8 PM.');
   s.done();
+});
+
+test('tonight: the bar counts what is left tonight, and names kinds from the next 7 days only', () => {
+  const bar = (shows: Show[]) => {
+    const s = site(shows);
+    const m = s.run().text.match(/^Yellow bar: (.*)$/m)?.[1];
+    s.done();
+    return m;
+  };
+  const bingo = { title: 'Bingo', category: 'bingo', date: '2026-12-26' };
+  const tooLate = { title: 'Comedy', category: 'comedy', date: '2026-12-27' };
+  assert.equal(bar([...acts(6), bingo, tooLate]), "See tonight's full lineup at 815live.com / Plus bingo all week");
+  assert.equal(bar([...acts(5), bingo]), 'See the full week at 815live.com / Plus bingo all week');
+  // A coffee-shop set this morning isn't "more tonight".
+  assert.equal(bar([...acts(5), { title: 'Live Music', startTime: '08:00' }]), 'See the full week at 815live.com');
+  assert.equal(bar([...acts(5), { ...bingo, status: 'cancelled' }]), 'See the full week at 815live.com');
 });

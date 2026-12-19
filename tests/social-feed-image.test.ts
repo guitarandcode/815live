@@ -66,7 +66,8 @@ test('feed image: five very long names and venues still fit, uncut and apart', a
   await marginsClean(img);
 });
 
-test('feed image: one act works too, and the bar is always there', async () => {
+test('feed image: one act works too, and so does a one-line bar', async () => {
+  inCropAndApart(await feedImage({ ...base, acts: [act('A')], bar: ['See the full week at 815live.com', ''] }));
   inCropAndApart(await feedImage({ ...base, acts: [act('A')] }));
 });
 

@@ -282,18 +282,16 @@ pages; don't post those. Next to the images, all ready to paste:
   is verified (`social.ig_verified` in `data/venues`) appear as @handle, and
   it points to the link in the bio. Same wording as the Facebook post
   (`scripts/social/post-text.mjs`): one show opens it, then the other picks,
-  then the rest of the night.
+  then the rest of the night and a question that changes daily.
 - `tonight-YYYY-MM-DD-fb.txt`: the Facebook caption, with plain venue names
   (no Instagram handles) and no web address; it's on the poster.
-- `tonight-YYYY-MM-DD-fb-comment.txt`: the full lineup, to paste as the first
-  comment on the Facebook post.
 - `tonight-YYYY-MM-DD-tags.txt`: Instagram handles to tag on the image, the
   ones the caption doesn't mention first.
 - `tonight-YYYY-MM-DD-fb-tag-by-hand.txt`: up to 5 venues to tag by hand on
   Facebook (`social.fb_verified`), the picks' venues first, with page URLs.
 - `tonight-YYYY-MM-DD-rockford-group.txt`: the post for the Facebook group
   "What's Happening in Rockford IL?" (posted from a personal profile). Same
-  lineup as `-fb-comment.txt`, one line per event with day/date, time,
+  lineup as the Facebook post plus morning shows, one line per event with day/date, time,
   act, venue, street address and town (state too when not Illinois), then
   "Full list: 815live.com". The group declines posts without typed
   locations; venues with no `address` are listed in the terminal.

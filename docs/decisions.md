@@ -2444,7 +2444,7 @@ Fifteen files (Thu Dec 17 2026; weekdays checked against dates).
   both sides, so the feed post is now exactly one 1080x1350 JPG,
   `social/tonight-DATE.jpg`: "Going out tonight?", 5 acts, and a yellow bar
   pointing to the site. The site still lists everything, and so do the Stories,
-  the Reel, the group post and the new `-fb-comment.txt`. The numbered feed pages
+  the Reel, the group post and the post text. The numbered feed pages
   (`-1.png`, `-2.png`) are gone. (A 3-act version was drafted and replaced the
   same day, before anything went live.)
 - **Pick order** (`scripts/social/picks.mjs`): 1 Hard Rock Casino, 2 any VFW
@@ -2465,10 +2465,16 @@ Fifteen files (Thu Dec 17 2026; weekdays checked against dates).
   posts. The night's first pick with an event name opens it, then the other four,
   then "ALSO TONIGHT" with everything else (shows starting before noon left out).
   Instagram stops at 20 handles and 2,200 characters ("+ N more on our site").
-  Facts come only from the listing and the venue's record ("downtown"). "Good
-  music, good cause" appears only when the event's name says it's a fundraiser or
-  similar. The bar on the image is fixed wording.
-- **No web address in the Facebook post or comment:** "the address is on the
+  Facts come only from the listing and the venue's record ("downtown"). The
+  user's sign-off, jokes and lines like "Good music, good cause" stay out of the
+  automatic text; they're added by hand. The last line is one of 14 short
+  questions in turn (none repeats within 10 days), never asking for a like,
+  share, comment or tag.
+- **The yellow bar** says "See tonight's full lineup" only when there are more
+  shows tonight than the poster lists (morning shows don't count), else "See the
+  full week". Its second line names only kinds listed from tonight through the
+  next 7 days.
+- **No web address in the Facebook post:** "the address is on the
   poster". Instagram says the link is in the bio.
 - **The Reel is unchanged.** It was built from the numbered feed pages, so those
   pages are still drawn, as working files in `social/reel-frames/`.

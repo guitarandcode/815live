@@ -68,8 +68,8 @@ area. Astro static site; data is one JSON file per record in `data/`
   slot, each with its own page.)
 - The daily feed post is one image with 5 picks (`npm run social:swap` changes
   them; saved in `social/picks/`, which scheduled runs never overwrite). Don't
-  edit or delete those files. The full lineup is in the Stories, the Reel and
-  the first-comment text.
+  edit or delete those files. The full lineup is in the post text, the
+  Stories and the Reel.
 - Before pushing: `npm test` and `npm run build` must pass. The daily bot
   also pushes, so `git pull --rebase` if a push is rejected.
 
