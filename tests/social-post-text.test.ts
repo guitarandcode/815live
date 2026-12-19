@@ -119,3 +119,8 @@ test('post text: a doors time is never given as the start time', () => {
   const fb = postText({ ...opts, others: [act] }).fb.join('\n');
   assert.match(fb, /• The Righteous Brothers at Hard Rock Live, doors 7 PM\n/);
 });
+
+test('post text: several sets with every end known give their hours', () => {
+  const e = row('Carson Hall', 'Hard Rock', { startTime: '18:00', times: ['18:00', '21:00'], slots: [{ startTime: '18:00', endTime: '20:00' }, { startTime: '21:00', endTime: '23:00' }] });
+  assert.match(postText({ ...opts, others: [e] }).fb.join('\n'), /• Carson Hall at Hard Rock, 6 to 8 PM and 9 to 11 PM\n/);
+});

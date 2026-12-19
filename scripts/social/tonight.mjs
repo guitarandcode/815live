@@ -50,7 +50,7 @@ import { CATEGORIES, CATEGORY_LABEL, isMusic } from '../../src/lib/categories.ts
 import { titleBesideNames } from '../../src/lib/names.ts';
 import { buildNow, nightOf } from '../../src/lib/shows.ts';
 import { addDays, chicagoDate } from '../../src/lib/time.ts';
-import { FEED, feedImage, posterTime, posterVenue } from './feed-image.mjs';
+import { FEED, SIDES, feedImage, posterTime, posterVenue } from './feed-image.mjs';
 import { groupPost } from './group-post.mjs';
 import { mergeSlots } from './lineup.mjs';
 import { DENSITY, FORMATS, bodyRoom, firstAfterLabels, headerH, itemH, pageEl, shortDay, sumH, timeText } from './flyer.mjs';
@@ -167,7 +167,8 @@ const FRAMES = join(OUT, 'reel-frames');
 const PAGES = {
   // The Reel's pages (reel.mjs), kept apart from the files to post.
   reel: { ...FORMATS.feed, file: (n) => join(FRAMES, `${date}${n}.png`) },
-  story: { ...FORMATS.story, file: (n) => join(OUT, `tonight-${date}-story${n}.png`) },
+  // Facebook trims the sides of shared images, so text keeps the daily post's margins.
+  story: { ...FORMATS.story, inner: SIDES.width, file: (n) => join(OUT, `tonight-${date}-story${n}.png`) },
 };
 const sectionItems = (list, { withDay = false } = {}) => {
   const items = [];
@@ -202,13 +203,13 @@ async function fitOthers(room, d) {
 // Busy and average nights: everything on one image if it fits, at normal size
 // and then tight; then music on one tight image with other events in the room
 // left; then music split over images (tight), other events on the last one.
-async function planNight(room) {
+async function planNight(room, inner) {
   const music = sectionItems(imgEvents);
-  for (const d of [DENSITY.normal, DENSITY.tight]) {
+  for (const d of [{ ...DENSITY.normal, inner }, { ...DENSITY.tight, inner }]) {
     const all = [...music, ...sectionItems(imgOthers)];
     if ((await sumH(all, d)) <= room) return { d, pages: [all] };
   }
-  const d = DENSITY.tight;
+  const d = { ...DENSITY.tight, inner };
   const musicH = await sumH(music, d);
   if (musicH <= room) return { d, pages: [[...music, ...(await fitOthers(room - musicH, d)).items]] };
 
@@ -290,7 +291,19 @@ if (quiet) {
   ]);
 }
 
-// ---------- the feed post's 3 picks (picks.mjs) ----------
+// The quiet list was chosen on the Reel's wider page. On a narrower one, names
+// wrap more: go tight first, then drop coming-up rows from the end.
+async function planQuiet(room, inner) {
+  const normal = { ...DENSITY.normal, inner };
+  if ((await sumH(quietItems, normal)) <= room) return { d: normal, pages: [quietItems] };
+  const d = { ...DENSITY.tight, inner };
+  const items = [...quietItems];
+  while (items.length > 1 && items.at(-1).withDay && (await sumH(items, d)) > room) items.pop();
+  if (items.at(-1)?.label) items.pop();
+  return { d, pages: [items] };
+}
+
+// ---------- the feed post's 5 picks (picks.mjs) ----------
 const on = (e) => e.status !== 'postponed'; // cancelled ones are already out
 const tonightRows = mergeSlots(all.filter(on), nightOf);
 const weekRows = mergeSlots(
@@ -353,9 +366,9 @@ for (const f of readdirSync(FRAMES)) {
 }
 for (const [name, f] of Object.entries(PAGES)) {
   const title = quiet ? qTitle : `${heading} in the 815`;
-  const hdr = await headerH(title, dateLine);
+  const hdr = await headerH(title, dateLine, f.inner);
   const room = bodyRoom(f, hdr);
-  const plan = quiet ? { d: DENSITY.normal, pages: [quietItems] } : await planNight(room);
+  const plan = quiet ? await planQuiet(room, f.inner) : await planNight(room, f.inner);
   for (const [i, items] of plan.pages.entries()) {
     // Checked after packing too: nothing may run off the image.
     const used = await sumH(items, plan.d);
@@ -378,7 +391,7 @@ const feed = await feedImage({
   acts: shown.map((e) => ({
     name: e.act,
     day: e.upcoming,
-    when: posterTime(e.times, e.startIsDoors),
+    when: posterTime(e),
     venue: posterVenue(e.venueName),
     event: [e.eventTitle, e.town].filter(Boolean).join(', '),
     extra: e.eventTitle && e.downtown ? 'downtown' : undefined,
@@ -393,7 +406,7 @@ console.log(`Yellow bar: ${bar.filter(Boolean).join(' / ')}`);
 // tonight-DATE-instagram.txt is the Instagram caption (verified venues as
 // @handle) and -fb.txt the Facebook caption (plain venue names, never IG
 // handles; pasted @mentions don't link there). Their wording is post-text.mjs.
-// No web address in the Facebook texts (user, 2026-12-19).  Anything meant for the poster goes elsewhere:
+// No web address in the Facebook texts (user, 2026-12-19). Anything meant for the poster goes elsewhere:
 // -notes.txt (the picks, how to swap, artist Facebook Pages to tag; also
 // printed here), -tags.txt the Instagram handles to tag on the image, and
 // -fb-tag-by-hand.txt the top FB_TOP venues to tag by hand on Facebook (name

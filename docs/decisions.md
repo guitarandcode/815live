@@ -2509,6 +2509,13 @@ Fifteen files (Thu Dec 17 2026; weekdays checked against dates).
   night; their karaoke and open mics don't count (a VFW's do). One spot per
   venue, even on a short night. With several acts at one venue, the one with two
   sets is picked and the others are alternates.
+- **Centred, with 130 px sides** (user, same day). Facebook trims about 98 px off
+  each side of a 1080x1350 image shared to a group. Everything is centred and
+  text and lines stay between x=130 and 950, on the Stories too; a test fails on
+  any ink outside. The Reel's pages and the New Year's Eve images keep 64 px.
+- **An act with several sets shows its hours** when every end time is listed
+  ("6-8 + 9-11 PM"; "6 to 8 PM and 9 to 11 PM" in the posts), as in the user's
+  sample. One set shows just its start.
 - **Saved picks** live in `social/picks/DATE.json`. Later runs keep them, and
   `npm run social:swap 2 6` changes one. Untouched suggestions are saved too,
   from the day's first run, so the 5 PM run doesn't change a posted image. A pick

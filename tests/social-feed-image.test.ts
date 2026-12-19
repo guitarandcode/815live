@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import sharp from 'sharp';
 import { feedImage, keepBands, posterTime, posterVenue } from '../scripts/social/feed-image.mjs';
-import { jpg } from '../scripts/social/lib.mjs';
+import { png } from '../scripts/social/lib.mjs';
+import { outsideSides } from './helpers/margins.ts';
 
 const CROP = [135, 1215]; // the centre 1080x1080 of 1080x1350
 const act = (name: string, venue = "Mary's Place", o = {}) => ({ name, when: '8 PM', venue, ...o });
@@ -10,6 +10,7 @@ const base = {
   headline: ['Going out', 'tonight?'], dateText: 'Wednesday, December 23',
   bar: ["See tonight's full lineup at 815live.com", 'Plus karaoke, comedy, bingo + DJ nights all week'],
 };
+const sets = (...s: string[][]) => ({ startTime: s[0][0], times: s.map(([t]) => t), slots: s.map(([startTime, endTime]) => ({ startTime, endTime })) });
 const LONG = 'Gilded Cages + McKenna Faith Winters + Jackson Strong + EJ Kane + Stereotype + Austin Karr & The Rock River Revival Band';
 
 function inCropAndApart({ boxes }: Awaited<ReturnType<typeof feedImage>>) {
@@ -18,28 +19,31 @@ function inCropAndApart({ boxes }: Awaited<ReturnType<typeof feedImage>>) {
   for (let i = 1; i < stack.length; i++) assert.ok(stack[i].top >= stack[i - 1].bottom, `${i}: ${JSON.stringify(stack)}`);
 }
 
-/** Outside the 64 px margins, the acts' part of the image must be empty paper. */
+/** Facebook trims about 98 px off each side in groups: only the paper, bar and skyline may reach past x=130-950. */
 async function marginsClean(img: Awaited<ReturnType<typeof feedImage>>) {
-  const { data, info } = await sharp(await jpg(img.element, 1080, 1350)).raw().toBuffer({ resolveWithObject: true });
-  for (let y = img.boxes.acts[0].top; y < img.boxes.bar.top - 4; y++)
-    for (const x of [20, 40, 54, 1026, 1045, 1065]) {
-      const i = (y * info.width + x) * info.channels;
-      const d = Math.abs(data[i] - 0xe4) + Math.abs(data[i + 1] - 0xe2) + Math.abs(data[i + 2] - 0xdd);
-      assert.ok(d < 30, `ink at ${x},${y}`);
-    }
+  assert.deepEqual(await outsideSides(await png(img.element, 1080, 1350), { skyline: img.boxes.skyline.top, strip: 1350 - 84 }), []);
 }
 
-test('feed image: five acts at 62 px over 36 px; a long bill shrinks onto one line; all inside a square crop', async () => {
+test('feed image: the margin check itself catches text past x=130 or 950', async () => {
+  const text = (left: number) => ({ type: 'div', props: { style: { display: 'flex', width: 1080, height: 1350, background: '#e4e2dd' }, children: { type: 'div', props: { style: { position: 'absolute', top: 400, left, fontFamily: 'Anton', fontSize: 40 }, children: 'HI' } } } });
+  const at = async (left: number) => (await outsideSides(await png(text(left), 1080, 1350), { skyline: 1350, strip: 1350 })).length;
+  assert.equal(await at(140), 0);
+  assert.ok((await at(120)) > 0);
+  assert.ok((await at(930)) > 0);
+});
+
+test('feed image: five acts; a bill too long for one 40 px line wraps to two; all inside a square crop', async () => {
   const img = await feedImage({
     ...base,
     acts: [
-      act('Carson Hall', 'Hard Rock Casino', { when: '6 + 9 PM' }), act('The Shifty Boys Unplugged', 'Loves Park VFW', { event: 'Christmas Celebration' }),
+      act('Carson Hall', 'Hard Rock Casino', { when: '6-8 + 9-11 PM' }), act('The Shifty Boys Unplugged', 'Loves Park VFW', { event: 'Holiday Celebration & Fundraiser' }),
       act('Rock N Roll Institute', 'The Music Box', { event: 'Songwriter Evening, downtown' }), act('Prairie Smoke + Dowse'),
       act('Acoustic Millennium Band + Osiris + Gravel Creek Band', "Whiskey's Roadhouse", { event: 'Christmas Onesie Party' }),
     ],
   });
-  assert.deepEqual(img.boxes.acts.map((a) => a.nameSize), [62, 62, 62, 62, 43]);
-  assert.ok(img.boxes.acts.every((a) => a.subSize === 36 && a.lines === 1));
+  assert.deepEqual(img.boxes.acts.map((a) => a.lines), [1, 1, 1, 1, 2]);
+  assert.ok(img.boxes.acts.slice(0, 4).every((a) => a.nameSize >= 60), JSON.stringify(img.boxes.acts));
+  assert.ok(img.boxes.acts[4].nameSize >= 40);
   inCropAndApart(img);
   await marginsClean(img);
 });
@@ -48,7 +52,7 @@ test('feed image: a name that would drop below 40 px wraps to two lines', async 
   const img = await feedImage({ ...base, acts: [act('A'), act('B'), act('C'), act('D'), act('Ten Minutes Til + x.ORACLES.x + Fuzzy Kitty + The Whammos! + Polly Wants Nirvana + Over the Limit')] });
   const last = img.boxes.acts[4];
   assert.equal(last.lines, 2);
-  assert.ok(last.nameSize >= 40, String(last.nameSize));
+  assert.ok(last.nameSize >= 36, String(last.nameSize)); // six bands: two full lines
   inCropAndApart(img);
 });
 
@@ -66,15 +70,26 @@ test('feed image: five very long names and venues still fit, uncut and apart', a
   await marginsClean(img);
 });
 
+test('feed image: the longest weekday headline and bar stay inside the margins', async () => {
+  const img = await feedImage({ ...base, headline: ['Going out', 'Wednesday?'], bar: ["See Wednesday's full lineup at 815live.com", 'Plus karaoke, DJ nights, trivia + open mics all week'], acts: [act('A')] });
+  inCropAndApart(img);
+  await marginsClean(img);
+});
+
 test('feed image: one act works too, and so does a one-line bar', async () => {
   inCropAndApart(await feedImage({ ...base, acts: [act('A')], bar: ['See the full week at 815live.com', ''] }));
   inCropAndApart(await feedImage({ ...base, acts: [act('A')] }));
 });
 
 test('poster wording: times, venues, and bands kept whole', () => {
-  assert.equal(posterTime(['18:00', '21:00']), '6 + 9 PM');
-  assert.equal(posterTime(['18:30', '20:00', '21:00']), '6:30 + 8 + 9 PM');
-  assert.equal(posterTime(['18:00']), '6 PM');
+  assert.equal(posterTime(sets(['18:00'], ['21:00'])), '6 + 9 PM');
+  assert.equal(posterTime(sets(['18:30'], ['20:00'], ['21:00'])), '6:30 + 8 + 9 PM');
+  assert.equal(posterTime(sets(['18:00'])), '6 PM');
+  // Several sets with every end known show the hours; one set shows its start.
+  assert.equal(posterTime(sets(['18:00', '20:00'], ['21:00', '23:00'])), '6-8 + 9-11 PM');
+  assert.equal(posterTime(sets(['18:00', '20:00'], ['21:00', '00:00'])), '6-8 PM + 9 PM-midnight');
+  assert.equal(posterTime(sets(['18:00', '20:00'], ['21:00'])), '6 + 9 PM');
+  assert.equal(posterTime(sets(['18:00', '20:30'])), '6 PM');
   assert.equal(posterVenue('Hard Rock Casino Rockford'), 'Hard Rock Casino');
   assert.equal(posterVenue('Loves Park VFW Post 9759'), 'Loves Park VFW');
   assert.equal(posterVenue("Mary's Place"), "Mary's Place");
@@ -90,6 +105,5 @@ test('feed image: "downtown" is added only when the line still fits at full size
 });
 
 test('feed image: a doors time says so', () => {
-  assert.equal(posterTime(['19:00'], true), 'Doors 7 PM');
-  assert.equal(posterTime(['18:00', '21:00'], true), '6 + 9 PM');
+  assert.equal(posterTime({ ...sets(['19:00']), startIsDoors: true }), 'Doors 7 PM');
 });

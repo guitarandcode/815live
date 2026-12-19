@@ -18,13 +18,24 @@ const NO_THE = /^(the|a|an|\S+['’]s?)\s/i;
 
 const list = (a) => (a.length < 3 ? a.join(' and ') : `${a.slice(0, -1).join(', ')}, and ${a.at(-1)}`);
 
+// "6 to 8 PM", "9 PM to midnight".
+const span = (start, end) => (end === '00:00' ? `${groupTime([start])} to midnight` : groupTime([start, end]).replace(' and ', ' to '));
+/** Each set's hours, when an act plays several and every end time is known; else null. */
+export function setHours(e) {
+  const sets = (e.slots ?? []).filter((s, i, all) => all.findIndex((x) => x.startTime === s.startTime) === i);
+  return sets.length > 1 && sets.every((s) => s.endTime) ? sets.map((s) => span(s.startTime, s.endTime)) : null;
+}
+
 // "6 and 9 PM"; for a single set with a known end, "6 to 9 PM" or "9 PM to midnight".
 // A doors time says so (startIsDoors).
-const times = (e) => `${e.startIsDoors && !(e.times?.length > 1) ? 'doors ' : ''}${groupTime(e.times ?? [e.startTime])}`;
+const times = (e) => {
+  const sets = setHours(e);
+  return sets ? list(sets) : startTimes(e);
+};
+const startTimes = (e) => `${e.startIsDoors && !(e.times?.length > 1) ? 'doors ' : ''}${groupTime(e.times ?? [e.startTime])}`;
 function hours(e) {
   if (!e.endTime || e.startIsDoors || e.times?.length > 1) return times(e);
-  if (e.endTime === '00:00') return `${times(e)} to midnight`;
-  return groupTime([e.startTime, e.endTime]).replace(' and ', ' to ');
+  return span(e.startTime, e.endTime);
 }
 
 // "The Shifty Boys Unplugged are", "The Synergy Band is", "Carson Hall is".

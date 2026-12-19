@@ -97,20 +97,21 @@ export function tape(text, size, style = {}) {
 /**
  * The daily lineup's header, `width` px wide: wordmark (and "1 of 2"), the
  * title in Anton with the `pink` words in pink, the date on a strip of tape.
+ * `center` centres all three (the daily post).
  */
-export function lineupHeader(width, title, dateText, { badge = null, titleGap = 20, titleSize = 88, pink = ['815'] } = {}) {
+export function lineupHeader(width, title, dateText, { badge = null, titleGap = 20, titleSize = 88, pink = ['815'], center = false, tapeLeft = -4 } = {}) {
   const words = title.split(' ');
   return h(
     'div',
     { width, flexDirection: 'column', flexShrink: 0 },
-    h('div', { justifyContent: 'space-between', alignItems: 'center' },
+    h('div', { justifyContent: center ? 'center' : 'space-between', alignItems: 'center' },
       wordmark(58),
       badge ? h('div', { background: C.ink, color: C.yellow, fontFamily: 'Anton', fontSize: 36, lineHeight: 1, padding: '10px 16px 8px', textTransform: 'uppercase' }, badge) : null,
     ),
-    h('div', { flexWrap: 'wrap', marginTop: titleGap, fontFamily: 'Anton', fontSize: titleSize, lineHeight: 0.95, textTransform: 'uppercase' },
+    h('div', { flexWrap: 'wrap', justifyContent: center ? 'center' : 'flex-start', marginTop: titleGap, fontFamily: 'Anton', fontSize: titleSize, lineHeight: 0.95, textTransform: 'uppercase' },
       words.map((w, n) => h('div', { color: pink.includes(w) ? C.accent : C.ink, marginRight: n < words.length - 1 ? 20 : 0 }, w)),
     ),
-    tape(dateText, 42, { marginTop: 18, marginLeft: -4 }),
+    tape(dateText, 42, { marginTop: 18, ...(center ? { alignSelf: 'center' } : { marginLeft: tapeLeft }) }),
   );
 }
 
@@ -150,10 +151,11 @@ export const FOOTER_H = SKY_H + STRIP_H;
 /**
  * The footer of the daily lineup and the intro: a 6 px rule, the skyline,
  * then an ink strip with 815LIVE.COM and `note` over shows@815live.com, inside
- * 64 px margins. `safeBottom` (Stories) continues the black under the app's UI.
+ * 64 px margins (or `inner` px wide). `line: true` has one centred line instead,
+ * the note and the address (the daily post). `safeBottom` (Stories) continues the black under the app's UI.
  * `sky: false` leaves the skyline out (rule and strip only, STRIP_H + 6 tall).
  */
-export function footer(width, { safeBottom = 0, note, sky = true }) {
+export function footer(width, { safeBottom = 0, note, sky = true, inner = width - 128, line = false }) {
   return h(
     'div',
     { width, flexDirection: 'column', flexShrink: 0 },
@@ -161,7 +163,7 @@ export function footer(width, { safeBottom = 0, note, sky = true }) {
     sky && skyline(width, SKY_H - 6),
     // Padding would widen a box in satori, so the strip centres an inner row instead.
     h('div', { width, height: STRIP_H, background: C.ink, alignItems: 'center', justifyContent: 'center' },
-      h('div', { width: width - 128, alignItems: 'center', justifyContent: 'space-between' },
+      line ? h('div', { fontFamily: 'Atkinson', fontWeight: 700, fontSize: 32, lineHeight: 1, color: C.bg }, `${note} shows@815live.com`) : h('div', { width: inner, alignItems: 'center', justifyContent: 'space-between' },
         h('div', { fontFamily: 'Anton', fontSize: 54, lineHeight: 1, color: C.yellow, textTransform: 'uppercase' }, '815live.com'),
         h('div', { flexDirection: 'column', alignItems: 'flex-end', fontFamily: 'Atkinson', color: C.bg, fontSize: 22, lineHeight: 1.25 },
           h('div', {}, note),
@@ -186,16 +188,16 @@ export async function textWidth(text, style) {
   return new Resvg(svg).getBBox()?.width ?? 0;
 }
 
-const toPng = async (element, width, height) =>
+export const png = async (element, width, height) =>
   new Resvg(await satori(element, { width, height, fonts: FONTS }), { fitTo: { mode: 'width', value: width } }).render().asPng();
 
 /** The element as a JPG (no transparency). Full colour detail, so pink and yellow type stays sharp. */
 export const jpg = async (element, width, height) =>
-  sharp(await toPng(element, width, height)).flatten({ background: C.bg }).jpeg({ quality: 93, chromaSubsampling: '4:4:4' }).toBuffer();
+  sharp(await png(element, width, height)).flatten({ background: C.bg }).jpeg({ quality: 93, chromaSubsampling: '4:4:4' }).toBuffer();
 
 /** Renders to `outPath`: a .jpg or a .png, by its extension. */
 export async function render(element, width, height, outPath) {
-  const image = await (outPath.endsWith('.jpg') ? jpg : toPng)(element, width, height);
+  const image = await (outPath.endsWith('.jpg') ? jpg : png)(element, width, height);
   mkdirSync(dirname(outPath), { recursive: true });
   writeFileSync(outPath, image);
   console.log(`wrote ${outPath}`);

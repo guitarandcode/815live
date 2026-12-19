@@ -7,6 +7,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
+import { outsideSides } from './helpers/margins.ts';
 
 const D = '2026-12-19';
 type Show = { act?: string; title?: string; category?: string; date?: string; startTime?: string; status?: string; acts?: string[] };
@@ -201,4 +202,20 @@ test('tonight: the bar counts what is left tonight, and names kinds from the nex
   // A coffee-shop set this morning isn't "more tonight".
   assert.equal(bar([...acts(5), { title: 'Live Music', startTime: '08:00' }]), 'See the full week at 815live.com');
   assert.equal(bar([...acts(5), { ...bingo, status: 'cancelled' }]), 'See the full week at 815live.com');
+});
+
+test('tonight: Stories keep text inside x=130-950, busy or quiet, with long names', async () => {
+  const long = 'The Extraordinarily Long Winded Acoustic Orchestra of Northern Illinois';
+  for (const shows of [
+    Array.from({ length: 22 }, (_, i) => ({ act: `${long} ${i}` })),
+    [{ act: 'Solo' }, ...Array.from({ length: 12 }, (_, i) => ({ act: `${long} ${i}`, date: '2026-12-23' }))],
+  ]) {
+    const s = site(shows);
+    const r = s.run();
+    assert.equal(r.status, 0, r.text);
+    const stories = readdirSync(s.out).filter((f) => f.includes('-story'));
+    assert.ok(stories.length);
+    for (const f of stories) assert.deepEqual(await outsideSides(join(s.out, f), { skyline: 1920 - 250 - 300, strip: 1920 - 250 - 84 }), [], f);
+    s.done();
+  }
 });

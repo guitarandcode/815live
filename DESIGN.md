@@ -145,13 +145,17 @@ this palette (`C`), the fonts, `ticket()`, `wordmark()`, `tape()` and
 
 Daily post (`scripts/social/feed-image.mjs`): always one image. The headline,
 the shows and the bar stay inside the centre 1080×1080 (y 135–1215), so a square
-crop keeps them.
+crop keeps them. Facebook also trims about 98 px off each side in groups, so
+everything is centred and all text and lines stay between x=130 and 950; only the
+paper, the bar and the skyline run full width. The Stories keep the same side
+margins (left-aligned).
 
 | Part | Font | Size |
 | --- | --- | --- |
-| Wordmark, date tape, footer | as the daily lineup | |
+| Wordmark, date tape | as the daily lineup, centred | |
+| Footer strip: "Playing soon? Send it in: shows@815live.com" | Atkinson 700, one centred line | 32 px |
 | Headline "Going out tonight?", "tonight?" in pink | Anton | 94 px |
-| Act(s), up to 5 of them | Anton, uppercase | 62 px; shrinks to fit one line down to 40, then wraps to two lines (as large as they fit). On a shared bill each band's name stays on one line |
+| Act(s), up to 5 of them | Anton, uppercase | 62 px; shrinks to fit one line down to 40, then wraps to two balanced lines (up to 48 px). On a shared bill each band's name stays on one line |
 | Time (pink) and venue (ink) | Atkinson 700 | 36 px, down to 26 for a long line |
 | Event name, then town or "downtown" | Atkinson 400, muted, beside the venue | 32 px |
 | Upcoming show's day ("Wed, Dec 23") | Anton on yellow, before the time | 29 px |
