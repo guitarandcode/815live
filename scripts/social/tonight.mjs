@@ -16,7 +16,7 @@
 // itself, or until you swap one.
 //
 // Text: the Instagram caption -instagram.txt and the Facebook caption -fb.txt
-// (post-text.mjs: the 5 picks, in the user's own style), the full lineup as the first Facebook comment
+// (post-text.mjs: the 5 picks, then the rest of the night, in the user's style), the full lineup as the first Facebook comment
 // -fb-comment.txt, the image-tag list -tags.txt, the Facebook venues to tag by
 // hand -fb-tag-by-hand.txt and the Facebook group post -rockford-group.txt
 // (group-post.mjs), then a report of venues missing social handles or addresses.
@@ -512,17 +512,11 @@ const appearances = [
 ];
 const plan = planTags(appearances, venues);
 
-// The post: the 5 picks. "All week" only names kinds listed in the next 7 days.
-const weekDates = Array.from({ length: WEEK_DAYS + 1 }, (_, i) => addDays(date, i));
-const kinds = [...new Set([
-  ...allShows.filter((s) => on(s) && weekDates.includes(nightOf(s))),
-  ...weekDates.flatMap(rulesOn),
-].map((s) => s.category ?? 'live-music'))];
+// The post: the 5 picks, then the rest of the night in the same order as the comment.
 const { fb: fbLines, instagram: igLines } = postText({
   picks: shown,
   day: isToday ? 'tonight' : `on ${longDate}`,
-  more: tonightRows.length - picked.picks.filter((e) => !isUpcoming(e)).length,
-  kinds,
+  others: SECTIONS.flatMap(([cat]) => tonightRows.filter((e) => e.category === cat)).filter((e) => !picked.picks.includes(e)),
 });
 // Facebook: "at", never "@" (every @ fires FB's Page search; user rule 2026-11-07).
 const line = (e) => `• ${isUpcoming(e) ? `${shortDay(e.date)}: ` : ''}${e.act} at ${e.venueName}${e.town ? ` (${e.town})` : ''}, ${groupTime(e.times)}`;

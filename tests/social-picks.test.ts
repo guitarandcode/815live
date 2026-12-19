@@ -56,7 +56,7 @@ test('picks: one spot per venue, the act with two sets first', () => {
   ];
   const r = resolve(null, rows);
   assert.equal(r.picks[0].act, 'Carson');
-  assert.equal(new Set(r.picks.map((p) => p.venue)).size, 5);
+  assert.equal(new Set(r.picks.map((p: { venue: string }) => p.venue)).size, 5);
   assert.deepEqual(acts(r.alternates).slice(0, 2).sort(), ['One set', 'Third']);
 });
 

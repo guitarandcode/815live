@@ -54,12 +54,13 @@ test('tonight: 20+ acts make one JPG, short captions and a full-lineup comment; 
 
   const fb = s.read('-fb.txt');
   assert.match(top(fb), /^Band \wx is playing Venue \d+ tonight, 8 PM\.$/);
-  assert.equal(fb.split('\n').filter((l) => l.startsWith('• ')).length, 4);
-  assert.match(fb, /the address is on the poster/);
+  // The opener, 4 more picks and the other 20: everything once.
+  assert.equal(fb.split('\n').filter((l) => l.startsWith('• ')).length, 24);
+  assert.match(fb, /The address is on the poster\./);
   assert.doesNotMatch(fb, /@|\u2014|https?:|\.com/);
   const ig = s.read('-instagram.txt');
   assert.match(top(ig), /^Band \wx is playing @venue\d+ tonight/);
-  assert.match(ig, /link in our bio/);
+  assert.match(ig, /link in bio/);
   assert.doesNotMatch(ig, /\.com/);
   const comment = s.read('-fb-comment.txt');
   assert.equal(comment.split('\n').filter((l) => l.startsWith('• ')).length, 25);
@@ -80,9 +81,9 @@ for (const n of [1, 2, 3, 5]) {
     await oneImage(s.out);
     const fb = s.read('-fb.txt');
     assert.match(top(fb), /^Band/);
-    assert.equal(new Set(fb.match(/Band \wx/g)).size, n);
-    assert.equal(/Comedy Night at/.test(fb), n < 5);
-    assert.equal(/Karaoke at/.test(fb), n < 4);
+    assert.equal(fb.match(/Band \wx/g)!.length, n);
+    assert.equal(/ALSO TONIGHT[^]*Comedy Night at/.test(fb), n === 5);
+    assert.ok(/Karaoke at/.test(fb)); // a pick, or under ALSO TONIGHT
     assert.equal(/Mon, Dec 21: Later at/.test(fb), n < 3);
     s.done();
   });
@@ -94,19 +95,18 @@ test('tonight: no music fills with events, then upcoming shows under their day',
   await oneImage(s.out);
   const fb = s.read('-fb.txt');
   assert.match(top(fb), /^Bingo is tonight at Venue 0, 8 PM\./);
-  assert.match(fb, /Coming up:\n• Mon, Dec 21: Later at Venue 1, 8 PM/);
+  assert.match(fb, /COMING UP\n• Mon, Dec 21: Later at Venue 1, 8 PM/);
   assert.doesNotMatch(fb, /no live music/i);
   s.done();
 });
 
-test('tonight: weekly nights (no artists field) can fill, and kinds a week out count as "all week"', () => {
-  const s = site([{ title: 'Stand-Up', category: 'comedy', date: '2026-12-26' }]);
+test('tonight: weekly nights (no artists field) can fill', () => {
+  const s = site([{ act: 'Later', date: '2026-12-21' }]);
   s.put('recurring/trivia', { venue: 'venue-0', category: 'trivia', title: 'Name That Tune', weekday: 'saturday', startTime: '19:00' });
   const r = s.run();
   assert.equal(r.status, 0, r.text);
   const fb = s.read('-fb.txt');
   assert.match(top(fb), /^Name That Tune is tonight at Venue 0, 7 PM\./);
-  assert.match(fb, /plus comedy all week/);
   s.done();
 });
 
@@ -148,7 +148,7 @@ test('tonight: a swap is saved, survives later runs and new shows, and a cancell
   const r = s.run();
   assert.match(r.text, new RegExp(`PICK REPLACED: ${listed[6]} at Venue \\d is cancelled\\. Spot 1 is now `));
   const fb = s.read('-fb.txt');
-  assert.ok(!fb.includes(listed[6]) && [1, 2, 3, 4].every((i) => fb.includes(listed[i])));
+  assert.ok(!fb.includes(listed[6]) && [1, 2, 3, 4].every((i) => fb.split('ALSO TONIGHT')[0].includes(listed[i])));
   assert.match(s.read('-notes.txt'), /^PICK REPLACED/);
 
   const bad = s.run('--swap', '1', 'zzz');
@@ -162,12 +162,14 @@ test('tonight: an always-list venue missing from your own picks is pointed out, 
   const s = site(acts(8));
   s.run();
   s.run('--swap', '1', '7');
-  const before = s.read('-fb.txt');
+  const picksPart = () => s.read('-fb.txt').split('ALSO TONIGHT')[0];
+  const before = picksPart();
   s.put('venues/the-music-box', { name: 'The Music Box', city: 'Rockford', state: 'IL' });
   s.put('artists/late', { name: 'Late Add' });
   s.put('shows/late', { date: D, startTime: '19:00', venue: 'the-music-box', category: 'live-music', artists: ['late'] });
   assert.match(s.run().text, /NOT ON THE IMAGE: Late Add at The Music Box.*social:swap 5 "Late Add"/);
-  assert.equal(s.read('-fb.txt'), before);
+  assert.equal(picksPart(), before);
+  assert.match(s.read('-fb.txt'), /ALSO TONIGHT[^]*Late Add at The Music Box/);
   s.done();
 });
 

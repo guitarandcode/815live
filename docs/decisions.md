@@ -2462,11 +2462,12 @@ Fifteen files (Thu Dec 17 2026; weekdays checked against dates).
   reported ("PICK REPLACED"). An always-listed venue added after the picks were
   saved isn't forced in; the run prints "NOT ON THE IMAGE" and how to add it.
 - **Post text** (`scripts/social/post-text.mjs`) follows the user's own Dec 19
-  posts. The night's first pick with an event name opens it, then the other four.
+  posts. The night's first pick with an event name opens it, then the other four,
+  then "ALSO TONIGHT" with everything else (shows starting before noon left out).
+  Instagram stops at 20 handles and 2,200 characters ("+ N more on our site").
   Facts come only from the listing and the venue's record ("downtown"). "Good
   music, good cause" appears only when the event's name says it's a fundraiser or
-  similar, and "all week" names only kinds listed in the next 7 days. The bar on
-  the image is fixed wording.
+  similar. The bar on the image is fixed wording.
 - **No web address in the Facebook post or comment:** "the address is on the
   poster". Instagram says the link is in the bio.
 - **The Reel is unchanged.** It was built from the numbered feed pages, so those

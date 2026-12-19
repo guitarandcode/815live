@@ -281,7 +281,8 @@ pages; don't post those. Next to the images, all ready to paste:
 - `tonight-YYYY-MM-DD-instagram.txt`: the Instagram caption. Venues whose Instagram
   is verified (`social.ig_verified` in `data/venues`) appear as @handle, and
   it points to the link in the bio. Same wording as the Facebook post
-  (`scripts/social/post-text.mjs`): one show opens it, then the other picks.
+  (`scripts/social/post-text.mjs`): one show opens it, then the other picks,
+  then the rest of the night.
 - `tonight-YYYY-MM-DD-fb.txt`: the Facebook caption, with plain venue names
   (no Instagram handles) and no web address; it's on the poster.
 - `tonight-YYYY-MM-DD-fb-comment.txt`: the full lineup, to paste as the first
