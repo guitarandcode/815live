@@ -151,13 +151,14 @@ export const FOOTER_H = SKY_H + STRIP_H;
  * The footer of the daily lineup and the intro: a 6 px rule, the skyline,
  * then an ink strip with 815LIVE.COM and `note` over shows@815live.com, inside
  * 64 px margins. `safeBottom` (Stories) continues the black under the app's UI.
+ * `sky: false` leaves the skyline out (rule and strip only, STRIP_H + 6 tall).
  */
-export function footer(width, { safeBottom = 0, note }) {
+export function footer(width, { safeBottom = 0, note, sky = true }) {
   return h(
     'div',
     { width, flexDirection: 'column', flexShrink: 0 },
     h('div', { width, height: 6, background: C.ink }),
-    skyline(width, SKY_H - 6),
+    sky && skyline(width, SKY_H - 6),
     // Padding would widen a box in satori, so the strip centres an inner row instead.
     h('div', { width, height: STRIP_H, background: C.ink, alignItems: 'center', justifyContent: 'center' },
       h('div', { width: width - 128, alignItems: 'center', justifyContent: 'space-between' },

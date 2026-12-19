@@ -24,8 +24,8 @@ const LEADING = 1.04;
 const SUB_LEADING = 1.2;
 
 // ---------- wording ----------
-/** "6 + 9 PM", "6 PM". */
-export const posterTime = (times) => groupTime(times).replace(/, | and /g, ' + ');
+/** "6 + 9 PM", "6 PM"; "Doors 7 PM" when only the doors time is known. */
+export const posterTime = (times, doors = false) => (doors && times.length < 2 ? 'Doors ' : '') + groupTime(times).replace(/, | and /g, ' + ');
 /** "Hard Rock Casino Rockford" -> "Hard Rock Casino", "Loves Park VFW Post 9759" -> "Loves Park VFW". */
 export const posterVenue = (name) => name.replace(/ Post \d+$/, '').replace(/ Rockford$/, '');
 

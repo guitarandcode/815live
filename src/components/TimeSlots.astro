@@ -9,9 +9,11 @@ interface Props {
   times: Group<Show>['times'];
   /** Heading level for the times. */
   level: number;
+  /** Guide rows: see ShowRow. */
+  guide?: boolean;
 }
 
-const { times, level } = Astro.props;
+const { times, level, guide } = Astro.props;
 const Time = `h${level}` as 'h3';
 ---
 
@@ -22,7 +24,7 @@ const Time = `h${level}` as 'h3';
         <time datetime={chicagoIso(rows[0].show.date, start)}>{formatTime(start)}</time>
       </Time>
       <ul class="rows">
-        {rows.map((row) => <ShowRow row={row} />)}
+        {rows.map((row) => <ShowRow row={row} guide={guide} />)}
       </ul>
     </div>
   ))

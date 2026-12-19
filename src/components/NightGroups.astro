@@ -1,7 +1,7 @@
 ---
 // One night by type (src/lib/night.ts): each group opens on an ink bar.
 import type { Show } from '../lib/data.ts';
-import { groupNight } from '../lib/night.ts';
+import { groupNight, type GroupDef } from '../lib/night.ts';
 import TimeSlots from './TimeSlots.astro';
 
 interface Props {
@@ -11,10 +11,12 @@ interface Props {
   jump?: boolean;
   /** Heading level for the bars; 3 under a day heading. */
   level?: 2 | 3;
+  /** Other groups than the usual ones (the New Year's Eve guide); its rows also show every town, tickets and age limit. */
+  guide?: GroupDef[];
 }
 
-const { date, shows, jump = false, level = 2 } = Astro.props;
-const groups = groupNight(shows);
+const { date, shows, jump = false, level = 2, guide } = Astro.props;
+const groups = groupNight(shows, guide);
 const Bar = `h${level}` as 'h2';
 ---
 
@@ -26,7 +28,7 @@ const Bar = `h${level}` as 'h2';
           {g.label}{' '}<span class="n">{g.count}</span>
         </a>
       ))}
-      <a class="to-free" href="/free">Free</a>
+      {!guide && <a class="to-free" href="/free">Free</a>}
     </nav>
   )
 }
@@ -36,7 +38,7 @@ const Bar = `h${level}` as 'h2';
       <Bar class="group-bar" id={`${g.id}-${date}-h`}>
         {g.label}{' '}<span class="n">{g.count}</span>
       </Bar>
-      <TimeSlots times={g.times} level={level + 1} />
+      <TimeSlots times={g.times} level={level + 1} guide={!!guide} />
     </section>
   ))
 }

@@ -16,7 +16,7 @@
 // line per act per venue per night (lineup.mjs), with every start time.
 
 const EMOJI = /[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}️‍⃣]/gu;
-const clean = (s) => String(s).replace(EMOJI, '').replace(/\s*[—–]\s*/g, ', ').replace(/\s+/g, ' ').trim();
+export const clean = (s) => String(s).replace(EMOJI, '').replace(/\s*[—–]\s*/g, ', ').replace(/\s+/g, ' ').trim();
 
 // "Wed 12/9" for 2026-12-09.
 export function dayDate(d) {
@@ -55,7 +55,7 @@ export function groupPost(rows, venues, { tonightOnly = false, musicOnly = true 
     if (!v) throw new Error(`Unknown venue "${e.venue}"`);
     if (!v.address) missingAddress.add(e.venue);
     const where = [clean(v.name), v.address && clean(v.address), townOf(v)].filter(Boolean).join(', ');
-    lines.push(`${dayDate(e.date)}, ${groupTime(e.times ?? [e.startTime])}: ${clean(e.act)} at ${where}`);
+    lines.push(`${dayDate(e.date)}, ${e.startIsDoors && !(e.times?.length > 1) ? 'doors ' : ''}${groupTime(e.times ?? [e.startTime])}: ${clean(e.act)} at ${where}`);
   }
   lines.push('', 'Full list: 815live.com');
   return { lines, missingAddress: [...missingAddress] };

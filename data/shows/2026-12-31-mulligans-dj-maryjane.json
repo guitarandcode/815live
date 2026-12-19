@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-31",
+  "startTime": "21:00",
+  "endTime": "00:30",
+  "venue": "mulligans-pub-and-grill",
+  "category": "dj",
+  "title": "Roaring 20's NYE Party",
+  "artists": [
+    "dj-maryjane"
+  ],
+  "checked": "2026-12-18",
+  "source": {
+    "type": "manual",
+    "url": "https://allevents.in/rockford/roaring-20s-nye-party/200031208796806",
+    "kind": "venue"
+  }
+}

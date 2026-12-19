@@ -14,6 +14,7 @@
     "ingest": "node scripts/ingest/run.ts",
     "social:tonight": "node scripts/social/tonight.mjs",
     "social:swap": "node scripts/social/tonight.mjs --swap",
+    "social:nye": "node scripts/social/nye.mjs",
     "social:reel": "node scripts/social/reel.mjs",
     "social:brand": "node scripts/social/brand-images.mjs",
     "social:handles": "node scripts/social/handles.mjs",

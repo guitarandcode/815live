@@ -124,19 +124,92 @@
     ]
   },
   {
-    "id": "2026-12-31-smsf-club-audiodrive",
+    "id": "2026-12-31-rural-on-tap-nye",
+    "date": "2026-12-31",
+    "venue": "Rural On Tap, Rockford",
+    "act": "NYE Balloon Drop",
+    "missing": [
+      "start time",
+      "what the entertainment is"
+    ]
+  },
+  {
+    "id": "2026-12-31-the-glen-players-ball",
+    "date": "2026-12-31",
+    "startTime": "20:00",
+    "endTime": "02:00",
+    "venue": "The Glen, 722 7th St, Rockford",
+    "act": "815 New Years Eve Players Ball",
+    "missing": [
+      "whether there is a DJ or live act"
+    ]
+  },
+  {
+    "id": "2026-12-31-the-top-embassy-suites",
+    "date": "2026-12-31",
+    "venue": "The Top, Embassy Suites, Rockford",
+    "act": "New Year's Eve Celebration",
+    "missing": [
+      "start time",
+      "what the entertainment is",
+      "price and age limit"
+    ]
+  },
+  {
+    "id": "2026-12-31-sheilas-daiquiri-lounge-karaoke",
     "date": "2026-12-31",
     "startTime": "19:00",
-    "endTime": "22:00",
-    "venue": "SM&SF Club (town unknown)",
-    "act": "Audiodrive",
-    "category": "live-music",
+    "endTime": "23:00",
+    "venue": "Sheila's Daiquiri Lounge, Rockford",
+    "act": "Thirsty Thursday Karaoke",
+    "category": "karaoke",
     "missing": [
-      "venue town and address"
-    ],
-    "files": [
-      "waiting/2026-12_smsf-club-audiodrive-nye.jpeg",
-      "waiting/2026-12_smsf-club-audiodrive-nye-2.png"
+      "whether the weekly night is on for New Year's Eve"
+    ]
+  },
+  {
+    "id": "2026-12-31-bennys-at-nest-karaoke",
+    "date": "2026-12-31",
+    "startTime": "20:00",
+    "endTime": "00:00",
+    "venue": "Benny's @ Nest, Machesney Park",
+    "act": "Karaoke",
+    "category": "karaoke",
+    "missing": [
+      "whether the weekly night is on for New Year's Eve"
+    ]
+  },
+  {
+    "id": "2026-12-31-district-karaoke",
+    "date": "2026-12-31",
+    "startTime": "21:00",
+    "venue": "District, Rockford",
+    "act": "Karaoke",
+    "category": "karaoke",
+    "missing": [
+      "whether the weekly night is on for New Year's Eve"
+    ]
+  },
+  {
+    "id": "2026-12-31-murphys-karaoke",
+    "date": "2026-12-31",
+    "startTime": "21:00",
+    "venue": "Murphy's Pub & Grill, Rockford",
+    "act": "Karaoke",
+    "category": "karaoke",
+    "missing": [
+      "whether the weekly night is on for New Year's Eve"
+    ]
+  },
+  {
+    "id": "2026-12-31-district-hideaway",
+    "date": "2026-12-31",
+    "startTime": "21:30",
+    "venue": "District, Rockford",
+    "act": "The Hideaway with DJ Nunu",
+    "category": "dj",
+    "missing": [
+      "whether the weekly night is on for New Year's Eve"
     ]
   },
   {

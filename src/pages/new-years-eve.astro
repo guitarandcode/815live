@@ -1,0 +1,50 @@
+---
+// The New Year's Eve guide (src/lib/nye.ts). Stays up after the night with a
+// "has passed" note; the script flips the notes at 4 AM, before any rebuild.
+import Base from '../layouts/Base.astro';
+import NightGroups from '../components/NightGroups.astro';
+import { loadAll, NOW, REPORT_EMAIL } from '../lib/data.ts';
+import { itemList } from '../lib/jsonld.ts';
+import { groupNight } from '../lib/night.ts';
+import { NYE, NYE_GROUPS, nyePassed, onNye } from '../lib/nye.ts';
+import { formatDay } from '../lib/time.ts';
+
+const { shows: all } = await loadAll();
+const shows = onNye(all);
+const listed = groupNight(shows, NYE_GROUPS).flatMap((g) => g.times.flatMap((t) => t.rows.map((r) => r.show)));
+const passed = nyePassed(NOW);
+const year = NYE.slice(0, 4);
+const day = `${formatDay(NYE)}, ${year}`;
+// The last day a listing was compared with its source, frozen once the night is over.
+const checked = shows.map((s) => s.checked).sort().at(-1);
+const updated = checked && (checked > NYE ? NYE : checked);
+---
+
+<Base
+  title={`New Year's Eve ${year} in Rockford, IL: Live Music & Parties`}
+  description={`Where to go on ${day}: live bands, DJ parties and karaoke in Rockford, Loves Park, Machesney Park, Beloit and Freeport, with start times and covers.`}
+  jsonld={shows.length ? itemList(listed, Astro.site!) : undefined}
+  noindex={shows.length === 0}
+>
+  <h1>New Year's Eve <span class="nowrap">in the <span class="accent">815</span></span></h1>
+  <p class="day-heading tonight-date">{day}</p>
+  <p class="lede" data-nye="before" hidden={passed}>
+    Bands, DJs and karaoke around Rockford, Loves Park, Beloit, Freeport and the towns between. Tap a show for its details.
+  </p>
+  <p class="quiet-note" data-nye="after" hidden={!passed}>
+    This night has passed. Here's what was on. <a href="/tonight">See what's on tonight</a>.
+  </p>
+  <div class="guide-notes">
+    <p data-nye="before" hidden={passed}><strong>Plans change on New Year's Eve. Confirm with the venue before you go.</strong></p>
+    <p data-nye="before" hidden={passed}>Playing or hosting? Email <a href={`mailto:${REPORT_EMAIL}`}>{REPORT_EMAIL}</a></p>
+    {updated && <p>Last updated <time datetime={updated}>{formatDay(updated)}, {updated.slice(0, 4)}</time></p>}
+  </div>
+  {shows.length ? <NightGroups date={NYE} shows={shows} jump guide={NYE_GROUPS} /> : <p class="empty">Nothing listed yet.</p>}
+
+  <script is:inline define:vars={{ NYE }}>
+    const passed = document.documentElement.dataset.nowNight > NYE;
+    document.querySelectorAll('[data-nye]').forEach((el) => {
+      el.hidden = (el.dataset.nye === 'after') !== passed;
+    });
+  </script>
+</Base>

@@ -5,6 +5,9 @@
   "weekday": "thursday",
   "startTime": "20:00",
   "endTime": "00:00",
+  "skip": [
+    "2026-12-31"
+  ],
   "checked": "2026-10-24",
   "source": {
     "type": "manual",

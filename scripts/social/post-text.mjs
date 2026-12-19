@@ -19,9 +19,10 @@ const NO_THE = /^(the|a|an|\S+['’]s?)\s/i;
 const list = (a) => (a.length < 3 ? a.join(' and ') : `${a.slice(0, -1).join(', ')}, and ${a.at(-1)}`);
 
 // "6 and 9 PM"; for a single set with a known end, "6 to 9 PM" or "9 PM to midnight".
-const times = (e) => groupTime(e.times ?? [e.startTime]);
+// A doors time says so (startIsDoors).
+const times = (e) => `${e.startIsDoors && !(e.times?.length > 1) ? 'doors ' : ''}${groupTime(e.times ?? [e.startTime])}`;
 function hours(e) {
-  if (!e.endTime || e.times?.length > 1) return times(e);
+  if (!e.endTime || e.startIsDoors || e.times?.length > 1) return times(e);
   if (e.endTime === '00:00') return `${times(e)} to midnight`;
   return groupTime([e.startTime, e.endTime]).replace(' and ', ' to ');
 }

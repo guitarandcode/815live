@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-31",
+  "startTime": "21:00",
+  "endTime": "03:00",
+  "venue": "aragona-club",
+  "category": "live-music",
+  "title": "New Year's Eve",
+  "artists": [
+    "45gbaby"
+  ],
+  "cover": 25,
+  "ticketUrl": "https://www.eventbrite.com/e/45gbaby-new-years-eve-tickets-2007036362789",
+  "notes": "General admission $25, VIP $50.",
+  "checked": "2026-12-18",
+  "source": {
+    "type": "manual",
+    "url": "https://www.eventbrite.com/e/45gbaby-new-years-eve-tickets-2007036362789",
+    "kind": "presenter"
+  }
+}

@@ -7,12 +7,16 @@ import { CATEGORY_LABEL } from '../lib/categories.ts';
 import { coverLabel, type Show } from '../lib/data.ts';
 import { rowWords } from '../lib/names.ts';
 import type { Row } from '../lib/night.ts';
+import { formatTime } from '../lib/time.ts';
 
 interface Props {
   row: Row<Show>;
+  /** New Year's Eve guide: Rockford named too, plus the age limit and a ticket link. */
+  guide?: boolean;
 }
 
-const { show, also } = Astro.props.row;
+const { row, guide = false } = Astro.props;
+const { show, also } = row;
 const { name, city } = show.venue.data;
 // A plain "Karaoke" says nothing under the Karaoke bar: the venue leads, with its town.
 const venueLeads = show.category === 'karaoke' && show.title === CATEGORY_LABEL.karaoke && !show.artists.length;
@@ -21,7 +25,8 @@ const { lead, beside, bill } = venueLeads
   : rowWords(show.title, show.artists.map((a) => a.data.name));
 const covers = new Set([show, ...also.map((a) => a.show)].map((s) => coverLabel(s.cover)));
 const cover = covers.size === 1 ? coverLabel(show.cover) : undefined;
-const tag = show.category === 'dj' || show.category === 'open-mic' ? CATEGORY_LABEL[show.category] : undefined;
+// The guide's DJ bar already says it.
+const tag = (show.category === 'dj' && !guide) || show.category === 'open-mic' ? CATEGORY_LABEL[show.category] : undefined;
 const status = show.status === 'scheduled' ? undefined : show.status === 'cancelled' ? 'Cancelled' : 'Postponed';
 const more = show.lineupPartial ? ', more TBA' : '';
 const dot = ' ·\u00a0'; // a wrapped line starts with the dot, never ends on it
@@ -29,7 +34,7 @@ const dot = ' ·\u00a0'; // a wrapped line starts with the dot, never ends on it
 
 <li class:list={['row', status && 'is-off']} data-row={show.id}>
   <p class="row-line">
-    <a class="row-lead" href={`/shows/${show.id}`}>{lead}</a>{!bill && more}{tag && <>{' '}<span class="tag">{tag}</span></>}{status && <>{' '}<span class="status">{status}</span></>}{beside && <>{dot}{beside}</>}{venueLeads ? <>{dot}{city}</> : <>{dot}<a class="row-link" href={`/venues/${show.venue.id}`}>{name}</a>{city !== 'Rockford' && `, ${city}`}</>}{cover && <>{dot}<span class:list={['cover', cover === 'Free' && 'free']}>{cover}</span></>}{also.length > 0 && <>{dot}also at{also.map((a, i) => <>{i > 0 && (i === also.length - 1 ? ' and' : ',')}{'\u00a0'}<a class="row-link row-also" href={`/shows/${a.show.id}`}>{a.time}</a></>)}</>}
+    <a class="row-lead" href={`/shows/${show.id}`}>{lead}</a>{!bill && more}{tag && <>{' '}<span class="tag">{tag}</span></>}{status && <>{' '}<span class="status">{status}</span></>}{beside && <>{dot}{beside}</>}{venueLeads ? <>{dot}{city}</> : <>{dot}<a class="row-link" href={`/venues/${show.venue.id}`}>{name}</a>{(city !== 'Rockford' || (guide && !show.venue.data.name.includes(city))) && `, ${city}`}</>}{show.startIsDoors && <>{dot}doors {formatTime(show.startTime)}</>}{cover && <>{dot}<span class:list={['cover', cover === 'Free' && 'free']}>{cover}</span></>}{guide && show.ageLimit && <>{dot}{show.ageLimit}</>}{guide && show.ticketUrl && <>{dot}<a class="row-link" href={show.ticketUrl}>Tickets</a></>}{also.length > 0 && <>{dot}also at{also.map((a, i) => <>{i > 0 && (i === also.length - 1 ? ' and' : ',')}{'\u00a0'}<a class="row-link row-also" href={`/shows/${a.show.id}`}>{a.time}</a></>)}</>}
   </p>
   {bill && <p class="row-bill">{bill}{more}</p>}
   {show.placeholder && <span class="badge">Sample listing</span>}

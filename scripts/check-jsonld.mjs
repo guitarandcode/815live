@@ -25,9 +25,11 @@ function checkEvent(ev, where) {
   need(ev['@context'] === 'https://schema.org', '@context must be https://schema.org');
   need(EVENT_TYPES.includes(ev['@type']), `@type must be one of ${EVENT_TYPES.join('/')}`);
   need(typeof ev.name === 'string' && ev.name.length > 0, 'name required');
-  need(isoWithOffset.test(ev.startDate ?? ''), `startDate must be ISO 8601 with offset, got ${ev.startDate}`);
-  need(/-0[56]:00$/.test(ev.startDate ?? ''), `startDate offset should be Chicago (-05:00/-06:00), got ${ev.startDate}`);
-  if (ev.endDate) need(isoWithOffset.test(ev.endDate) && new Date(ev.endDate) > new Date(ev.startDate), 'endDate must be after startDate');
+  // A listing that only knows its doors time gives the day, plus doorTime.
+  const start = ev.doorTime && ev.startDate === ev.doorTime.slice(0, 10) ? ev.doorTime : ev.startDate;
+  need(isoWithOffset.test(start ?? ''), `startDate must be ISO 8601 with offset, got ${ev.startDate}`);
+  need(/-0[56]:00$/.test(start ?? ''), `startDate offset should be Chicago (-05:00/-06:00), got ${ev.startDate}`);
+  if (ev.endDate) need(isoWithOffset.test(ev.endDate) && new Date(ev.endDate) > new Date(start), 'endDate must be after startDate');
   need(
     Array.isArray(ev.image) && ev.image.length > 0 && ev.image.every((u) => /^https?:\/\//.test(u)),
     'image must be a non-empty array of absolute URLs',

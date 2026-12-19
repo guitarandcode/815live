@@ -2437,6 +2437,60 @@ Fifteen files (Thu Dec 17 2026; weekdays checked against dates).
 - **Butterfly Club, Sat Dec 19 added** (Mike Williamson Trio, 7-11 PM, same
   listing). No weekly rule until the club confirms the holidays and 2027 (user).
 
+## New Year's Eve guide (2026-12-18, user; for review on branch `nye-guide`)
+
+- **One page, one date.** `/new-years-eve` lists `src/lib/nye.ts`'s `NYE`, the
+  night running to 4 AM like every other. Order: live music, DJs & parties,
+  comedy, karaoke, other. It reuses the night layout (`NightGroups`); in guide
+  mode a row also names Rockford, the age limit and a ticket link.
+- **After the night** (4 AM Chicago, Jan 1) the page stays with "This night has
+  passed"; the home page link goes, in the browser by the visitor's date and
+  then at the next build. The page also leaves the sitemap then, as past shows
+  do, because nothing links to it. "Last updated" is the newest `checked` among
+  its listings, frozen at Dec 31.
+- **Weekly Thursday nights aren't assumed.** Dec 31 is in the `skip` of all five
+  Thursday rules, so they're off the whole site that night, and `onNye` drops
+  any weekly listing as a second guard. Confirmed ones get a dated show.
+- **Eight added**, from the venue's, act's or presenter's own event: Emilio
+  Salinas (Beloit Club), Dirty Pop (ABC Supply Stadium), Audio Drive (SM&SF
+  Club), 45GBABY (Aragona Club), Coyotes of Rock County, Black Light Disco
+  (Disco Chicken), Easy Tiger, DJ MaryJane (Mulligan's). AllEvents pages count
+  as the organizer named on them. Four new venues, all with Census coordinates.
+- **Facts left off:** Easy Tiger states only a $20 VIP price and Coyotes an
+  early-bird price ending Dec 20, so neither has a `cover`. Coyotes' 6 AM end is
+  the event's listed hours, not a set time, so no `endTime`. Coyotes' title adds
+  the kinds of music its event names, since no act is named.
+- **Not listed:** the
+  IceHogs game, dinners, bowling and kids' parties, a church service.
+- **`ageLimit`** is a new optional show field ("21+" or "All ages"), only when
+  the source says so. No Dec 31 source does yet.
+- **`npm run social:nye`** shows every listing, over as many pages as it takes.
+  Page 1 carries the headline, date, counts and page link inside the square
+  Facebook crops to. The opening line follows the posting date (to Dec 28, Dec
+  29-30, Dec 31). A plain karaoke night leads with its venue on the images. The
+  Instagram text gives the page address plus "link in bio", since caption links
+  can't be tapped. The flyer pieces moved from `tonight.mjs` to `flyer.mjs`;
+  the daily images came out byte-identical for four test dates.
+- **Hard Rock, from the casino's December schedule** (2026-12-19, user; 3 inbox
+  images). Emily Wendy is 7-9 PM on the Hard Rock Cafe stage; the casino's
+  schedule wins over the act's own post (6-8 PM). 7th Heaven ends at 1 AM. The
+  other Dec 19, 26 and 31 sets on it match ours; earlier dates are past, and
+  Derek Hough (Dec 19) is touring.
+- **Exception to the touring-act rule, New Year's Eve guide only:** The
+  Righteous Brothers at Hard Rock Live are listed (user, 2026-12-19). Other
+  touring Hard Rock Live concerts stay out.
+- **`startIsDoors`**, a new show field: the casino gives only "Doors 7PM" for
+  them, Ticketmaster refuses bots, and a reseller's "7:00pm" looks like the
+  doors time again. Pages, images, posts, RSS and calendar say "doors 7 PM"; the
+  Event markup gives the day plus `doorTime`, not a wrong start time.
+- **Ingestion keeps a hand-added `endTime`** on a feed's listing when the feed
+  gives none and the start time hasn't changed. Otherwise the Hard Rock reader
+  would drop 7th Heaven's 1 AM the next time that page changes.
+- **Two more times settled** (user, 2026-12-19). Paul Bronson at SALT. is 7-9 PM,
+  per SALT.'s own Facebook post (over Bronson's event, 6-8 PM). Shattered Bar
+  stays at 7 PM per its December flyer; the 7:30 PM to 1 AM in Stereotype's event
+  is in the notes. SALT.'s DJ night also notes the photo booth and champagne toast.
+
 ## One image for the daily feed post (2026-12-19, user)
 
 - **Replaces "music is never dropped" (2026-10-28) for the feed image only.**

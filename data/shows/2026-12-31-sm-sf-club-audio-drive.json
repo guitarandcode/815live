@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-31",
+  "startTime": "19:00",
+  "endTime": "22:00",
+  "venue": "sm-sf-club",
+  "category": "live-music",
+  "title": "NYE Blast",
+  "artists": [
+    "audio-drive"
+  ],
+  "cover": 45,
+  "notes": "$45 includes dinner. Tickets at the club.",
+  "checked": "2026-12-18",
+  "source": {
+    "type": "manual",
+    "url": "https://allevents.in/rockford/nye-blast-smandsf-club/200031105127628",
+    "kind": "artist",
+    "file": "venues/sm-sf-club/2026-12_smsf-club-audiodrive-nye.jpeg"
+  }
+}

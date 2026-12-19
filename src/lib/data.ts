@@ -78,6 +78,7 @@ export function loadAll() {
           id: `${date}-${id}`,
           date,
           startTime: r.startTime,
+          startIsDoors: false,
           endTime: r.endTime,
           venue: venueById.get(r.venue.id)!,
           category: r.category,

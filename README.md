@@ -90,6 +90,8 @@ Only `name` is required; `genres`, `hometown`, `website`, `bio` and every `socia
 - `status`: `scheduled` (default), `cancelled` or `postponed`. Cancelled shows
   stay listed, struck through.
 - `source.type`: `facebook`, `venue-site`, `submission` or `manual`.
+- `startIsDoors: true` when the source gives only a doors time: `startTime` is then the
+  doors, and the pages, images and posts say "doors 7 PM". Remove it with the show time known.
 - Optional: `endTime`, `category`, `title`/`artists` (one required), `cover`,
   `ticketUrl`, `notes`, `status`, `source.url`.
 - Manually entered listings use `source.type: "manual"` with `source.url`
@@ -244,6 +246,7 @@ Rendered from `data/` with satori + resvg (no browser needed). Output goes to
 npm run social:tonight                      # today's "Tonight in the 815" post, Stories + captions
 npm run social:swap 2 6                     # change a show on the feed image (see below)
 npm run social:tonight -- --date 2026-10-31 # any date
+npm run social:nye                          # New Year's Eve guide images and texts; rerun each posting day
 npm run social:reel                         # today's lineup as a 9:16 Reel + short caption (needs ffmpeg)
 npm run social:brand                        # profile picture + FB cover (docs/redesign/social/), public/og.png, intro post (social/brand/)
 npm run social:archive                      # move past days' tonight-* files to social/archive/YYYY-MM/

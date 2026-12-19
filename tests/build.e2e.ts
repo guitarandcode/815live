@@ -544,3 +544,48 @@ test("a quiet night's other events come first as tonight's, then the note and th
   const free = main(read('free.html'));
   assert.ok(free.indexOf('Fixture Bingo') > free.indexOf('Also free') && free.indexOf('Fixture Open Mic') < free.indexOf('Also free'));
 });
+
+test("New Year's Eve guide: listed and linked until 4 AM on Jan 1, then kept with a note", () => {
+  const read = (f: string) => readFileSync(`dist/${f}`, 'utf8');
+  const tagHidden = (html: string, which: string) =>
+    [...html.matchAll(new RegExp(`<p[^>]*data-nye="${which}"[^>]*>`, 'g'))].map((m) => / hidden/.test(m[0]));
+
+  // 3:30 AM Chicago on January 1: still the night.
+  for (const instant of ['2026-12-20T18:00:00Z', '2027-01-01T09:30:00Z']) {
+    buildAt(instant);
+    const page = read('new-years-eve.html');
+    assert.ok(unescape(page).includes("<title>New Year's Eve 2026 in Rockford, IL: Live Music & Parties | 815live</title>"));
+    assert.match(page, /<link rel="canonical" href="https:\/\/815live\.com\/new-years-eve"/);
+    assert.match(page, /<meta name="description" content="[^"]{50,}"/);
+    assert.deepEqual([tagHidden(page, 'before'), tagHidden(page, 'after')], [[false, false, false], [true]]);
+    for (const s of ['Confirm with the venue before you go', 'Playing or hosting?', 'shows@815live.com', 'Last updated']) assert.ok(page.includes(s), s);
+    assert.match(read('index.html'), /class="nye-link" data-show-date="2026-12-31"[\s\S]{0,80}href="\/new-years-eve"/);
+    assert.ok(read('sitemap.xml').includes('<loc>https://815live.com/new-years-eve</loc>'));
+
+    // Every row links to a show page that has Event markup; live music first.
+    const groups = [...page.matchAll(/data-group="([a-z]+)"/g)].map((m) => m[1]);
+    assert.equal(groups[0], 'live');
+    const links = [...page.matchAll(/href="\/shows\/([^"]+)"/g)].map((m) => m[1]);
+    assert.ok(links.length > 0);
+    for (const id of new Set(links)) assert.match(read(`shows/${id}.html`), /"@type":"(Music|Social|Comedy)?Event"/, id);
+    // The Righteous Brothers: only the doors time is known, and every place says so.
+    const rb = '2026-12-31-hard-rock-the-righteous-brothers';
+    assert.match(rowLines(page, rb)[0], /doors 7 PM/);
+    const rbPage = read(`shows/${rb}.html`);
+    assert.match(rbPage, /doors at 7 PM[\s\S]{0,80}Show time not announced/);
+    assert.match(rbPage, /"startDate":"2026-12-31","doorTime":"2026-12-31T19:00:00-06:00"/);
+    // No unconfirmed weekly night, and nothing the visitor's clock would hide.
+    assert.ok(!page.includes('-thursday'));
+    assert.ok(!page.slice(page.indexOf('<main')).includes('data-show-date="'));
+  }
+
+  // 4 AM.
+  buildAt('2027-01-01T10:00:00Z');
+  const after = read('new-years-eve.html');
+  assert.deepEqual([tagHidden(after, 'before'), tagHidden(after, 'after')], [[true, true, true], [false]]);
+  assert.match(after, /This night has passed/);
+  assert.match(after, /href="\/shows\//);
+  // (Show pages such as /shows/2026-12-31-fozzys-new-years-eve-dj-dez may still be there.)
+  assert.ok(!/nye-link|href="\/new-years-eve"/.test(read('index.html')));
+  assert.ok(!read('sitemap.xml').includes('new-years-eve</loc>'));
+});

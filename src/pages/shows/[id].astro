@@ -16,7 +16,7 @@ const v = show.venue;
 const name = showTitle(show);
 const title = `${name} at ${v.data.name}`;
 const page = (await showPageTitles()).get(show.id)!;
-const when = `${formatDay(show.date)} at ${formatTime(show.startTime)}`;
+const when = `${formatDay(show.date)}${show.startIsDoors ? ', doors' : ''} at ${formatTime(show.startTime)}`;
 const cover = coverLabel(show.cover);
 const src = bestSource(show);
 const mapUrl = `https://www.openstreetmap.org/?mlat=${v.data.lat}&mlon=${v.data.lng}#map=17/${v.data.lat}/${v.data.lng}`;
@@ -40,6 +40,7 @@ const mapUrl = `https://www.openstreetmap.org/?mlat=${v.data.lat}&mlon=${v.data.
       <dd>
         <time datetime={chicagoIso(show.date, show.startTime)}>{when}</time>
         {show.endTime && <> – {formatTime(show.endTime)}</>}
+        {show.startIsDoors && <><br />Show time not announced</>}
       </dd>
       <dt>Where</dt>
       <dd>
@@ -50,6 +51,7 @@ const mapUrl = `https://www.openstreetmap.org/?mlat=${v.data.lat}&mlon=${v.data.
       {show.host && <dd>{show.host}</dd>}
       <dt>Cover</dt>
       <dd>{cover ?? 'Not announced'}</dd>
+      {show.ageLimit && <><dt>Ages</dt><dd>{show.ageLimit}</dd></>}
     </dl>
     {show.ticketUrl && <p><a class="button" href={show.ticketUrl} rel="noopener">Tickets</a></p>}
     {show.artists.length > 0 && <section>

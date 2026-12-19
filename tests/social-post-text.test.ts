@@ -111,3 +111,11 @@ test('yellow bar: full lineup only with more shows tonight, and only the kinds l
   assert.equal(barLines({ more: 0, whose: "tonight's", kinds: ['trivia', 'live-music'] })[1], 'Plus trivia all week');
   assert.equal(barLines({ more: 0, whose: "tonight's", kinds: ['live-music'] })[1], '');
 });
+
+test('post text: a doors time is never given as the start time', () => {
+  const act = row('The Righteous Brothers', 'Hard Rock Live', { artists: ['x'], startTime: '19:00', startIsDoors: true });
+  const lead = postText({ ...opts, picks: [act], others: [] }).fb[0];
+  assert.match(lead, /tonight, doors 7 PM\.$/);
+  const fb = postText({ ...opts, others: [act] }).fb.join('\n');
+  assert.match(fb, /• The Righteous Brothers at Hard Rock Live, doors 7 PM\n/);
+});

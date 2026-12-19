@@ -577,14 +577,6 @@ In `waiting/` as `2026-11_district-hunks-bingo.png`.
   Gardner St (from the bar's Halloween flyer); the bar's comedy flyer
   (2026-11-10) says 472 Gardner St, South Beloit. The comedy night is
   published under the existing venue. Confirm the number.
-- **Audiodrive: New Year's Eve party at "the SM&SF Club", Thu Dec 31,
-  7–10 PM.** The band's flyer gives no town or address, and a web search
-  found no "SM&SF Club" (maybe a sportsmen's or fraternal club). `audio-drive`
-  exists. Publish once the venue's name and address are known. In `waiting/`
-  as `2026-12_smsf-club-audiodrive-nye.jpeg`. A second screenshot (2026-11-21,
-  the band's Oct 28 post, "More details coming soon") shows the club has a
-  Facebook page ("SM&SF CLUB") but still no town, address or time. In
-  `waiting/` as `2026-12_smsf-club-audiodrive-nye-2.png`.
 - **Lino's (State St location): "Jazz Thursday".** Lino's Facebook post
   mentions a weekly Jazz Thursday at its State St location, with no time or
   performer. No venue record. Add a Thursday `live-music` rule once there's a
@@ -931,7 +923,7 @@ Nothing changed in `data/`. If Gilded Cages is off the bill, remove
 showcase) is an act, add it. In `waiting/` as
 `2026-12_whiskeys-toys-for-tots-flyer-v2.png`.
 
-## Hard Rock Casino Rockford: December lounge lineup (Emily Wendy Dec 31 time; adapter duplicates)
+## Hard Rock Casino Rockford: December lounge lineup (adapter duplicates)
 
 A Facebook repost (2026-12-01) of the casino's December graphics: Hard Rock
 Cafe stage, Council Oak, and the Hard Rock Live lineup. The `hard-rock-rockford`
@@ -943,10 +935,6 @@ playing both stages the same night: Michael Paterson Dec 11, Jon Allegretto
 Dec 18, Carson Hall Dec 19). If the adapter later picks these up under a
 different casino slug, a duplicate will appear; delete the manual one.
 Open points:
-- **Emily Wendy, Thu Dec 31:** our listing
-  (`data/shows/2026-12-31-hard-rock-emily-wendy.json`, from her own post) says
-  6–8 PM, no stage; the casino graphic says 7–9 PM on the Hard Rock Cafe
-  stage. Not changed. Which time stands?
 - **New artist records, names as printed:** "The Real Deal Band" was kept
   separate from our `the-real-deal` (Best Dam Bar, Kings Bar & Grill)
   (resolved 2026-12-03: The Real Deal's own schedule lists Hard Rock Dec 18,
@@ -957,12 +945,8 @@ Open points:
   they're the same act. "Alika Arylnn Band" is spelled as on the graphic
   (possibly "Arlynn").
 
-The Cafe-stage screenshot is in `waiting/` as
-`2026-12_hard-rock-december-cafe-stage.jpg` (the Cafe-stage listings point
-there; update their `source.file` when it moves to
-`venues/hard-rock-casino-rockford/`). Exception since 2026-12-07: The Real
-Deal Dec 18 now points to the band's own event screenshot in
-`bands/the-real-deal/`.
+The Cafe-stage screenshot is in `venues/hard-rock-casino-rockford/` since
+2026-12-19, like the others.
 
 ## ~~Sunset Strip at Grand Avenue Pub, Sat Dec 19: 8 PM or 8:30 PM?~~
 
@@ -1169,3 +1153,41 @@ show is held: confirm whether it moved or was cancelled. Files in `waiting/`:
 - **Trinadora at the Stockholm Inn:** AllEvents also has her there on first
   Saturdays, 5-7 PM (next Jan 2), and at a Christmas Eve brunch, Dec 24, 10 AM.
   Not added.
+
+## New Year's Eve 2026 (Thu Dec 31): to confirm by hand (2026-12-18)
+
+Check each venue's Facebook events tab first. The guide (`/new-years-eve`) and
+its posts pick up a fix as soon as the listing changes.
+
+**Weekly Thursday nights: is it on, cancelled or changed?** All five are off the
+site for Dec 31 (the date is in each rule's `skip`) and in `data/held.json`. If
+one is on, add a dated Dec 31 show in `data/shows` and delete its held entry;
+leave the `skip`.
+
+- **Sheila's Daiquiri Lounge**: karaoke, 7-11 PM.
+  https://www.facebook.com/p/Sheilas-Daiquiri-Lounge-61558605670373/
+- **Benny's @ Nest**: karaoke, 8 PM-midnight. No Facebook page on file.
+- **District**: karaoke, 9 PM, and The Hideaway with DJ Nunu, 9:30 PM.
+  https://www.facebook.com/districtbarandgrillrockford/
+- **Murphy's Pub & Grill**: karaoke, 9 PM.
+  https://www.facebook.com/150484878343634/
+
+**Show time not found.** The Righteous Brothers, Hard Rock Live: the casino's
+graphic and event page give only "Doors 7PM", so it's listed as doors
+(`startIsDoors`). With the show time known, set `startTime` and remove the flag.
+https://www.facebook.com/HardRockRockford
+
+**Parties that don't say what the entertainment is.** Not listed.
+
+- **Rural On Tap**: NYE Balloon Drop & Champagne Toast. No start time either.
+  https://www.facebook.com/RuralOnTapRockford/
+- **The Glen**, 722 7th St, Rockford: "815 New Years Eve Players Ball", 8 PM-2 AM,
+  "grown folk music". DJ, live or neither? No venue record.
+  https://www.eventbrite.com/e/2005937601364
+- **The Top, Embassy Suites Riverfront**, Rockford: New Year's Eve Celebration.
+  Details are on Tock, which refuses bots.
+- **Buchanan St Pub**, Belvidere: New Year's Eve Party, 8 PM.
+- **Mary's Market, Roscoe**: its site says only "Holiday Hours".
+  https://www.facebook.com/marysmarketcafe
+- **The Lombardi Club**: The Rat Pack Review, 3-6 PM. The flyer says Wednesday
+  (Dec 31, 2026 is a Thursday), and the town is unknown.

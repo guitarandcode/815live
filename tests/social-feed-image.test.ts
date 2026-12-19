@@ -88,3 +88,8 @@ test('feed image: "downtown" is added only when the line still fits at full size
   const { boxes } = await feedImage({ ...base, acts: [short, long] });
   assert.deepEqual(boxes.acts.map((a) => a.event), ['Songwriter Evening, downtown', 'A Holiday Evening with Miles & Kelly']);
 });
+
+test('feed image: a doors time says so', () => {
+  assert.equal(posterTime(['19:00'], true), 'Doors 7 PM');
+  assert.equal(posterTime(['18:00', '21:00'], true), '6 + 9 PM');
+});

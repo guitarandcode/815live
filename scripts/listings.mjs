@@ -50,7 +50,7 @@ for (const s of all) {
   const names = (s.artists ?? []).map((a) => artists[a]?.name ?? a);
   const act = [s.title, namesNotInTitle(s.title, names).join(' + ')].filter(Boolean).join(': ');
   const aka = v.aliases?.length ? ` (aka ${v.aliases.join(', ')})` : '';
-  const time = formatTime(s.startTime) + (s.endTime ? `-${formatTime(s.endTime)}` : '');
+  const time = (s.startIsDoors ? 'doors ' : '') + formatTime(s.startTime) + (s.endTime ? `-${formatTime(s.endTime)}` : '');
   const src = s.source?.uid ? 'venue feed' : s.source?.kind ? `${s.source.type}/${s.source.kind}` : s.source?.type;
   const status = (s.status ?? 'scheduled') === 'scheduled' ? '' : ` [${s.status.toUpperCase()}]`;
   console.log(`- ${time} | ${s.category ?? 'live-music'} | ${act} | ${v.name}${aka}, ${v.city} | ${src} | ${s.id}${status}`);

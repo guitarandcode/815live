@@ -1,15 +1,18 @@
 {
   "date": "2026-12-31",
   "startTime": "20:00",
+  "endTime": "00:00",
   "venue": "best-dam-bar",
   "category": "live-music",
   "title": "New Year's Eve Party",
   "artists": [
     "rollin-whiskey"
   ],
-  "checked": "2026-12-03",
+  "checked": "2026-12-18",
   "source": {
     "type": "manual",
+    "url": "https://allevents.in/durand/rollin-whiskey-rocks-new-years-eve-party-bdb/200030585339336",
+    "kind": "venue",
     "file": "venues/best-dam-bar/2026-10_facebook-events.txt"
   }
 }

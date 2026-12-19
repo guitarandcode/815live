@@ -117,6 +117,7 @@ const shows = defineCollection({
     .object({
       date: z.iso.date().describe('Chicago calendar date, YYYY-MM-DD'),
       startTime: time,
+      startIsDoors: z.boolean().default(false).describe('startTime is when doors open; the show time is not announced'),
       endTime: time.optional(),
       venue: reference('venues'),
       category,
@@ -124,6 +125,7 @@ const shows = defineCollection({
       artists: z.array(reference('artists')).default([]).describe('Ordered bill, headliner first'),
       cover,
       ticketUrl: z.url().optional(),
+      ageLimit: z.string().regex(/^(\d{2}\+|All ages)$/).optional().describe('"21+" or "All ages", only when the source says so'),
       notes: z.string().optional(),
       status: z.enum(['scheduled', 'cancelled', 'postponed']).default('scheduled'),
       lineupPartial: z.boolean().default(false).describe('More acts to be announced'),
