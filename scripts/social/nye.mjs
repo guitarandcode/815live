@@ -14,7 +14,8 @@
 // Unlike the daily images nothing is ever dropped: the list runs over as many
 // pages as it needs at full text size. Facebook crops the images of a
 // multi-image post, so page 1 keeps its headline, date, counts and link inside
-// the middle square and makes sense alone.
+// the middle square and makes sense alone. Its rows are the BIG_ONES, picked by
+// hand; the pages after it hold the whole list in time order, those included.
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { titleBesideNames } from '../../src/lib/names.ts';
@@ -27,6 +28,12 @@ import { mergeSlots } from './lineup.mjs';
 import { IG_MAX, PAGE_URL, imageRow, nyeTexts } from './nye-text.mjs';
 
 const ROOT = join(import.meta.dirname, '../..');
+/** Show ids on page 1, in this order. One that's cancelled or gone is left out, with a warning. */
+const BIG_ONES = [
+  '2026-12-31-hard-rock-the-righteous-brothers',
+  '2026-12-31-hard-rock-7th-heaven',
+  '2026-12-31-abc-supply-stadium-dirty-pop',
+];
 const DATA = process.env.SITE_DATA ? join(ROOT, process.env.SITE_DATA) : join(ROOT, 'data');
 const arg = (name) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : undefined);
 const OUT = arg('--out') ?? join(ROOT, 'social');
@@ -46,7 +53,7 @@ const load = (dir) =>
   );
 const venues = load('venues');
 const artists = load('artists');
-const events = onNye(Object.values(load('shows')))
+const events = onNye(Object.entries(load('shows')).map(([id, s]) => ({ id, ...s })))
   .filter((s) => (s.status ?? 'scheduled') === 'scheduled')
   .map((s) => {
     const v = venues[s.venue];
@@ -70,6 +77,9 @@ if (!sections.length) {
   console.log('Nothing listed for New Year\'s Eve. Nothing written.');
   process.exit(0);
 }
+
+const big = BIG_ONES.flatMap((id) => events.find((e) => e.id === id) ?? []);
+if (big.length < BIG_ONES.length) console.warn(`WARNING: only ${big.length} of ${BIG_ONES.length} BIG_ONES are listed for the night`);
 
 // ---------- images ----------
 const PADS = [12, 10, 8]; // space above and below a row
@@ -106,22 +116,25 @@ const HEAD_H = [await measure(bigHeader(9), INNER), await measure(smallHeader(1,
 const roomOn = (f, i) =>
   f.H - f.safeTop - f.safeBottom - TOP - GAP * 2 - (i === 0 ? HEAD_H[0] + LINK_H + GAP + SKY_H + STRIP_H : HEAD_H[1] + 6 + STRIP_H);
 
-/** Every row in order, filling page 1 and then pages of `later` px at most. */
-async function paginate(first, later, d) {
+/** Page 1's rows. */
+const bigItems = big.length ? [{ label: 'Big ones' }, ...big.map((e, i) => ({ row: imageRow(e), first: i === 0 }))] : [];
+
+/** Every row in order, filling pages of `room` px at most. */
+async function paginate(room, d) {
   const pages = [[]];
   let used = 0;
   for (const { label, rows } of sections) {
     let open = false; // this section's label is on the current page
     for (const [n, e] of rows.entries()) {
       const row = imageRow(e);
-      const items = (cont) => (open ? [{ row }] : [{ label: cont ? `${label} (cont.)` : label }, { row, first: true }]);
-      let add = items(n > 0);
+      const items = () => (open ? [{ row }] : [{ label: n > 0 ? `${label} (cont.)` : label }, { row, first: true }]);
+      let add = items();
       let need = await sumH(add, d);
-      if (used + need > (pages.length === 1 ? first : later) && pages.at(-1).length) {
+      if (used + need > room && pages.at(-1).length) {
         pages.push([]);
         used = 0;
         open = false;
-        add = items(n > 0);
+        add = items();
         need = await sumH(add, d);
       }
       pages.at(-1).push(...add);
@@ -131,17 +144,17 @@ async function paginate(first, later, d) {
   }
   return pages;
 }
-/** The fewest pages, with the ones after the first about equally full. */
+/** Page 1, then the fewest pages that hold the list, about equally full. */
 async function balanced(f, d) {
-  const [first, later] = [roomOn(f, 0), roomOn(f, 1)];
-  let best = await paginate(first, later, d);
+  const most = roomOn(f, 1);
+  let best = await paginate(most, d);
   const count = best.length;
-  for (let room = later - 20; room > 300; room -= 20) {
-    const tighter = await paginate(first, room, d);
+  for (let room = most - 20; room > 300; room -= 20) {
+    const tighter = await paginate(room, d);
     if (tighter.length > count) break;
     best = tighter;
   }
-  return best;
+  return [bigItems, ...best];
 }
 /** Full text size always; the rows sit closer together only when that saves a page. */
 async function plan(f) {
@@ -174,7 +187,7 @@ for (const f of Object.values(FORMATS)) {
     if (used > roomOn(f, i)) throw new Error(`${f.suffix || 'feed'} page ${i + 1} overflows by ${Math.ceil(used - roomOn(f, i))} px`);
     await render(pageEl(f, items, i, pages.length, d), f.W, f.H, join(OUT, `${base}${f.suffix}-${i + 1}.png`));
   }
-  const shown = pages.flat().filter((it) => it.row).length;
+  const shown = pages.slice(1).flat().filter((it) => it.row).length;
   if (shown !== total) throw new Error(`images show ${shown} of ${total} listings`);
 }
 

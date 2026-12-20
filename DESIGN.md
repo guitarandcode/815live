@@ -141,7 +141,7 @@ this palette (`C`), the fonts, `ticket()`, `wordmark()`, `tape()` and
 | Daily post, feed | 1080×1350 JPG | `npm run social:tonight` | One image, 5 shows. See "Daily post" below. |
 | Daily lineup, Reel pages | 1080×1350 | `npm run social:tonight` | Working files for `social:reel`, not posted. See "Daily lineup" below. |
 | Daily lineup, Story | 1080×1920 | `npm run social:tonight` | The daily lineup with the top and bottom 250 px kept clear (the black under the footer is the river continuing). |
-| New Year's Eve guide | 1080×1350 and 1080×1920 | `npm run social:nye` | The daily flyer's rows at full size, pages marked 1/4. Page 1: two-line headline, date tape, counts, pink link bar and skyline, all the message inside the middle square. Later pages: small header, no skyline. |
+| New Year's Eve guide | 1080×1350 and 1080×1920 | `npm run social:nye` | The daily flyer's rows at full size, pages marked 1/4. Page 1: two-line headline, date tape, counts, a hand-picked "Big ones" section, pink link bar and skyline, all the message inside the middle square. Later pages: small header, no skyline. |
 
 Daily post (`scripts/social/feed-image.mjs`): always one image. The headline,
 the shows and the bar stay inside the centre 1080×1080 (y 135–1215), so a square

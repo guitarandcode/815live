@@ -2490,6 +2490,10 @@ Fifteen files (Thu Dec 17 2026; weekdays checked against dates).
   per SALT.'s own Facebook post (over Bronson's event, 6-8 PM). Shattered Bar
   stays at 7 PM per its December flyer; the 7:30 PM to 1 AM in Stereotype's event
   is in the notes. SALT.'s DJ night also notes the photo booth and champagne toast.
+- **Page 1 of the graphics leads with "Big ones"** (user, 2026-12-19): The
+  Righteous Brothers, 7th Heaven and Dirty Pop, set by hand in `BIG_ONES`
+  (`scripts/social/nye.mjs`). The whole list, those three included, runs in time
+  order from page 2. The web page and post texts don't have the section.
 
 ## One image for the daily feed post (2026-12-19, user)
 
