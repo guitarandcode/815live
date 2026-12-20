@@ -1,29 +1,45 @@
-// The daily feed post: one 1080x1350 image with up to 5 acts (user, 2026-12-19;
-// DESIGN.md "Daily post"). Facebook and profile grids may crop it to the centre
-// 1080x1080 (y 135-1215), so the headline, the acts and the yellow bar stay
-// inside that; only the wordmark and the bottom strip are outside. Shared to a
-// group it loses about 98 px off each side, so everything is centred and text and
-// lines stay inside SIDES; only the paper, the bar and the skyline run full width.
+// The daily post's two pictures, with the same 5 acts (user, 2026-12-19 and
+// 2026-12-20; DESIGN.md "Daily post"), both laid out by feedImage():
+//   FEED  1080x1350, the post. Facebook and profile grids may crop it to the
+//         centre 1080x1080 (y 135-1215), so the headline, the acts and the yellow
+//         bar stay inside that. Shared to a group it loses about 98 px off each
+//         side, so text and lines stay inside x=130-950.
+//   TALL  1080x1920, the Story and the Reel's last frame (reel.mjs). Text and
+//         lines stay inside x=162-918, y=220-1536, clear of the apps' buttons.
+// Everything is centred; only the paper, the bar and the skyline run full width.
 //
 // Every block's size comes from satori before it's placed, so names shrink or
 // wrap but are never cut off and never overlap. If they still can't fit, it throws.
 import { groupTime } from './group-post.mjs';
 import { setHours } from './post-text.mjs';
-import { C, FOOTER_H, footer, h, lineupHeader, measure, textWidth } from './lib.mjs';
+import { C, FOOTER_H, SKY_H, footer, h, lineupHeader, measure, skyline, textWidth } from './lib.mjs';
 
-export const FEED = { W: 1080, H: 1350 };
-const CROP_TOP = (FEED.H - FEED.W) / 2;
-/** Text and lines stay between x=130 and 950 (user, 2026-12-19); the Stories too. */
-export const SIDES = { left: 130, width: 820 };
-const INNER = SIDES.width;
-const TOP = 44; // above the wordmark
-const TITLE = { size: 94, gap: 30 }; // the gap puts the headline just inside the crop
+export const FEED = {
+  W: 1080, H: 1350, left: 130, inner: 820,
+  minTop: 135, maxBottom: 1215, // the headline to the bar: the centre square
+  top: 44, // above the wordmark
+  title: 94, titleGap: 27, tape: 46, tapeGap: 18, headerGap: 12, // the last: clears the tape's tilt and shadow
+  name: 58, quietName: 56, twoLines: 48, sub: 36,
+  row: { pitch: 170, end: 20, below: 9 }, // the most a row spreads out; room under the last one; under an act
+  bar: { h: 100, big: 38, small: 32 }, // full width, right on the skyline's rule
+  skyline: 1350 - FOOTER_H,
+};
+export const TALL = {
+  W: 1080, H: 1920, left: 162, inner: 756,
+  minTop: 220, maxBottom: 1536,
+  top: 242,
+  title: 94, titleGap: 30, tape: 50, tapeGap: 26, headerGap: 20,
+  name: 63, quietName: 63, twoLines: 58, sub: 42,
+  row: { pitch: 220, end: 65, below: 16 },
+  bar: { h: 120, big: 42, small: 36 },
+  skyline: 1534, // then black to the bottom, under the apps' caption
+};
+const TITLE_INSET = 3; // the headline's letters start this far into its box
 const RULE = 3;
-const BAR = { h: 100, big: 38, small: 32 }; // full width, right on the skyline's rule
-const NAME = { max: 62, oneLine: 40, twoLines: 48, min: 28 };
-const SUB = { max: 36, min: 26, floor: 24 };
+const NAME = { oneLine: 40, min: 28 };
+const SUB = { min: 26, floor: 24 };
 const GRAY = 32 / 36; // the event beside the venue, next to the venue's size
-const ROW = { pad: 4, pitch: 170 }; // the least room around an act; the most a row spreads out
+const PAD = 4; // the least room above and below an act
 const LEADING = 1.04;
 const SUB_LEADING = 1.2;
 
@@ -46,86 +62,99 @@ export function keepBands(name) {
   return bands.map((b) => (b.length <= BAND_MAX ? b.replace(/ /g, '\u00a0') : b)).join('\u00a0+ ');
 }
 
+/** The event beside the venue, without the act's name the row already shows: "The Ginja Jesus Toy Drive" -> "Toy Drive". */
+export function posterEvent(title, names) {
+  for (const name of names) {
+    const start = title?.replace(/^the /i, '').toLowerCase().startsWith(`${name.toLowerCase()} `);
+    const rest = start && title.replace(/^the /i, '').slice(name.length + 1).trim();
+    if (rest && !/^(and|with|\W)/i.test(rest)) return rest;
+  }
+  return title;
+}
+
 // ---------- one act ----------
 const ANTON = { fontFamily: 'Anton', fontWeight: 400 };
 const BOLD = { fontFamily: 'Atkinson', fontWeight: 700 };
 const PLAIN = { fontFamily: 'Atkinson', fontWeight: 400 };
 
-const nameEl = (a, size) =>
-  h('div', { display: 'block', width: INNER, textAlign: 'center', textWrap: 'balance', ...ANTON, fontSize: size, lineHeight: LEADING, color: C.ink, textTransform: 'uppercase' }, keepBands(a.name));
+const nameEl = (f, a, size) =>
+  h('div', { display: 'block', width: f.inner, textAlign: 'center', textWrap: 'balance', ...ANTON, fontSize: size, lineHeight: LEADING, color: C.ink, textTransform: 'uppercase' }, keepBands(a.name));
 
-// Day (upcoming shows, on yellow so it can't be taken for tonight), time, venue, event.
+// Time (an upcoming show's starts with its day: "Wed, Dec 23, 6 PM"), venue, event.
 const subParts = (a, size) => [
-  a.day && { text: a.day.toUpperCase(), style: { ...ANTON, fontSize: size * 0.8, color: C.ink, background: C.yellow, padding: `${size * 0.1}px ${size * 0.25}px 0` }, gap: 0.4 },
-  { text: a.when, style: { ...BOLD, fontSize: size, color: C.accent }, gap: 0.64 },
+  { text: a.day ? `${a.day}, ${a.when.replace(/^Doors/, 'doors')}` : a.when, style: { ...BOLD, fontSize: size, color: C.accent }, gap: 0.64 },
   { text: a.venue, style: { ...BOLD, fontSize: size, color: C.ink }, gap: 0.5 },
   a.event && { text: a.event, style: { ...PLAIN, fontSize: size * GRAY, color: C.muted }, gap: 0 },
-].filter(Boolean);
+].filter(Boolean).map((p, i, all) => (i < all.length - 1 ? p : { ...p, gap: 0 })); // a gap after the last would push the line off centre
 
-const subEl = (a, size) =>
-  h('div', { width: INNER, flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'center' },
-    subParts(a, size).map((p) => h('div', { display: 'block', maxWidth: INNER, textAlign: 'center', lineHeight: SUB_LEADING, ...p.style, marginRight: p.gap * size }, p.text)));
+const subEl = (f, a, size) =>
+  h('div', { width: f.inner, flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'center' },
+    subParts(a, size).map((p) => h('div', { display: 'block', maxWidth: f.inner, textAlign: 'center', lineHeight: SUB_LEADING, ...p.style, marginRight: p.gap * size }, p.text)));
 
 async function subWidth(a, size) {
   let w = 0;
   for (const p of subParts(a, size)) w += (await textWidth(p.text, { fontFamily: p.style.fontFamily, fontWeight: p.style.fontWeight, fontSize: p.style.fontSize })) + p.gap * size;
-  return w + (a.day ? size * 0.5 : 0);
+  return w;
 }
 
-const actEl = (r) => h('div', { width: INNER, flexDirection: 'column' }, nameEl(r.a, r.name), subEl(r.a, r.sub));
-const linesOf = async (a, size) => Math.round((await measure(nameEl(a, size), INNER)) / (size * LEADING));
+const actEl = (f, r) => h('div', { width: f.inner, flexDirection: 'column' }, nameEl(f, r.a, r.name), subEl(f, r.a, r.sub));
+const linesOf = async (f, a, size) => Math.round((await measure(nameEl(f, a, size), f.inner)) / (size * LEADING));
 
-// One line down to 40 px; below that, the largest size (to 48) that makes two lines.
-async function nameSize(a) {
+// One line down to 40 px; below that, the largest size (to twoLines) that makes two lines.
+async function nameSize(f, a, max) {
   const text = keepBands(a.name).toUpperCase();
-  const fit = async (t) => Math.floor((NAME.max * (INNER - 6)) / (await textWidth(t, { ...ANTON, fontSize: NAME.max })));
-  const oneLine = Math.min(NAME.max, await fit(text));
+  const fit = async (t) => Math.floor((max * (f.inner - 6)) / (await textWidth(t, { ...ANTON, fontSize: max })));
+  const oneLine = Math.min(max, await fit(text));
   if (oneLine >= NAME.oneLine) return oneLine;
   const words = await Promise.all(text.split(/ +/).map(fit));
-  let size = Math.max(NAME.min, Math.min(NAME.twoLines, ...words));
-  while (size > NAME.min && (await linesOf(a, size)) > 2) size--;
+  let size = Math.max(NAME.min, Math.min(f.twoLines, ...words));
+  while (size > NAME.min && (await linesOf(f, a, size)) > 2) size--;
   return size;
 }
 
-async function subSize(a) {
-  const fit = Math.floor((SUB.max * (INNER - 6)) / (await subWidth(a, SUB.max)));
-  return fit >= SUB.min ? Math.min(SUB.max, fit) : 30; // too long for one line: wraps
+async function subSize(f, a) {
+  const fit = Math.floor((f.sub * (f.inner - 6)) / (await subWidth(a, f.sub)));
+  // Glyph widths run a little under the laid-out ones, so check the layout too.
+  for (let size = Math.min(f.sub, fit); size >= SUB.min; size--)
+    if ((await measure(subEl(f, a, size), f.inner)) < size * SUB_LEADING * 1.5) return size;
+  return 30; // too long for one line: wraps
 }
 
 // `max` px, or smaller if `text` would be wider than the margins.
-const fitted = async (text, style, max) => (text ? Math.min(max, Math.floor((max * (INNER - 6)) / (await textWidth(text, { ...style, fontSize: max })))) : max);
+const fitted = async (f, text, style, max) => (text ? Math.min(max, Math.floor((max * (f.inner - 6)) / (await textWidth(text, { ...style, fontSize: max })))) : max);
 
 // ---------- the image ----------
 /**
- * headline: [black words, pink words]; bar: [big line, small line or ''];
+ * headline: the words; pink: the ones in pink; quiet: upcoming shows fill it
+ * (slightly smaller names); bar: [big line, small line or ''];
  * acts: 1-5 of { name, when, venue, event?, extra?, day? }; `extra`
  * follows the event only if the line still fits at full size.
- * Returns { element, boxes: { title, date, acts, bar, skyline } } with each
- * box's top and bottom in image px.
+ * Returns { element, layers, boxes: { title, date, acts, bar, skyline } } with
+ * each box's top and bottom in image px. `layers` is the same picture in pieces
+ * for the Reel: { base, acts, rules }; rules[i] is the line under act i.
  */
-export async function feedImage({ headline, dateText, acts, bar }) {
-  const titleSize = await fitted(headline.join('  ').replace(/ +/g, '  ').toUpperCase(), ANTON, TITLE.size); // double spaces: about the header's 20 px gaps
-  const header = lineupHeader(INNER, headline.join(' '), dateText, { center: true, titleGap: TITLE.gap, titleSize, pink: headline[1].split(' ') });
-  const headerBottom = TOP + (await measure(header, INNER));
-  const dateTop = headerBottom - (await measure(header.props.children[2], INNER));
-  const titleTop = dateTop - (await measure(header.props.children[1], INNER)) + TITLE.gap;
+export async function feedImage({ headline, pink, dateText, acts, bar, quiet = false }, f = FEED) {
+  const { inner } = f;
+  const titleSize = await fitted(f, headline.replace(/ +/g, '  ').toUpperCase(), ANTON, f.title); // double spaces: about the header's 20 px gaps
+  const header = lineupHeader(inner, headline, dateText, { center: true, titleGap: f.titleGap, titleSize, pink: pink.split(' '), tapeSize: f.tape, tapeGap: f.tapeGap });
+  const headerBottom = f.top + (await measure(header, inner));
+  const dateTop = headerBottom - (await measure(header.props.children[2], inner));
+  const titleTop = dateTop - (await measure(header.props.children[1], inner)) + f.titleGap + TITLE_INSET;
 
-  const skylineTop = FEED.H - FOOTER_H;
-  const barTop = skylineTop - BAR.h;
-  const bodyTop = Math.ceil(headerBottom) + 12; // clears the tape's tilt and shadow
+  const barTop = f.skyline - f.bar.h;
+  const bodyTop = Math.ceil(headerBottom) + f.headerGap;
   const room = barTop - bodyTop;
-
-  const barSize = [await fitted(bar[0], BOLD, BAR.big), await fitted(bar[1], PLAIN, BAR.small)];
+  const barSize = [await fitted(f, bar[0], BOLD, f.bar.big), await fitted(f, bar[1], PLAIN, f.bar.small)];
 
   const rows = [];
   for (const act of acts) {
     const full = act.extra && { ...act, event: `${act.event}, ${act.extra}` };
-    const a = full && (await subWidth(full, SUB.max)) <= INNER - 6 ? full : act;
-    const r = { a, name: await nameSize(a), sub: await subSize(a) };
-    r.h = await measure(actEl(r), INNER);
+    const a = full && (await subWidth(full, f.sub)) <= inner - 6 ? full : act;
+    const r = { a, name: await nameSize(f, a, quiet ? f.quietName : f.name), sub: await subSize(f, a) };
+    r.h = await measure(actEl(f, r), inner);
     rows.push(r);
   }
-  const frame = RULE + ROW.pad * 2;
+  const frame = RULE + PAD * 2;
   const total = () => rows.reduce((t, r) => t + r.h + frame, 0);
   // Too tall together: take the size off the tallest first, names before times.
   while (total() > room) {
@@ -133,26 +162,28 @@ export async function feedImage({ headline, dateText, acts, bar }) {
     if (!r) throw new Error(`feed image: ${acts.map((a) => a.name).join(' / ')} can't fit even at the smallest size`);
     if (r.name > NAME.min) r.name -= 1;
     else r.sub -= 1;
-    r.h = await measure(actEl(r), INNER);
+    r.h = await measure(actEl(f, r), inner);
   }
 
   // Equal rows when every act fits in one, else each row gets its own height
   // plus an equal share of what's left.
-  const pitch = Math.min(ROW.pitch, room / rows.length);
+  const end = Math.min(f.row.end, Math.max(0, room - total())); // clear of the yellow bar
+  const pitch = Math.min(f.row.pitch, (room - end) / rows.length);
   const equal = rows.every((r) => r.h + frame <= pitch);
-  const share = (room - total()) / rows.length;
-  const place = (top, style, ...kids) => h('div', { position: 'absolute', left: SIDES.left, top, width: INNER, ...style }, ...kids);
-  const els = [];
+  const share = (room - end - total()) / rows.length;
+  const place = (top, style, ...kids) => h('div', { position: 'absolute', left: f.left, top, width: inner, ...style }, ...kids);
+  const rules = [];
+  const actEls = [];
   const actBoxes = [];
   let y = bodyTop;
   for (const r of rows) {
     const rowH = equal ? pitch : r.h + frame + share;
-    els.push(place(y, { height: RULE, background: C.ink }));
+    rules.push(place(y, { height: RULE, background: C.ink }));
     // Sat on the bottom of its row, so the times line up down the page.
-    const below = Math.max(ROW.pad, Math.min((rowH - RULE - r.h) / 2, 9));
+    const below = Math.max(PAD, Math.min((rowH - RULE - r.h) / 2, f.row.below));
     const top = y + rowH - below - r.h;
-    els.push(place(top, {}, actEl(r)));
-    actBoxes.push({ top: Math.floor(top), bottom: Math.floor(top + r.h), nameSize: r.name, subSize: r.sub, lines: await linesOf(r.a, r.name), event: r.a.event });
+    actEls.push(place(top, {}, actEl(f, r)));
+    actBoxes.push({ top: Math.floor(top), bottom: Math.floor(top + r.h), nameSize: r.name, subSize: r.sub, lines: await linesOf(f, r.a, r.name), event: r.a.event });
     y += rowH;
   }
 
@@ -160,18 +191,27 @@ export async function feedImage({ headline, dateText, acts, bar }) {
     title: { top: Math.floor(titleTop), bottom: Math.ceil(dateTop) },
     date: { top: Math.floor(dateTop), bottom: Math.ceil(headerBottom) },
     acts: actBoxes,
-    bar: { top: barTop, bottom: skylineTop },
-    skyline: { top: skylineTop, bottom: FEED.H },
+    bar: { top: barTop, bottom: f.skyline },
+    skyline: { top: f.skyline, bottom: f.H },
   };
-  if (boxes.title.top < CROP_TOP || boxes.bar.bottom > FEED.H - CROP_TOP) throw new Error('feed image: content outside the centre square');
+  if (boxes.title.top < f.minTop || boxes.bar.bottom > f.maxBottom) throw new Error('feed image: content outside the safe area');
 
-  const element = h('div', { position: 'relative', width: FEED.W, height: FEED.H, background: C.bg, overflow: 'hidden' },
-    place(TOP, {}, header),
-    els,
-    h('div', { position: 'absolute', left: 0, top: barTop, width: FEED.W, height: BAR.h, background: C.yellow, color: C.ink, flexDirection: 'column', alignItems: 'center', justifyContent: 'center' },
+  const fixed = [
+    place(f.top, {}, header),
+    rules[0],
+    h('div', { position: 'absolute', left: 0, top: barTop, width: f.W, height: f.bar.h, background: C.yellow, color: C.ink, flexDirection: 'column', alignItems: 'center', justifyContent: 'center' },
       h('div', { ...BOLD, fontSize: barSize[0], lineHeight: 1.1 }, bar[0]),
       bar[1] ? h('div', { ...PLAIN, fontSize: barSize[1], lineHeight: 1.2 }, bar[1]) : null),
-    h('div', { position: 'absolute', left: 0, top: skylineTop }, footer(FEED.W, { line: true, note: 'Playing soon? Send it in:' })),
-  );
-  return { element, boxes };
+    h('div', { position: 'absolute', left: 0, top: f.skyline }, f === TALL
+      ? h('div', { width: f.W, height: f.H - f.skyline, flexDirection: 'column', background: C.ink },
+        h('div', { width: f.W, height: 6, flexShrink: 0, background: C.ink }),
+        h('div', { width: f.W, height: SKY_H - 6, flexShrink: 0, background: C.bg }, skyline(f.W, SKY_H - 6)))
+      : footer(f.W, { line: true, note: 'Playing soon? Send it in:' })),
+  ];
+  const sheet = (background, kids) => h('div', { position: 'relative', width: f.W, height: f.H, ...(background && { background }), overflow: 'hidden' }, ...kids);
+  return {
+    element: sheet(C.bg, [...fixed, ...rules.slice(1), ...actEls]),
+    layers: { base: sheet(C.bg, fixed), acts: actEls.map((e) => sheet(null, [e])), rules: rules.slice(1).map((e) => sheet(null, [e])) },
+    boxes,
+  };
 }

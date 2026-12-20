@@ -6,6 +6,7 @@
 // User rules: no web address in the Facebook text (it's on the poster);
 // Instagram points to the link in the bio. "at", never "@", except real
 // Instagram handles.
+import { namesNotInTitle } from '../../src/lib/names.ts';
 import { groupTime } from './group-post.mjs';
 import { IG_CAP } from './venue-tags.mjs';
 
@@ -67,17 +68,19 @@ export const QUESTIONS = [
 export const questionFor = (date) => QUESTIONS[(Date.parse(`${date}T00:00Z`) / 86_400_000) % QUESTIONS.length];
 
 const KINDS = [['karaoke', 'karaoke'], ['comedy', 'comedy'], ['bingo', 'bingo'], ['dj', 'DJ nights'], ['trivia', 'trivia'], ['open-mic', 'open mics']];
+// Quiet nights: "Karaoke, bingo, trivia + open mics too" (user's Dec 20, 2026 image).
+const QUIET_KINDS = ['karaoke', 'bingo', 'trivia', 'open-mic', 'comedy', 'dj'].map((k) => KINDS.find(([c]) => c === k));
 /**
  * The yellow bar's two lines. more: shows tonight that aren't on the poster;
  * whose: "tonight's"; kinds: categories listed in the next 7 days (up to 4 are
- * named; none, no second line).
+ * named; none, no second line); quiet: upcoming shows are on the poster.
  */
-export function barLines({ more, whose, kinds }) {
-  const names = KINDS.filter(([k]) => kinds.includes(k)).map(([, n]) => n).slice(0, 4);
+export function barLines({ more, whose, kinds, quiet = false }) {
+  const names = (quiet ? QUIET_KINDS : KINDS).filter(([k]) => kinds.includes(k)).map(([, n]) => n).slice(0, 4);
   const listed = names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} + ${names.at(-1)}`;
   return [
     more > 0 ? `See ${whose} full lineup at 815live.com` : 'See the full week at 815live.com',
-    listed ? `Plus ${listed} all week` : '',
+    !listed ? '' : quiet ? `${listed[0].toUpperCase()}${listed.slice(1)} too` : `Plus ${listed} all week`,
   ];
 }
 
@@ -98,7 +101,13 @@ export function postText({ picks, day, others, question }) {
     const inTown = lead.town ? ` in ${lead.town}` : '';
     const when = `${lead.upcoming ? `on ${lead.upcoming}` : day}, ${hours(lead)}.`;
     const event = lead.eventTitle && `${THE.test(lead.eventTitle) && !NO_THE.test(lead.eventTitle) ? 'the ' : ''}${lead.eventTitle} at `;
-    const opener = lead.artists.length
+    // An event named after one of its acts opens the post itself: "The Ginja
+    // Jesus Toy Drive is tonight at District, 6 PM, with Ginja Jesus, ...".
+    const names = lead.act.split(' + ');
+    const namesAct = lead.artists.length > 0 && lead.eventTitle && namesNotInTitle(lead.eventTitle, names).length < names.length;
+    const opener = namesAct
+      ? `${lead.eventTitle} is ${lead.upcoming ? `on ${lead.upcoming}` : day} at ${venue(lead)}${inTown}, ${hours(lead)}${names.length > 1 ? `, with ${list(names)}` : ''}.`
+      : lead.artists.length
       ? `${lead.act} ${plural(lead) ? 'are' : 'is'} playing ${event || ''}${venue(lead)}${inTown} ${when}`
       : `${lead.act} is ${lead.upcoming ? `on ${lead.upcoming}` : day} at ${venue(lead)}${inTown}, ${hours(lead)}.`;
     const plain = (e) => `• ${e.act} at ${venue(e)}${e.town ? ` (${e.town})` : ''}, ${times(e)}`;

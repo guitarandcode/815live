@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { namesNotInTitle, namesOverlap, rowWords, titleBesideNames } from '../src/lib/names.ts';
+import { eventName, namesNotInTitle, namesOverlap, rowWords, titleBesideNames } from '../src/lib/names.ts';
 
 test('names overlap: match or containment, ignoring case and punctuation, whole words', () => {
   assert.equal(namesOverlap('Mana Kintorso (Black Wednesday)', 'Mana Kintorso'), true);
@@ -63,4 +63,19 @@ test('row words: two or more acts go under the title; no title means the bill le
   assert.deepEqual(rowWords('An Evening with Adam Levy & Brandon Sampson', ['Adam Levy', 'Brandon Sampson']).bill, undefined);
   assert.deepEqual(rowWords(undefined, ['A', 'B', 'C']), { lead: 'A with B, C' });
   assert.deepEqual(rowWords('Bingo', []), { lead: 'Bingo', bill: undefined });
+});
+
+test('event name: shown whenever it adds something the act names don\'t', () => {
+  const bill = ['Ginja Jesus', 'RSN Hendo', 'HOPE!', 'Goofy Tooth', 'Lil KS'];
+  assert.equal(eventName('The Ginja Jesus Toy Drive', bill), 'The Ginja Jesus Toy Drive');
+  assert.equal(eventName('Rock with Mana Kintorso and Friends', ['Mana Kintorso']), 'Rock with Mana Kintorso and Friends');
+  // As before where the name comes off cleanly.
+  assert.equal(eventName('Mana Kintorso (Black Wednesday)', ['Mana Kintorso']), 'Black Wednesday');
+  assert.equal(eventName('Final Farewell Show', ['Stevee Nix']), 'Final Farewell Show');
+  // Nothing new in these.
+  assert.equal(eventName('An Evening with Adam Levy & Brandon Sampson', ['Adam Levy', 'Brandon Sampson']), undefined);
+  assert.equal(eventName('The Mana Kintorso Band', ['Mana Kintorso']), undefined);
+  assert.equal(eventName('ACDC', ['AC/DC']), undefined);
+  assert.equal(eventName('Stamos', ['Jon Bon Stamos']), undefined);
+  assert.equal(eventName(undefined, ['Stevee Nix']), undefined);
 });

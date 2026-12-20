@@ -1,7 +1,7 @@
 // The pieces of the lineup flyers (DESIGN.md), shared by tonight.mjs and
 // nye.mjs: header, section labels, rows, footer, and their measured heights.
 import { slotTimes } from './lineup.mjs';
-import { C, FOOTER_H, footer, h, lineupHeader, measure } from './lib.mjs';
+import { C, FOOTER_H, footer, h, measure, tape, wordmark } from './lib.mjs';
 
 export function clock(t) {
   let hr = Number(t.slice(0, 2));
@@ -31,8 +31,6 @@ export const PAD = 64; // side margins
 export const TOP = 44; // above the wordmark (inside the safe area)
 export const GAP = 18; // header → body, body → footer
 export const INNER = 1080 - PAD * 2;
-// A format or density may set its own `inner` width (the daily Stories: x=130-950).
-const innerOf = (o) => o.inner ?? INNER;
 // Two densities: the tight one is tried before a busy night splits onto more images.
 export const DENSITY = {
   normal: { act: 42, sub: 26, pad: 12, rule: 4, label: 28, more: 26 },
@@ -73,23 +71,23 @@ function subLine(e, d, withDay) {
 function rowEl(e, d, { withDay = false, first = false } = {}) {
   return h(
     'div',
-    { width: innerOf(d), flexShrink: 0, flexDirection: 'column', paddingTop: d.pad, paddingBottom: d.pad, borderTop: first ? 'none' : `${d.rule}px solid ${C.ink}` },
+    { width: INNER, flexShrink: 0, flexDirection: 'column', paddingTop: d.pad, paddingBottom: d.pad, borderTop: first ? 'none' : `${d.rule}px solid ${C.ink}` },
     h('div', { display: 'block', fontFamily: 'Anton', fontSize: d.act, lineHeight: 1.02, color: C.ink, textTransform: 'uppercase' }, e.act),
     subLine(e, d, withDay),
   );
 }
 const labelEl = (text, d) =>
-  h('div', { width: innerOf(d), flexShrink: 0, paddingTop: d.pad + 4, paddingBottom: 2, fontFamily: 'Anton', fontSize: d.label, lineHeight: 1.1, color: C.accent, textTransform: 'uppercase', borderTop: `${d.rule}px solid ${C.ink}` }, text);
+  h('div', { width: INNER, flexShrink: 0, paddingTop: d.pad + 4, paddingBottom: 2, fontFamily: 'Anton', fontSize: d.label, lineHeight: 1.1, color: C.accent, textTransform: 'uppercase', borderTop: `${d.rule}px solid ${C.ink}` }, text);
 const moreEl = (n, d) =>
-  h('div', { width: innerOf(d), flexShrink: 0, paddingTop: d.pad, paddingBottom: d.pad, borderTop: `${d.rule}px solid ${C.ink}`, fontFamily: 'Atkinson', fontWeight: 700, fontSize: d.more, color: C.ink }, `+ ${n} more at 815live.com`);
+  h('div', { width: INNER, flexShrink: 0, paddingTop: d.pad, paddingBottom: d.pad, borderTop: `${d.rule}px solid ${C.ink}`, fontFamily: 'Atkinson', fontWeight: 700, fontSize: d.more, color: C.ink }, `+ ${n} more at 815live.com`);
 
 // Items: { label }, { row, withDay?, first? } or { more }. Labels open with a rule,
 // so the row right after a label skips its own.
 export const itemEl = (it, d) => (it.label ? labelEl(it.label, d) : it.more ? moreEl(it.more, d) : rowEl(it.row, d, it));
 const heights = new Map();
 export async function itemH(it, d) {
-  const key = `${innerOf(d)}|${d.act}|${d.pad}|${it.label ?? ''}|${it.more ?? ''}|${it.row ? `${it.row.venue}|${it.row.date}|${it.row.times?.join(',') ?? it.row.startTime}|${it.row.act}|${!!it.withDay}|${!!it.first}` : ''}`;
-  if (!heights.has(key)) heights.set(key, await measure(itemEl(it, d), innerOf(d)));
+  const key = `${d.act}|${d.pad}|${it.label ?? ''}|${it.more ?? ''}|${it.row ? `${it.row.venue}|${it.row.date}|${it.row.times?.join(',') ?? it.row.startTime}|${it.row.act}|${!!it.withDay}|${!!it.first}` : ''}`;
+  if (!heights.has(key)) heights.set(key, await measure(itemEl(it, d), INNER));
   return heights.get(key);
 }
 export const sumH = async (items, d) => {
@@ -102,14 +100,24 @@ export const firstAfterLabels = (items) => items.map((it, i) => (it.row && items
 
 // The header: wordmark (and "1 of 2"), the title in Anton with 815 in pink,
 // the date on a strip of tape.
-export const headerEl = (title, dateText, i, total, inner = INNER) =>
-  lineupHeader(inner, title, dateText, {
-    badge: total > 1 ? `${i + 1} of ${total}` : null,
-    ...(inner < INNER && { tapeLeft: 2 }), // strict margins: the tilted tape stays inside too
-  });
-export const headerH = (title, dateText, inner = INNER) => measure(headerEl(title, dateText, 0, 2, inner), inner);
+export function headerEl(title, dateText, i, total) {
+  const words = title.split(' ');
+  return h(
+    'div',
+    { width: INNER, flexDirection: 'column', flexShrink: 0 },
+    h('div', { justifyContent: 'space-between', alignItems: 'center' },
+      wordmark(58),
+      total > 1 ? h('div', { background: C.ink, color: C.yellow, fontFamily: 'Anton', fontSize: 36, lineHeight: 1, padding: '10px 16px 8px', textTransform: 'uppercase' }, `${i + 1} of ${total}`) : null,
+    ),
+    h('div', { flexWrap: 'wrap', marginTop: 20, fontFamily: 'Anton', fontSize: 88, lineHeight: 0.95, textTransform: 'uppercase' },
+      words.map((w, n) => h('div', { color: w === '815' ? C.accent : C.ink, marginRight: n < words.length - 1 ? 20 : 0 }, w)),
+    ),
+    tape(dateText, 42, { marginTop: 18, marginLeft: -4 }),
+  );
+}
+export const headerH = (title, dateText) => measure(headerEl(title, dateText, 0, 2), INNER);
 
-export const footerEl = (f) => footer(f.W, { safeBottom: f.safeBottom, inner: innerOf(f), note: 'Playing soon? Send it in:' });
+export const footerEl = (f) => footer(f.W, { safeBottom: f.safeBottom, note: 'Playing soon? Send it in:' });
 
 export const bodyRoom = (f, hdr) => f.H - f.safeTop - f.safeBottom - TOP - hdr - GAP * 2 - FOOTER_H;
 
@@ -118,8 +126,8 @@ export function pageEl(f, title, dateText, items, d, i, total) {
     'div',
     { width: f.W, height: f.H, background: C.bg, flexDirection: 'column', alignItems: 'center', overflow: 'hidden' },
     h('div', { width: f.W, height: f.safeTop + TOP, flexShrink: 0 }),
-    headerEl(title, dateText, i, total, innerOf(f)),
-    h('div', { width: innerOf(f), flexGrow: 1, marginTop: GAP, marginBottom: GAP, flexDirection: 'column' }, items.map((it) => itemEl(it, d))),
+    headerEl(title, dateText, i, total),
+    h('div', { width: INNER, flexGrow: 1, marginTop: GAP, marginBottom: GAP, flexDirection: 'column' }, items.map((it) => itemEl(it, d))),
     footerEl(f),
   );
 }

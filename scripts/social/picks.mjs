@@ -5,7 +5,8 @@
 //   5. Big, topical or holiday events, named ones like "Final Acoustic Fest" too
 //   6. Other music acts, venues that haven't been picked lately first
 //   7. Other event types: comedy, bingo, karaoke, open mics, weekly nights
-//   8. Upcoming live music, soonest first (the image shows its day)
+//   8. Upcoming live music: The Music Box and Mary's Place first, then the
+//      soonest (the image shows their days, in date order)
 //   9. Last resort: a bare "Live Music" with no act
 // One spot per venue. Where several acts play one venue, the one with two sets
 // is picked; the others are alternates.
@@ -76,8 +77,8 @@ function shuffle(s) {
  */
 export function rankPicks({ date, tonight, week, recent }) {
   const rows = [
-    ...tonight.map((e) => ({ e, step: stepOf(e), sub: 0, day: '' })),
-    ...week.map((e) => ({ e, step: 8, sub: stepOf(e), day: e.date })),
+    ...tonight.map((e) => ({ e, step: stepOf(e), sub: 0, first: 0, day: '' })),
+    ...week.map((e) => ({ e, step: 8, sub: stepOf(e), first: stepOf(e) === 3 || stepOf(e) === 4 ? 0 : 1, day: e.date })),
   ].map((r) => ({
     ...r,
     sets: r.e.times?.length > 1 ? 1 : 0,
@@ -87,7 +88,7 @@ export function rankPicks({ date, tonight, week, recent }) {
     tie: shuffle(`${date}${r.e.id}`),
   }));
   const compare = (a, b) =>
-    a.step - b.step || a.day.localeCompare(b.day) || a.sub - b.sub || b.score - a.score || b.rest - a.rest || a.tie - b.tie;
+    a.step - b.step || a.first - b.first || a.day.localeCompare(b.day) || a.sub - b.sub || b.score - a.score || b.rest - a.rest || a.tie - b.tie;
   rows.sort(compare);
   // A venue's spot goes to its act with two sets, if it has one.
   const twoSets = new Set(rows.filter((r) => r.sets && r.step < 8).map((r) => r.e.venue));
@@ -148,6 +149,11 @@ export function resolvePicks({ saved, date, tonight, week, recent, why, keepAlte
   });
   const full = picks.filter(Boolean);
   for (const e of ranked) if (full.length < PICKS && !full.some((p) => p.venue === e.venue)) full.push(e);
+  // Fresh suggestions list upcoming shows in date order. Saved spots don't move.
+  if (!saved) {
+    const later = full.filter((e) => week.includes(e)).sort((a, b) => a.date.localeCompare(b.date) || a.startTime.localeCompare(b.startTime));
+    full.splice(0, full.length, ...full.filter((e) => !week.includes(e)), ...later);
+  }
   const free = ranked.filter((e) => !full.includes(e));
   const atPicked = (e) => full.some((p) => p.venue === e.venue) && !week.includes(e);
   const alternates = saved && keepAlternates

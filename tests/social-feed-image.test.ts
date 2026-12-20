@@ -1,13 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { feedImage, keepBands, posterTime, posterVenue } from '../scripts/social/feed-image.mjs';
+import { feedImage, keepBands, posterEvent, posterTime, posterVenue } from '../scripts/social/feed-image.mjs';
 import { png } from '../scripts/social/lib.mjs';
 import { outsideSides } from './helpers/margins.ts';
 
 const CROP = [135, 1215]; // the centre 1080x1080 of 1080x1350
 const act = (name: string, venue = "Mary's Place", o = {}) => ({ name, when: '8 PM', venue, ...o });
 const base = {
-  headline: ['Going out', 'tonight?'], dateText: 'Wednesday, December 23',
+  headline: 'Going out tonight?', pink: 'tonight?', dateText: 'Wednesday, December 23',
   bar: ["See tonight's full lineup at 815live.com", 'Plus karaoke, comedy, bingo + DJ nights all week'],
 };
 const sets = (...s: string[][]) => ({ startTime: s[0][0], times: s.map(([t]) => t), slots: s.map(([startTime, endTime]) => ({ startTime, endTime })) });
@@ -42,7 +42,7 @@ test('feed image: five acts; a bill too long for one 40 px line wraps to two; al
     ],
   });
   assert.deepEqual(img.boxes.acts.map((a) => a.lines), [1, 1, 1, 1, 2]);
-  assert.ok(img.boxes.acts.slice(0, 4).every((a) => a.nameSize >= 60), JSON.stringify(img.boxes.acts));
+  assert.ok(img.boxes.acts.slice(0, 4).every((a) => a.nameSize === 58), JSON.stringify(img.boxes.acts));
   assert.ok(img.boxes.acts[4].nameSize >= 40);
   inCropAndApart(img);
   await marginsClean(img);
@@ -71,7 +71,7 @@ test('feed image: five very long names and venues still fit, uncut and apart', a
 });
 
 test('feed image: the longest weekday headline and bar stay inside the margins', async () => {
-  const img = await feedImage({ ...base, headline: ['Going out', 'Wednesday?'], bar: ["See Wednesday's full lineup at 815live.com", 'Plus karaoke, DJ nights, trivia + open mics all week'], acts: [act('A')] });
+  const img = await feedImage({ ...base, headline: 'Wednesday + coming up', pink: 'Wednesday', bar: ["See Wednesday's full lineup at 815live.com", 'Plus karaoke, DJ nights, trivia + open mics all week'], acts: [act('A')] });
   inCropAndApart(img);
   await marginsClean(img);
 });
@@ -106,4 +106,25 @@ test('feed image: "downtown" is added only when the line still fits at full size
 
 test('feed image: a doors time says so', () => {
   assert.equal(posterTime({ ...sets(['19:00']), startIsDoors: true }), 'Doors 7 PM');
+});
+
+test('feed image: a quiet night in the style of Dec 20, all inside the margins', async () => {
+  const img = await feedImage({
+    ...base, headline: 'Tonight + coming up', pink: 'Tonight', quiet: true, dateText: 'Sunday, December 20',
+    bar: ['See the full week at 815live.com', 'Karaoke, bingo, trivia + open mics too'],
+    acts: [
+      act('Ginja Jesus + RSN Hendo + HOPE! + Goofy Tooth + Lil KS', 'District', { event: 'Toy Drive' }), act('Open Stage'), act('Karaoke', "Whiskey's Roadhouse"),
+      act('Long-Shot Unplugged', 'Abreo', { day: 'Wed, Dec 23' }), act('Miles Nielsen + Kelly Steward', 'The Music Box', { day: 'Wed, Dec 23', when: '7:30 PM' }),
+    ],
+  });
+  assert.deepEqual(img.boxes.acts.map((a) => [a.lines, a.nameSize, a.subSize]), [[2, 48, 36], [1, 56, 36], [1, 56, 36], [1, 56, 36], [1, 56, 36]]);
+  inCropAndApart(img);
+  await marginsClean(img);
+});
+
+test('poster event: drops the act name the row already shows', () => {
+  assert.equal(posterEvent('The Ginja Jesus Toy Drive', ['Ginja Jesus', 'RSN Hendo']), 'Toy Drive');
+  assert.equal(posterEvent('Christmas Onesie Party', ['Osiris']), 'Christmas Onesie Party');
+  assert.equal(posterEvent('Rock with Mana Kintorso and Friends', ['Mana Kintorso']), 'Rock with Mana Kintorso and Friends');
+  assert.equal(posterEvent(undefined, ['A']), undefined);
 });

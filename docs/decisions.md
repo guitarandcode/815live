@@ -2545,3 +2545,30 @@ Fifteen files (Thu Dec 17 2026; weekdays checked against dates).
   pages are still drawn, as working files in `social/reel-frames/`.
 - `sharp` (already installed through Astro) is now a listed dev dependency: it
   writes the JPG.
+- **Event names stay when an act's name is inside them** (user, 2026-12-20): "The
+  Ginja Jesus Toy Drive" was dropped because it names Ginja Jesus. The daily image,
+  Stories, Reel and post texts now show the whole title whenever it adds something
+  the act names don't (`eventName` in `src/lib/names.ts`). "An Evening with A & B"
+  beside A and B still adds nothing. When such an event leads the post, it opens
+  it: "The Ginja Jesus Toy Drive is tonight at District, 6 PM, with ...".
+
+## Quiet nights, the Story and the Reel (2026-12-20, user)
+
+Built to the user's own Dec 20 poster, Story and Reel. Where this differs from "One
+image for the daily feed post" above, this stands.
+
+- **Quiet nights:** other event types fill the 5 spots, then upcoming shows: The Music
+  Box and Mary's Place first, then the soonest, printed in date order. The headline
+  is then "Tonight + coming up", and the bar's second line "Karaoke, bingo, trivia +
+  open mics too". An upcoming show gives its day with the time, in pink.
+- **The poster shortens an event named after an act** whose name is right above it:
+  "Toy Drive". The posts give the full name. "Long-Shot Unplugged" is the act's name
+  in both.
+- **The Story and the Reel show the same 5 acts as the poster,** one of each, even on
+  busy nights. The Stories with the whole lineup and the old multi-page Reel are gone;
+  the whole lineup is in the post texts and on the site.
+- **Reel:** 15 s, same music; the acts come in one at a time, all by 3 s, then it holds.
+  Its last frame is the Story image.
+- **Margins on the Story and the Reel:** x=162-918, y=220-1536 (this replaces 130-950
+  on Stories). A test fails on anything outside.
+- The group post's upcoming shows are the poster's.

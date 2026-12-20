@@ -243,11 +243,11 @@ Rendered from `data/` with satori + resvg (no browser needed). Output goes to
 `social/` (gitignored).
 
 ```sh
-npm run social:tonight                      # today's "Tonight in the 815" post, Stories + captions
+npm run social:tonight                      # today's post image, Story + captions
 npm run social:swap 2 6                     # change a show on the feed image (see below)
 npm run social:tonight -- --date 2026-10-31 # any date
 npm run social:nye                          # New Year's Eve guide images and texts; rerun each posting day
-npm run social:reel                         # today's lineup as a 9:16 Reel + short caption (needs ffmpeg)
+npm run social:reel                         # today's 5 shows as a 9:16 Reel + short caption (needs ffmpeg)
 npm run social:brand                        # profile picture + FB cover (docs/redesign/social/), public/og.png, intro post (social/brand/)
 npm run social:archive                      # move past days' tonight-* files to social/archive/YYYY-MM/
 npm run social:handles                      # venues with missing or unverified social handles
@@ -255,7 +255,7 @@ npm run social:handles                      # venues with missing or unverified 
 
 Each run makes the feed post, `tonight-YYYY-MM-DD.jpg`: always exactly one
 1080x1350 image (Facebook crops several into a collage): "Going out tonight?",
-5 shows, and a bar pointing to the site. The headline, the shows and the bar stay inside the centre 1080x1080, so a square crop keeps them. The run
+5 shows, and a bar pointing to the site ("Tonight + coming up" when upcoming shows fill it). The headline, the shows and the bar stay inside the centre 1080x1080, so a square crop keeps them. The run
 prints the 5 picks (1-5) and the alternates (6 and up); to change one:
 
 ```sh
@@ -273,13 +273,12 @@ suggested: `scripts/social/picks.mjs`. If an always-listed venue (Hard Rock, a
 VFW, The Music Box, Mary's Place) turns up after the picks were saved, the run
 prints "NOT ON THE IMAGE" with the command to add it.
 
-It also makes 1080x1920 Stories with the whole lineup
-(`tonight-YYYY-MM-DD-story.png`, content kept out of the top and bottom 250 px;
-a busy night splits onto `-story-1.png`, `-story-2.png`, marked "1 of 2").
-Shows are never cut off: names wrap or shrink and every block is measured
-before it's placed. Fonts are the woff files in `scripts/social/fonts/`, so
-every run renders the same. `social/reel-frames/` holds the Reel's working
-pages; don't post those. Next to the images, all ready to paste:
+It also makes one 1080x1920 Story with the same 5 shows
+(`tonight-YYYY-MM-DD-story.png`), text kept clear of the apps' buttons. The whole
+lineup is in the post texts and on the site. Names wrap or shrink, never cut off,
+and every block is measured before it's placed. Fonts are the woff files in
+`scripts/social/fonts/`, so every run renders the same. `social/reel-frames/`
+holds what the Reel reads. Next to the images, all ready to paste:
 
 - `tonight-YYYY-MM-DD-instagram.txt`: the Instagram caption. Venues whose Instagram
   is verified (`social.ig_verified` in `data/venues`) appear as @handle, and
@@ -307,9 +306,9 @@ The two caption files hold only the post text, ready to copy and paste;
 anything meant for you goes in the other files or the terminal. Tag priority
 is in `scripts/social/venue-tags.mjs`.
 
-`social:reel` turns the whole lineup's pages (`social/reel-frames/`) into
-`tonight-YYYY-MM-DD.mp4`: 1080x1920, H.264, 30 fps, 15 s, a slow 100→108% zoom,
-with the content kept out of the Reels UI (bottom 20%, right 15%). Its audio is
+`social:reel` turns the Story into `tonight-YYYY-MM-DD.mp4`: 1080x1920, H.264,
+30 fps, 15 s. The 5 acts come in one at a time, all by 3 s, then it holds; the last
+frame is the Story image. Its audio is
 `~/815live-sources/audio/reel.m4a` when that file exists (kept outside this
 public repo); otherwise the video is silent. `tonight-YYYY-MM-DD-reel.txt` is
 its short caption. The 9 AM / 5 PM timer runs it after the graphic.

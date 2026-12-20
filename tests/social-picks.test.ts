@@ -60,10 +60,14 @@ test('picks: one spot per venue, the act with two sets first', () => {
   assert.deepEqual(acts(r.alternates).slice(0, 2).sort(), ['One set', 'Third']);
 });
 
-test('picks: short nights fill with other events, then upcoming shows soonest first, then a bare "Live Music"', () => {
+test('picks: short nights fill with other events, then upcoming shows (The Music Box and Mary\'s Place first), then a bare "Live Music"', () => {
   const week = [row('Wed', { date: '2026-12-23' }), row('Mon', { date: '2026-12-21' }), row('Wed Box', { ...at.musicBox, date: '2026-12-23' })];
   const rows = [event('Live Music', 'live-music'), event('Karaoke', 'karaoke'), row('One'), event('Comedy Night', 'comedy')];
-  assert.deepEqual(acts(rank(rows, week)), ['One', 'Comedy Night', 'Karaoke', 'Mon', 'Wed Box', 'Wed', 'Live Music']);
+  assert.deepEqual(acts(rank(rows, week)), ['One', 'Comedy Night', 'Karaoke', 'Wed Box', 'Mon', 'Wed', 'Live Music']);
+  // Picked first, but listed in date order.
+  assert.deepEqual(acts(resolve(null, [row('One')], { week }).picks), ['One', 'Mon', 'Wed Box', 'Wed']);
+  // With one spot left, The Music Box gets it.
+  assert.equal(resolve(null, ['a', 'b', 'c', 'd'].map((x) => row(x)), { week }).picks[4].act, 'Wed Box');
   assert.deepEqual(rank([]), []);
 });
 

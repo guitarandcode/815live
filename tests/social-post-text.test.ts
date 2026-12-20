@@ -124,3 +124,14 @@ test('post text: several sets with every end known give their hours', () => {
   const e = row('Carson Hall', 'Hard Rock', { startTime: '18:00', times: ['18:00', '21:00'], slots: [{ startTime: '18:00', endTime: '20:00' }, { startTime: '21:00', endTime: '23:00' }] });
   assert.match(postText({ ...opts, others: [e] }).fb.join('\n'), /• Carson Hall at Hard Rock, 6 to 8 PM and 9 to 11 PM\n/);
 });
+
+test('post text: an event named after one of its acts opens the post, then the bill', () => {
+  const drive = row('Ginja Jesus + RSN Hendo + HOPE! + Goofy Tooth + Lil KS', 'District', { startTime: '18:00', eventTitle: 'The Ginja Jesus Toy Drive' });
+  const open = 'The Ginja Jesus Toy Drive is tonight at District, 6 PM, with Ginja Jesus, RSN Hendo, HOPE!, Goofy Tooth, and Lil KS.';
+  const { fb, instagram } = postText({ ...opts, picks: [drive] });
+  assert.equal(fb[0], open);
+  assert.equal(instagram[0], open);
+  assert.equal(postText({ ...opts, picks: [{ ...drive, ig: 'district' }] }).instagram[0], open.replace('at District', 'at @district'));
+  const solo = row('Mana Kintorso', 'District', { eventTitle: 'Rock with Mana Kintorso and Friends' });
+  assert.equal(postText({ ...opts, picks: [solo] }).fb[0], 'Rock with Mana Kintorso and Friends is tonight at District, 8 PM.');
+});

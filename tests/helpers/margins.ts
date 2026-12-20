@@ -1,15 +1,16 @@
 import sharp from 'sharp';
 
 // The share-safe sides: text and lines stay between these (user, 2026-12-19).
-const LEFT = 130;
-const RIGHT = 950;
+export const FEED_SIDES = [130, 950];
+/** The Story and the Reel (user, 2026-12-20). */
+export const TALL_SIDES = [162, 918];
 
 /**
- * Pixels outside x=130-950 that aren't plain background, as "x,y" (up to 5).
+ * Pixels outside `sides` (x=130-950 by default) that aren't plain background, as "x,y" (up to 5).
  * Text is ink on a flat band, so above the skyline each row's sides must match
  * its edge pixel; the skyline itself is skipped, and the strip below it checked.
  */
-export async function outsideSides(image: Buffer | string, { skyline, strip }: { skyline: number; strip: number }) {
+export async function outsideSides(image: Buffer | string, { skyline, strip, sides: [LEFT, RIGHT] = FEED_SIDES }: { skyline: number; strip: number; sides?: number[] }) {
   const { data, info } = await sharp(image).raw().toBuffer({ resolveWithObject: true });
   const bad: string[] = [];
   for (let y = 0; y < info.height && bad.length < 5; y++) {

@@ -7,7 +7,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
-import { outsideSides } from './helpers/margins.ts';
+import { TALL_SIDES, outsideSides } from './helpers/margins.ts';
 
 const D = '2026-12-19';
 type Show = { act?: string; title?: string; category?: string; date?: string; startTime?: string; status?: string; acts?: string[] };
@@ -45,13 +45,13 @@ async function oneImage(out: string) {
   assert.deepEqual([m.format, m.width, m.height, m.hasAlpha], ['jpeg', 1080, 1350, false]);
 }
 
-test('tonight: 20+ acts make one JPG, the whole night in the text; reel pages stay separate', async () => {
+test('tonight: 20+ acts make one JPG, the whole night in the text; one Story', async () => {
   const s = site([...acts(24), { title: 'Live Music' }]);
   const r = s.run();
   assert.equal(r.status, 0, r.text);
   await oneImage(s.out);
-  assert.ok(existsSync(join(s.out, 'reel-frames', `${D}-2.png`)));
-  assert.ok(existsSync(join(s.out, `tonight-${D}-story-2.png`)));
+  assert.deepEqual(readdirSync(join(s.out, 'reel-frames')), [`${D}.json`]);
+  assert.ok(existsSync(join(s.out, `tonight-${D}-story.png`)));
 
   const fb = s.read('-fb.txt');
   assert.match(top(fb), /^Band \wx is playing Venue \d+ tonight, 8 PM\.$/);
@@ -64,7 +64,7 @@ test('tonight: 20+ acts make one JPG, the whole night in the text; reel pages st
   assert.match(ig, /link in bio/);
   assert.doesNotMatch(ig, /\.com/);
   assert.ok(!existsSync(join(s.out, `tonight-${D}-fb-comment.txt`)));
-  assert.equal(readFileSync(join(s.out, 'reel-frames', `${D}-title.txt`), 'utf8'), 'Tonight in the 815 🎶\n');
+  assert.equal(JSON.parse(readFileSync(join(s.out, 'reel-frames', `${D}.json`), 'utf8')).caption, 'Tonight in the 815 🎶');
   assert.equal(s.read('-rockford-group.txt').match(/^Sat 12\/19/gm)!.length, 25);
   assert.equal((r.text.match(/^ {2}\d\. /gm) ?? []).length, 8);
   assert.match(s.read('-notes.txt'), /social:swap/);
@@ -184,7 +184,7 @@ test('tonight: suggestions for a later date are not saved until you swap', () =>
 test('tonight: a word like "Unplugged" beside the act is not shown as an event', () => {
   const s = site([{ act: 'Long-Shot', title: 'Long-Shot Unplugged' }]);
   s.run();
-  assert.equal(top(s.read('-fb.txt')), 'Long-Shot is playing Venue 0 tonight, 8 PM.');
+  assert.equal(top(s.read('-fb.txt')), 'Long-Shot Unplugged is playing Venue 0 tonight, 8 PM.');
   s.done();
 });
 
@@ -199,12 +199,14 @@ test('tonight: the bar counts what is left tonight, and names kinds from the nex
   const tooLate = { title: 'Comedy', category: 'comedy', date: '2026-12-27' };
   assert.equal(bar([...acts(6), bingo, tooLate]), "See tonight's full lineup at 815live.com / Plus bingo all week");
   assert.equal(bar([...acts(5), bingo]), 'See the full week at 815live.com / Plus bingo all week');
+  // Upcoming shows on the poster: the quiet-night wording.
+  assert.equal(bar([...acts(2), { act: 'Later', date: '2026-12-21' }, bingo, { ...bingo, title: 'Karaoke', category: 'karaoke' }]), 'See the full week at 815live.com / Karaoke + bingo too');
   // A coffee-shop set this morning isn't "more tonight".
   assert.equal(bar([...acts(5), { title: 'Live Music', startTime: '08:00' }]), 'See the full week at 815live.com');
   assert.equal(bar([...acts(5), { ...bingo, status: 'cancelled' }]), 'See the full week at 815live.com');
 });
 
-test('tonight: Stories keep text inside x=130-950, busy or quiet, with long names', async () => {
+test('tonight: one Story with the same 5 acts, inside x=162-918, busy or quiet, with long names', async () => {
   const long = 'The Extraordinarily Long Winded Acoustic Orchestra of Northern Illinois';
   for (const shows of [
     Array.from({ length: 22 }, (_, i) => ({ act: `${long} ${i}` })),
@@ -213,9 +215,19 @@ test('tonight: Stories keep text inside x=130-950, busy or quiet, with long name
     const s = site(shows);
     const r = s.run();
     assert.equal(r.status, 0, r.text);
-    const stories = readdirSync(s.out).filter((f) => f.includes('-story'));
-    assert.ok(stories.length);
-    for (const f of stories) assert.deepEqual(await outsideSides(join(s.out, f), { skyline: 1920 - 250 - 300, strip: 1920 - 250 - 84 }), [], f);
+    assert.deepEqual(readdirSync(s.out).filter((f) => f.includes('-story')), [`tonight-${D}-story.png`]);
+    assert.equal(JSON.parse(readFileSync(join(s.out, 'reel-frames', `${D}.json`), 'utf8')).poster.acts.length, 5);
+    assert.deepEqual(await outsideSides(join(s.out, `tonight-${D}-story.png`), { skyline: 1534, strip: 1750, sides: TALL_SIDES }), []);
     s.done();
   }
+});
+
+test('tonight: an event name with an act inside it reaches the posts', () => {
+  const s = site([{ acts: ['Ginja Jesus', 'Goofy Tooth'], title: 'The Ginja Jesus Toy Drive', startTime: '18:00' }]);
+  const r = s.run();
+  assert.equal(r.status, 0, r.text);
+  const open = (venue: string) => `The Ginja Jesus Toy Drive is tonight at ${venue}, 6 PM, with Ginja Jesus and Goofy Tooth.`;
+  assert.equal(top(s.read('-fb.txt')), open('Venue 0'));
+  assert.equal(top(s.read('-instagram.txt')), open('@venue0'));
+  s.done();
 });
