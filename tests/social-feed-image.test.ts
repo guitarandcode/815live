@@ -117,7 +117,7 @@ test('feed image: a quiet night in the style of Dec 20, all inside the margins',
       act('Long-Shot Unplugged', 'Abreo', { day: 'Wed, Dec 23' }), act('Miles Nielsen + Kelly Steward', 'The Music Box', { day: 'Wed, Dec 23', when: '7:30 PM' }),
     ],
   });
-  assert.deepEqual(img.boxes.acts.map((a) => [a.lines, a.nameSize, a.subSize]), [[2, 48, 36], [1, 56, 36], [1, 56, 36], [1, 56, 36], [1, 56, 36]]);
+  assert.deepEqual(img.boxes.acts.map((a) => [a.lines, a.nameSize, a.subSize]), [[1, 38, 36], [1, 49, 36], [1, 49, 36], [1, 50, 36], [1, 50, 36]]); // smaller since 2026-12-21: room for the Tonight and Coming up bands
   inCropAndApart(img);
   await marginsClean(img);
 });

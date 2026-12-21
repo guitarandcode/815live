@@ -36,6 +36,9 @@ export const TALL = {
 };
 const TITLE_INSET = 3; // the headline's letters start this far into its box
 const RULE = 3;
+// When tonight's acts and upcoming ones share the image, each group gets a
+// labelled band in place of its top rule, so later dates can't be missed (user, 2026-12-21).
+const BAND = { h: 52, size: 36, gap: 10 }; // gap: extra room under the band
 const NAME = { oneLine: 40, min: 28 };
 const SUB = { min: 26, floor: 24 };
 const GRAY = 32 / 36; // the event beside the venue, next to the venue's size
@@ -143,7 +146,10 @@ export async function feedImage({ headline, pink, dateText, acts, bar, quiet = f
 
   const barTop = f.skyline - f.bar.h;
   const bodyTop = Math.ceil(headerBottom) + f.headerGap;
-  const room = barTop - bodyTop;
+  // The first upcoming act after tonight's: a "Coming up" band goes above it.
+  const split = acts.findIndex((a) => a.day);
+  const banded = split > 0;
+  const room = barTop - bodyTop - (banded ? 2 * (BAND.h - RULE + BAND.gap) : 0);
   const barSize = [await fitted(f, bar[0], BOLD, f.bar.big), await fitted(f, bar[1], PLAIN, f.bar.small)];
 
   const rows = [];
@@ -175,10 +181,17 @@ export async function feedImage({ headline, pink, dateText, acts, bar, quiet = f
   const rules = [];
   const actEls = [];
   const actBoxes = [];
+  const band = (top, label) => place(top, { height: BAND.h, alignItems: 'center' },
+    h('div', { flexGrow: 1, height: RULE, background: C.ink }),
+    h('div', { background: C.ink, color: C.yellow, fontFamily: 'Anton', fontSize: BAND.size, lineHeight: 1, padding: '8px 18px 6px', textTransform: 'uppercase' }, label),
+    h('div', { flexGrow: 1, height: RULE, background: C.ink }));
   let y = bodyTop;
-  for (const r of rows) {
-    const rowH = equal ? pitch : r.h + frame + share;
-    rules.push(place(y, { height: RULE, background: C.ink }));
+  for (const [i, r] of rows.entries()) {
+    let rowH = equal ? pitch : r.h + frame + share;
+    if (banded && (i === 0 || i === split)) {
+      rules.push(band(y, i === 0 ? 'Tonight' : 'Coming up'));
+      rowH += BAND.h - RULE + BAND.gap;
+    } else rules.push(place(y, { height: RULE, background: C.ink }));
     // Sat on the bottom of its row, so the times line up down the page.
     const below = Math.max(PAD, Math.min((rowH - RULE - r.h) / 2, f.row.below));
     const top = y + rowH - below - r.h;
