@@ -1,0 +1,16 @@
+{
+  "name": "Culinary Underground",
+  "address": "416 S Main St",
+  "city": "Rockford",
+  "state": "IL",
+  "zip": "61101",
+  "lat": 42.26841,
+  "lng": -89.09652,
+  "website": "https://www.culinaryundergroundrockford.com/",
+  "description": "Venue on South Main Street in downtown Rockford.",
+  "social": {
+    "ig_verified": false,
+    "fb": "https://www.facebook.com/culinaryundergroundrockford",
+    "fb_verified": false
+  }
+}

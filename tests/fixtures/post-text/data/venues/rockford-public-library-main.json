@@ -1,0 +1,15 @@
+{
+  "name": "Rockford Public Library, Main Library",
+  "address": "215 N Wyman St",
+  "city": "Rockford",
+  "state": "IL",
+  "zip": "61101",
+  "lat": 42.27205,
+  "lng": -89.09288,
+  "website": "https://rockford.libnet.info/events",
+  "description": "Rockford Public Library's downtown main library on North Wyman Street.",
+  "social": {
+    "ig_verified": false,
+    "fb_verified": false
+  }
+}

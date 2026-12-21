@@ -1,0 +1,15 @@
+{
+  "venue": "marys-place",
+  "category": "open-mic",
+  "title": "Open Stage",
+  "weekday": "sunday",
+  "startTime": "19:00",
+  "endTime": "23:00",
+  "cover": null,
+  "checked": "2026-10-24",
+  "source": {
+    "type": "manual",
+    "url": "http://marysplacebar.com/calendar/",
+    "kind": "venue"
+  }
+}

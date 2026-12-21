@@ -20,7 +20,7 @@
 // aren't saved until the day itself, or until you swap one.
 //
 // Text: the Instagram caption -instagram.txt and the Facebook caption -fb.txt
-// (post-text.mjs: the 5 picks, then the rest of the night, in the user's style),
+// (post-text.mjs: the user's own format; tonight's whole lineup, then the poster's upcoming shows),
 // the image-tag list -tags.txt, the Facebook venues to tag by
 // hand -fb-tag-by-hand.txt and the Facebook group post -rockford-group.txt
 // (group-post.mjs), then a report of venues missing social handles or addresses.
@@ -43,7 +43,7 @@ import { mergeSlots } from './lineup.mjs';
 import { shortDay, timeText } from './flyer.mjs';
 import { render } from './lib.mjs';
 import { NOT_EVENT, recentVenues, resolvePicks, swapPicks } from './picks.mjs';
-import { barLines, isMorning, postText, questionFor } from './post-text.mjs';
+import { barLines, isMorning, postText } from './post-text.mjs';
 import { FB_TOP, IG_CAP, fbPage, handleStatus, igHandle, noEmDash, planTags } from './venue-tags.mjs';
 
 const ROOT = join(import.meta.dirname, '../..');
@@ -229,8 +229,8 @@ console.log(`Yellow bar: ${bar.filter(Boolean).join(' / ')}`);
 // Post files hold ONLY the post text, ready to paste (user rule, 2026-11-07):
 // tonight-DATE-instagram.txt is the Instagram caption (verified venues as
 // @handle) and -fb.txt the Facebook caption (plain venue names, never IG
-// handles; pasted @mentions don't link there). Their wording is post-text.mjs.
-// No web address in the Facebook texts (user, 2026-12-19). Anything meant for the poster goes elsewhere:
+// handles; pasted @mentions don't link there). Their wording is post-text.mjs,
+// the user's format: never change it unless asked (CLAUDE.md). Anything meant for the poster goes elsewhere:
 // -notes.txt (the picks, how to swap, artist Facebook Pages to tag; also
 // printed here), -tags.txt the Instagram handles to tag on the image, and
 // -fb-tag-by-hand.txt the top FB_TOP venues to tag by hand on Facebook (name
@@ -245,12 +245,12 @@ const appearances = [
 ];
 const plan = planTags(appearances, venues);
 
-// The post: the 5 picks, then the rest of the night grouped by kind.
+// The post (the user's format, post-text.mjs): the Reel's headline, TONIGHT with
+// every listing that night in start-time order, then the poster's COMING UP.
 const { fb: fbLines, instagram: igLines } = postText({
+  header: caption,
   picks: shown,
-  day: isToday ? 'tonight' : `on ${longDate}`,
   others: notPicked.map(named),
-  question: questionFor(date),
 });
 const pagesToTag = [...new Set([...events, ...upcoming].flatMap((e) => e.artistPages))];
 const pickLine = (e, n) => `  ${n}. ${isUpcoming(e) ? `${shortDay(e.date)}: ` : ''}${e.act} at ${e.venueName}, ${timeText(e)}`;

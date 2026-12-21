@@ -1,0 +1,16 @@
+{
+  "name": "Mary's Place",
+  "address": "602 N Madison St",
+  "city": "Rockford",
+  "state": "IL",
+  "zip": "61107",
+  "lat": 42.27354,
+  "lng": -89.08603,
+  "description": "Bar and live music spot on North Madison Street in downtown Rockford.",
+  "social": {
+    "ig": "marys_place_rkfd",
+    "ig_verified": true,
+    "fb": "https://www.facebook.com/marysplace/",
+    "fb_verified": true
+  }
+}

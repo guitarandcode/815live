@@ -70,6 +70,12 @@ area. Astro static site; data is one JSON file per record in `data/`
   them; saved in `social/picks/`, which scheduled runs never overwrite). Don't
   edit or delete those files. The Story and the Reel show the
   same 5; the full lineup is in the post text.
+- **The daily post texts are the user's format** (`-fb.txt`, `-instagram.txt`;
+  `scripts/social/post-text.mjs`, decisions 2026-12-21). Never change their
+  wording or format unless the user asks for that specific change in the
+  current session. Work on picks, images or listings doesn't count as
+  permission. `tests/social-post-text.test.ts` holds the format; don't
+  "fix" it to match a code change.
 - Before pushing: `npm test` and `npm run build` must pass. The daily bot
   also pushes, so `git pull --rebase` if a push is rejected.
 

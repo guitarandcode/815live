@@ -2526,7 +2526,8 @@ Fifteen files (Thu Dec 17 2026; weekdays checked against dates).
   that's cancelled, postponed, moved or delisted is replaced in its spot and
   reported ("PICK REPLACED"). An always-listed venue added after the picks were
   saved isn't forced in; the run prints "NOT ON THE IMAGE" and how to add it.
-- **Post text** (`scripts/social/post-text.mjs`) follows the user's own Dec 19
+- **Post text** (replaced 2026-12-21 by "The daily post text is the user's
+  format", below; kept for history) (`scripts/social/post-text.mjs`) follows the user's own Dec 19
   posts. The night's first pick with an event name opens it, then the other four,
   then "ALSO TONIGHT" with everything else (shows starting before noon left out).
   Instagram stops at 20 handles and 2,200 characters ("+ N more on our site").
@@ -2574,7 +2575,47 @@ image for the daily feed post" above, this stands.
   on Stories). A test fails on anything outside.
 - The group post's upcoming shows are the poster's.
 - **Facebook text closes with "Full week: 815live.com"** (2026-12-21, user); Instagram
-  keeps "Times, towns, and the rest of the week: link in bio."
+  keeps "Times, towns, and the rest of the week: link in bio." (Replaced the same
+  day by "The daily post text is the user's format", below.)
+
+## The daily post text is the user's format (2026-12-21, user)
+
+The one-image-post merge changed the wording of the daily Facebook and Instagram
+texts without being asked. The user posted Dec 20 and Dec 21 by hand in their own
+format, and that format is the user's. It replaces the Dec 19 "Post text" section
+and the Dec 21 "Full week: 815live.com" line above. Never change its wording or
+layout unless the user asks for that specific change in the current session
+(CLAUDE.md).
+
+- **Header:** the Reel's caption line from `tonight.mjs`: "Tonight + Coming Up in
+  the 815 🎶" with upcoming shows in the post, else "Tonight in the 815 🎶" (a
+  long date in place of "Tonight" for another date; "Coming Up in the 815 🎶"
+  when nothing is on tonight).
+- **TONIGHT:** one bullet per listing that night, the picks and everything else, in
+  start-time order (12:30 AM sets last). Start times only. Shows before noon stay
+  out, as before. "• Act at Venue, 7 PM"; a named event gives its name first and
+  the acts after the time: "• The Ginja Jesus Toy Drive at District, 6 PM: Ginja
+  Jesus + RSN Hendo + ...". The town goes in parentheses after the venue when it
+  isn't Rockford. A library branch goes in parentheses too: "Rockford Public
+  Library (Main Library)".
+- **COMING UP:** the poster's upcoming shows: "• Wed, Dec 23: A Holiday Evening
+  with Miles & Kelly (Miles Nielsen + Kelly Steward) at The Music Box, 7:30 PM".
+  An event name that is just the act's name, or that holds every act's full
+  name, is given once.
+- **Closing:** "Full week: https://815live.com" (Instagram: "Full week: link in
+  bio"), "Got a show? shows@815live.com", a blank line, then "#Rockford
+  #RockfordIL #LiveMusic #815" (Instagram adds the picks' town tags after
+  #RockfordIL). Instagram keeps its limits: 20 handles, 2,200 characters, "+ N
+  more on our site" when the list is cut.
+- **Gone:** the opening sentence about the top pick, "More good reasons to go out
+  tonight", "Downtown needs us too", "ALSO TONIGHT" and the rotating closing
+  question.
+- **Tests:** `tests/social-post-text.test.ts` runs the daily script on a snapshot
+  of the Dec 20 and Dec 21 listings (`tests/fixtures/post-text/`) and must give
+  the posted text line for line, without the hand-added "Doors at 5, $10, all
+  ages".
+- The group post (`group-post.mjs`) and the Reel caption (`reel.mjs`) have their
+  own formats and weren't changed.
 
 ## Inbox run (scheduled, 2026-12-21)
 

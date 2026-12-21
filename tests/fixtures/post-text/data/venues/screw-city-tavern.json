@@ -1,0 +1,17 @@
+{
+  "name": "Screw City Tavern",
+  "address": "4412 Manchester Dr",
+  "city": "Rockford",
+  "state": "IL",
+  "zip": "61109",
+  "lat": 42.23692,
+  "lng": -89.03127,
+  "website": "https://screwcitytavern.com/",
+  "description": "Neighborhood tavern on Manchester Drive in southeast Rockford.",
+  "social": {
+    "ig": "screwcitytavernrockford",
+    "ig_verified": true,
+    "fb": "https://www.facebook.com/SCTRockford/",
+    "fb_verified": true
+  }
+}

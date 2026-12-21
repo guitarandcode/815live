@@ -1,0 +1,18 @@
+{
+  "name": "Hard Rock Casino Rockford",
+  "address": "7801 E State St",
+  "city": "Rockford",
+  "state": "IL",
+  "zip": "61108",
+  "lat": 42.27119,
+  "lng": -88.96461,
+  "website": "https://casino.hardrock.com/rockford",
+  "description": "Casino off I-90 on Rockford's east side, with live music on its Hard Rock Cafe stage and in the Council Oak lounge.",
+  "social": {
+    "ig": "hardrockrockford",
+    "ig_verified": true,
+    "fb": "https://www.facebook.com/HardRockRockford",
+    "fb_verified": true,
+    "large": true
+  }
+}

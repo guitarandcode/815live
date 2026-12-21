@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-21",
+  "chosen": false,
+  "picks": [
+    {
+      "ids": [
+        "shows/2026-12-21-mulligans-pub-and-grill-winter-solstice-bingo"
+      ],
+      "act": "Winter Solstice Bingo",
+      "venue": "mulligans-pub-and-grill",
+      "venueName": "Mulligan's Pub & Grill",
+      "date": "2026-12-21"
+    },
+    {
+      "ids": [
+        "recurring/screw-city-tavern-name-that-tune"
+      ],
+      "act": "Name That Tune",
+      "venue": "screw-city-tavern",
+      "venueName": "Screw City Tavern",
+      "date": "2026-12-21"
+    },
+    {
+      "ids": [
+        "shows/2026-12-23-abreo-long-shot"
+      ],
+      "act": "Long-Shot",
+      "venue": "abreo",
+      "venueName": "Abreo",
+      "date": "2026-12-23"
+    },
+    {
+      "ids": [
+        "shows/2026-12-23-the-music-box"
+      ],
+      "act": "Miles Nielsen + Kelly Steward",
+      "venue": "the-music-box",
+      "venueName": "The Music Box",
+      "date": "2026-12-23"
+    },
+    {
+      "ids": [
+        "shows/2026-12-26-hard-rock-ronnie-nyles"
+      ],
+      "act": "Ronnie Nyles",
+      "venue": "hard-rock-casino-rockford",
+      "venueName": "Hard Rock Casino Rockford",
+      "date": "2026-12-26"
+    }
+  ],
+  "alternates": [
+    {
+      "ids": [
+        "shows/2026-12-21-rockford-public-library-main-cocoa-and-carols"
+      ],
+      "act": "Cocoa & Carols: A Winter Solstice Sing-Along",
+      "venue": "rockford-public-library-main",
+      "venueName": "Rockford Public Library, Main Library",
+      "date": "2026-12-21"
+    },
+    {
+      "ids": [
+        "recurring/culinary-underground-trivia-monday"
+      ],
+      "act": "Monday Trivia Night",
+      "venue": "culinary-underground",
+      "venueName": "Culinary Underground",
+      "date": "2026-12-21"
+    },
+    {
+      "ids": [
+        "shows/2026-12-23-poison-ivy-pub-emilio-salinas"
+      ],
+      "act": "Emilio Salinas",
+      "venue": "poison-ivy-pub",
+      "venueName": "Poison Ivy Pub",
+      "date": "2026-12-23"
+    }
+  ],
+  "replaced": []
+}

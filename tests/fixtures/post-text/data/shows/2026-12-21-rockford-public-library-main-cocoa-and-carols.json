@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-21",
+  "startTime": "15:00",
+  "endTime": "16:00",
+  "venue": "rockford-public-library-main",
+  "category": "other",
+  "title": "Cocoa & Carols: A Winter Solstice Sing-Along",
+  "artists": [],
+  "cover": null,
+  "checked": "2026-12-21",
+  "source": {
+    "type": "manual",
+    "url": "https://rockford.libnet.info/events",
+    "kind": "venue"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Abreo",
+  "address": "515 E State St",
+  "city": "Rockford",
+  "state": "IL",
+  "zip": "61104",
+  "lat": 42.26732,
+  "lng": -89.08691,
+  "website": "https://abreorockford.com",
+  "description": "Restaurant on East State Street in downtown Rockford.",
+  "social": {
+    "ig_verified": false,
+    "fb_verified": false
+  }
+}

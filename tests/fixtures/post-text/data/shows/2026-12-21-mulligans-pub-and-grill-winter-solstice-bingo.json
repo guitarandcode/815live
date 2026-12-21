@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-21",
+  "startTime": "19:00",
+  "endTime": "21:00",
+  "venue": "mulligans-pub-and-grill",
+  "category": "bingo",
+  "title": "Winter Solstice Bingo",
+  "artists": [],
+  "checked": "2026-12-21",
+  "source": {
+    "type": "manual",
+    "url": "https://www.facebook.com/mulligansPubandGrill",
+    "kind": "venue"
+  }
+}

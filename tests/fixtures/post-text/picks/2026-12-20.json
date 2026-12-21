@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-20",
+  "chosen": false,
+  "picks": [
+    {
+      "ids": [
+        "shows/2026-12-20-district-ginja-jesus-toy-drive"
+      ],
+      "act": "Ginja Jesus + RSN Hendo + HOPE! + Goofy Tooth + Lil KS",
+      "venue": "district",
+      "venueName": "District",
+      "date": "2026-12-20"
+    },
+    {
+      "ids": [
+        "recurring/marys-place-open-stage"
+      ],
+      "act": "Open Stage",
+      "venue": "marys-place",
+      "venueName": "Mary's Place",
+      "date": "2026-12-20"
+    },
+    {
+      "ids": [
+        "recurring/whiskeys-roadhouse-karaoke-sunday"
+      ],
+      "act": "Karaoke",
+      "venue": "whiskeys-roadhouse",
+      "venueName": "Whiskey's Roadhouse",
+      "date": "2026-12-20"
+    },
+    {
+      "ids": [
+        "shows/2026-12-23-abreo-long-shot"
+      ],
+      "act": "Long-Shot",
+      "venue": "abreo",
+      "venueName": "Abreo",
+      "date": "2026-12-23"
+    },
+    {
+      "ids": [
+        "shows/2026-12-23-the-music-box"
+      ],
+      "act": "Miles Nielsen + Kelly Steward",
+      "venue": "the-music-box",
+      "venueName": "The Music Box",
+      "date": "2026-12-23"
+    }
+  ],
+  "alternates": [],
+  "replaced": []
+}

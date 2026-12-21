@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-20",
+  "startTime": "18:00",
+  "venue": "district",
+  "category": "live-music",
+  "title": "The Ginja Jesus Toy Drive",
+  "artists": [
+    "ginja-jesus",
+    "rsn-hendo",
+    "hope-madison",
+    "goofy-tooth",
+    "lil-ks"
+  ],
+  "cover": 10,
+  "notes": "Doors 5 PM, music 6 PM. All ages. Toy drive.",
+  "checked": "2026-12-13",
+  "source": {
+    "type": "manual",
+    "kind": "venue"
+  }
+}

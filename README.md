@@ -282,11 +282,13 @@ holds what the Reel reads. Next to the images, all ready to paste:
 
 - `tonight-YYYY-MM-DD-instagram.txt`: the Instagram caption. Venues whose Instagram
   is verified (`social.ig_verified` in `data/venues`) appear as @handle, and
-  it points to the link in the bio. Same wording as the Facebook post
-  (`scripts/social/post-text.mjs`): one show opens it, then the other picks,
-  then the rest of the night and a question that changes daily.
+  it says "Full week: link in bio". Same format as the Facebook post
+  (`scripts/social/post-text.mjs`, the user's own format; never changed unless
+  the user asks): the headline, TONIGHT with every listing that night in
+  start-time order, COMING UP with the poster's upcoming shows, then the
+  closing lines and hashtags.
 - `tonight-YYYY-MM-DD-fb.txt`: the Facebook caption, with plain venue names
-  (no Instagram handles) and no web address; it's on the poster.
+  (no Instagram handles) and "Full week: https://815live.com".
 - `tonight-YYYY-MM-DD-tags.txt`: Instagram handles to tag on the image, the
   ones the caption doesn't mention first.
 - `tonight-YYYY-MM-DD-fb-tag-by-hand.txt`: up to 5 venues to tag by hand on
