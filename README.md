@@ -243,51 +243,72 @@ Rendered from `data/` with satori + resvg (no browser needed). Output goes to
 `social/` (gitignored).
 
 ```sh
-npm run social:tonight                      # today's "Tonight in the 815" post + caption
+npm run social:tonight                      # today's post image, Story + captions
+npm run social:swap 2 6                     # change a show on the feed image (see below)
 npm run social:tonight -- --date 2026-10-31 # any date
 npm run social:nye                          # New Year's Eve guide images and texts; rerun each posting day
-npm run social:reel                         # today's graphic as a 15 s 9:16 Reel + short caption (needs ffmpeg)
+npm run social:reel                         # today's 5 shows as a 9:16 Reel + short caption (needs ffmpeg)
 npm run social:brand                        # profile picture + FB cover (docs/redesign/social/), public/og.png, intro post (social/brand/)
 npm run social:archive                      # move past days' tonight-* files to social/archive/YYYY-MM/
 npm run social:handles                      # venues with missing or unverified social handles
 ```
 
-Each run makes a 1080x1350 feed image (`tonight-YYYY-MM-DD.png`) and a
-1080x1920 Story (`tonight-YYYY-MM-DD-story.png`, content kept out of the top
-and bottom 250 px). A busy night first tightens the layout, then splits onto
-`-1.png`, `-2.png` (and `-story-1.png`, `-story-2.png`), marked "1 of 2"; post
-the feed ones together as one album. Shows are never cut off: acts wrap and
-every block is measured before it's placed. Fonts are the woff files in
-`scripts/social/fonts/`, so every run renders the same. Next to them, all
-ready to paste: Next to them, all ready to paste:
+Each run makes the feed post, `tonight-YYYY-MM-DD.jpg`: always exactly one
+1080x1350 image (Facebook crops several into a collage): "Going out tonight?",
+5 shows, and a bar pointing to the site ("Tonight + coming up" when upcoming shows fill it). The headline, the shows and the bar stay inside the centre 1080x1080, so a square crop keeps them. The run
+prints the 5 picks (1-5) and the alternates (6 and up); to change one:
+
+```sh
+npm run social:swap 2 6                       # put number 6 in spot 2
+npm run social:swap 1 3                       # trade spots 1 and 3
+npm run social:swap 2 groove hotel            # any listed show, by act or venue name
+npm run social:swap 2 6 -- --date 2026-12-24  # another date
+```
+
+That rewrites the image and texts. Picks are saved in
+`social/picks/YYYY-MM-DD.json` and every later run keeps them; a pick is only
+replaced when its show is cancelled, postponed, moved or no longer listed, and
+the run says so ("PICK REPLACED", also in the notes file). How shows are
+suggested: `scripts/social/picks.mjs`. If an always-listed venue (Hard Rock, a
+VFW, The Music Box, Mary's Place) turns up after the picks were saved, the run
+prints "NOT ON THE IMAGE" with the command to add it.
+
+It also makes one 1080x1920 Story with the same 5 shows
+(`tonight-YYYY-MM-DD-story.png`), text kept clear of the apps' buttons. The whole
+lineup is in the post texts and on the site. Names wrap or shrink, never cut off,
+and every block is measured before it's placed. Fonts are the woff files in
+`scripts/social/fonts/`, so every run renders the same. `social/reel-frames/`
+holds what the Reel reads. Next to the images, all ready to paste:
 
 - `tonight-YYYY-MM-DD-instagram.txt`: the Instagram caption. Venues whose Instagram
-  is verified (`social.ig_verified` in `data/venues`) appear as @handle on
-  every line, at most 20 @mentions in all, and the calendar line says "link
-  in bio".
+  is verified (`social.ig_verified` in `data/venues`) appear as @handle, and
+  it points to the link in the bio. Same wording as the Facebook post
+  (`scripts/social/post-text.mjs`): one show opens it, then the other picks,
+  then the rest of the night and a question that changes daily.
 - `tonight-YYYY-MM-DD-fb.txt`: the Facebook caption, with plain venue names
-  (no Instagram handles).
+  (no Instagram handles) and no web address; it's on the poster.
 - `tonight-YYYY-MM-DD-tags.txt`: Instagram handles to tag on the image, the
-  ones that didn't fit in the caption first.
-- `tonight-YYYY-MM-DD-fb-tag-by-hand.txt`: the top 5 venues to tag by hand on
-  Facebook (`social.fb_verified`), with their page URLs.
+  ones the caption doesn't mention first.
+- `tonight-YYYY-MM-DD-fb-tag-by-hand.txt`: up to 5 venues to tag by hand on
+  Facebook (`social.fb_verified`), the picks' venues first, with page URLs.
 - `tonight-YYYY-MM-DD-rockford-group.txt`: the post for the Facebook group
   "What's Happening in Rockford IL?" (posted from a personal profile). Same
-  lineup as the `-fb.txt` caption, one line per event with day/date, time,
+  lineup as the Facebook post plus morning shows, one line per event with day/date, time,
   act, venue, street address and town (state too when not Illinois), then
   "Full list: 815live.com". The group declines posts without typed
   locations; venues with no `address` are listed in the terminal.
 
-- `tonight-YYYY-MM-DD-notes.txt`: notes for you, not for posting: artist
-  Facebook Pages worth tagging (also printed to the terminal).
+- `tonight-YYYY-MM-DD-notes.txt`: notes for you, not for posting: the
+  picks and alternates, any replaced pick, and artist Facebook Pages worth
+  tagging (also printed to the terminal).
 
 The two caption files hold only the post text, ready to copy and paste;
 anything meant for you goes in the other files or the terminal. Tag priority
 is in `scripts/social/venue-tags.mjs`.
 
-`social:reel` turns that graphic (page 1 on busy nights) into
-`tonight-YYYY-MM-DD.mp4`: 1080x1920, H.264, 30 fps, 15 s, a slow 100→108% zoom,
-with the content kept out of the Reels UI (bottom 20%, right 15%). Its audio is
+`social:reel` turns the Story into `tonight-YYYY-MM-DD.mp4`: 1080x1920, H.264,
+30 fps, 15 s. The 5 acts come in one at a time, all by 3 s, then it holds; the last
+frame is the Story image. Its audio is
 `~/815live-sources/audio/reel.m4a` when that file exists (kept outside this
 public repo); otherwise the video is silent. `tonight-YYYY-MM-DD-reel.txt` is
 its short caption. The 9 AM / 5 PM timer runs it after the graphic.

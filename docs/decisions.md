@@ -2494,3 +2494,84 @@ Fifteen files (Thu Dec 17 2026; weekdays checked against dates).
   Righteous Brothers, 7th Heaven and Dirty Pop, set by hand in `BIG_ONES`
   (`scripts/social/nye.mjs`). The whole list, those three included, runs in time
   order from page 2. The web page and post texts don't have the section.
+
+## One image for the daily feed post (2026-12-19, user)
+
+- **Replaces "music is never dropped" (2026-10-28) for the feed image only.**
+  Facebook crops a multi-page post into a collage that cuts the text off on
+  both sides, so the feed post is now exactly one 1080x1350 JPG,
+  `social/tonight-DATE.jpg`: "Going out tonight?", 5 acts, and a yellow bar
+  pointing to the site. The site still lists everything, and so do the Stories,
+  the Reel, the group post and the post text. The numbered feed pages
+  (`-1.png`, `-2.png`) are gone. (A 3-act version was drafted and replaced the
+  same day, before anything went live.)
+- **Pick order** (`scripts/social/picks.mjs`): 1 Hard Rock Casino, 2 any VFW
+  event, 3 The Music Box, 4 Mary's Place, 5 big, topical or holiday events
+  (named events like "Final Acoustic Fest" too), 6 other music acts by how long
+  ago the venue was last picked, 7 other event types, then upcoming live music
+  with its day. The first four are always listed when they have an act that
+  night; their karaoke and open mics don't count (a VFW's do). One spot per
+  venue, even on a short night. With several acts at one venue, the one with two
+  sets is picked and the others are alternates.
+- **Centred, with 130 px sides** (user, same day). Facebook trims about 98 px off
+  each side of a 1080x1350 image shared to a group. Everything is centred and
+  text and lines stay between x=130 and 950, on the Stories too; a test fails on
+  any ink outside. The Reel's pages and the New Year's Eve images keep 64 px.
+- **An act with several sets shows its hours** when every end time is listed
+  ("6-8 + 9-11 PM"; "6 to 8 PM and 9 to 11 PM" in the posts), as in the user's
+  sample. One set shows just its start.
+- **Saved picks** live in `social/picks/DATE.json`. Later runs keep them, and
+  `npm run social:swap 2 6` changes one. Untouched suggestions are saved too,
+  from the day's first run, so the 5 PM run doesn't change a posted image. A pick
+  that's cancelled, postponed, moved or delisted is replaced in its spot and
+  reported ("PICK REPLACED"). An always-listed venue added after the picks were
+  saved isn't forced in; the run prints "NOT ON THE IMAGE" and how to add it.
+- **Post text** (`scripts/social/post-text.mjs`) follows the user's own Dec 19
+  posts. The night's first pick with an event name opens it, then the other four,
+  then "ALSO TONIGHT" with everything else (shows starting before noon left out).
+  Instagram stops at 20 handles and 2,200 characters ("+ N more on our site").
+  Facts come only from the listing and the venue's record ("downtown"). The
+  user's sign-off, jokes and lines like "Good music, good cause" stay out of the
+  automatic text; they're added by hand. The last line is one of 14 short
+  questions in turn (none repeats within 10 days), never asking for a like,
+  share, comment or tag.
+- **The yellow bar** says "See tonight's full lineup" only when there are more
+  shows tonight than the poster lists (morning shows don't count), else "See the
+  full week". Its second line names only kinds listed from tonight through the
+  next 7 days.
+- **No web address in the Facebook post:** "the address is on the
+  poster". Instagram says the link is in the bio. (Replaced 2026-12-21: Facebook
+  now ends "Full week: 815live.com", see below.)
+- **The Reel is unchanged.** It was built from the numbered feed pages, so those
+  pages are still drawn, as working files in `social/reel-frames/`.
+- `sharp` (already installed through Astro) is now a listed dev dependency: it
+  writes the JPG.
+- **Event names stay when an act's name is inside them** (user, 2026-12-20): "The
+  Ginja Jesus Toy Drive" was dropped because it names Ginja Jesus. The daily image,
+  Stories, Reel and post texts now show the whole title whenever it adds something
+  the act names don't (`eventName` in `src/lib/names.ts`). "An Evening with A & B"
+  beside A and B still adds nothing. When such an event leads the post, it opens
+  it: "The Ginja Jesus Toy Drive is tonight at District, 6 PM, with ...".
+
+## Quiet nights, the Story and the Reel (2026-12-20, user)
+
+Built to the user's own Dec 20 poster, Story and Reel. Where this differs from "One
+image for the daily feed post" above, this stands.
+
+- **Quiet nights:** other event types fill the 5 spots, then upcoming shows: The Music
+  Box and Mary's Place first, then the soonest, printed in date order. The headline
+  is then "Tonight + coming up", and the bar's second line "Karaoke, bingo, trivia +
+  open mics too". An upcoming show gives its day with the time, in pink.
+- **The poster shortens an event named after an act** whose name is right above it:
+  "Toy Drive". The posts give the full name. "Long-Shot Unplugged" is the act's name
+  in both.
+- **The Story and the Reel show the same 5 acts as the poster,** one of each, even on
+  busy nights. The Stories with the whole lineup and the old multi-page Reel are gone;
+  the whole lineup is in the post texts and on the site.
+- **Reel:** 15 s, same music; the acts come in one at a time, all by 3 s, then it holds.
+  Its last frame is the Story image.
+- **Margins on the Story and the Reel:** x=162-918, y=220-1536 (this replaces 130-950
+  on Stories). A test fails on anything outside.
+- The group post's upcoming shows are the poster's.
+- **Facebook text closes with "Full week: 815live.com"** (2026-12-21, user); Instagram
+  keeps "Times, towns, and the rest of the week: link in bio."

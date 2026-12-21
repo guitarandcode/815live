@@ -13,6 +13,7 @@
     "test:build": "node --test --test-concurrency=1 tests/build.e2e.ts && npm run build",
     "ingest": "node scripts/ingest/run.ts",
     "social:tonight": "node scripts/social/tonight.mjs",
+    "social:swap": "node scripts/social/tonight.mjs --swap",
     "social:nye": "node scripts/social/nye.mjs",
     "social:reel": "node scripts/social/reel.mjs",
     "social:brand": "node scripts/social/brand-images.mjs",
@@ -39,6 +40,7 @@
     "@resvg/resvg-js": "^2.6.2",
     "@types/node": "^24.19.2",
     "satori": "^0.63.2",
+    "sharp": "^0.35.5",
     "typescript": "^6.0.3"
   }
 }

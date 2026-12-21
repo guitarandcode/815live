@@ -138,11 +138,35 @@ this palette (`C`), the fonts, `ticket()`, `wordmark()`, `tape()` and
 | Link preview (og:image) | 1200×630 | `npm run social:brand` | The cover's layout; written to `public/og.png`. |
 | Intro post, feed | 1080×1350 | `npm run social:brand` | `social/brand/intro.png` (not committed). Wordmark; "Who's playing tonight?" (Anton 116); "Now you know." on tape (76); 6px rule; subline (Atkinson 34, "Posted daily." 700 on its own line); Live bands, Karaoke, Open mics, Trivia & comedy as Anton 64 rows numbered 01–04 in pink, 6px rules top and bottom, 4px between; the lineup's footer with "Playing a show? Send it in:". |
 | Intro post, Story | 1080×1920 | `npm run social:brand` | `social/brand/intro-story.png`: same sizes, top and bottom 250 px clear (the safe area leaves only ~70 px more room than the feed). |
-| Daily lineup, feed | 1080×1350 | `npm run social:tonight` | See below. |
-| Daily lineup, Story | 1080×1920 | `npm run social:tonight` | Same, with the top and bottom 250 px kept clear (the black under the footer is the river continuing). |
+| Daily post, feed | 1080×1350 JPG | `npm run social:tonight` | One image, 5 shows. See "Daily post" below. |
+| Daily post, Story | 1080×1920 | `npm run social:tonight` | The same 5 shows; also the Reel's last frame. |
+| Daily post, Reel | 1080×1920, 15 s | `npm run social:reel` | The Story, its acts coming in one at a time. |
 | New Year's Eve guide | 1080×1350 and 1080×1920 | `npm run social:nye` | The daily flyer's rows at full size, pages marked 1/4. Page 1: two-line headline, date tape, counts, a hand-picked "Big ones" section, pink link bar and skyline, all the message inside the middle square. Later pages: small header, no skyline. |
 
-Daily lineup (`scripts/social/tonight.mjs`), as a show flyer:
+Daily post (`scripts/social/feed-image.mjs`): one feed image and one Story with
+the same 5 acts, everything centred. Only the paper, the bar and the skyline run
+full width. Feed: text and lines stay between x=130 and 950 (Facebook trims about
+98 px off each side in groups), and the headline, the shows and the bar stay in the
+centre 1080×1080 (y 135–1215) for square crops. Story and Reel: x=162–918,
+y=220–1536, clear of the apps' buttons. Tests check both.
+
+| Part | Font | Feed | Story, Reel |
+| --- | --- | --- | --- |
+| Wordmark | as the daily flyer | 58 px | 58 px |
+| Headline: "Going out tonight?", "tonight?" in pink; "Tonight + coming up", "Tonight" in pink, when upcoming shows fill the poster | Anton | 94 px | 94 px |
+| Date tape | Anton on yellow | 46 px | 50 px |
+| Act(s), up to 5 of them | Anton, uppercase; shrinks to fit one line down to 40, then wraps to two balanced lines. On a shared bill each band's name stays on one line | 58 px (56 with upcoming shows), two lines up to 48 | 63 px, two lines up to 58 |
+| Time (pink; an upcoming show's starts with its day, "Wed, Dec 23, 6 PM") and venue (ink) | Atkinson 700 | 36 px, down to 26 | 42 px, down to 26 |
+| Event name without the act's ("Toy Drive"), then town or "downtown"; upcoming shows give only the town | Atkinson 400, muted, beside the venue | 8/9 of the venue's size | same |
+| Rules above each act | ink | 3 px | 3 px |
+| Bar: "See tonight's full lineup at 815live.com" / "Plus karaoke, comedy, bingo + DJ nights all week". When all of tonight is on the poster, "See the full week at 815live.com"; with upcoming shows the second line is "Karaoke, bingo, trivia + open mics too". Only kinds listed in the next 7 days | Atkinson 700 / 400 | 38 / 32 px, 100 px tall | 42 / 36 px, 120 px tall |
+| Under the skyline | Atkinson 700 | "Playing soon? Send it in: shows@815live.com", 32 px | plain black |
+
+Reel (`reel-timing.mjs`): everything but the acts shows from the first frame. Each act
+rises 24 px and fades in over 0.4 s, one every 0.55 s from 0.3 s, all in by 2.9 s; then
+it holds to the end, with no zoom or fade out.
+
+Daily flyer (`scripts/social/flyer.mjs`; now only the New Year's Eve guide uses it):
 
 | Part | Font | Size |
 | --- | --- | --- |

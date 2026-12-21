@@ -68,6 +68,26 @@ export function titleBesideNames(title: string | undefined, names: string[]): st
   return rest && hasText(rest) ? rest : undefined;
 }
 
+// Words that say nothing new once the acts' names are taken out of a title.
+const FILLER = /\b(?:the|an?|and|with|w|at|by|s|presents|featuring|feat|ft|starring|evening|night|afternoon|live|music|acoustic|unplugged|solo|duo|trio|band)\b/g;
+
+/**
+ * The event name to show beside the acts: titleBesideNames, or the whole title
+ * when an act's name sits inside it and the rest still says something ("The
+ * Ginja Jesus Toy Drive"). Undefined when the title adds nothing ("An Evening
+ * with A & B" beside A and B). Used by the daily social posts.
+ */
+export function eventName(title: string | undefined, names: string[]): string | undefined {
+  const beside = titleBesideNames(title, names);
+  if (beside || !title) return beside;
+  let left = normName(title);
+  for (const name of names.map(normName).filter(Boolean).sort((a, b) => b.length - a.length)) {
+    if (within(name, left)) return undefined; // the title is part of a name
+    left = left.replace(new RegExp(`(?<![a-z0-9])${name.split(' ').join(' ?')}(?![a-z0-9])`, 'g'), ' ').trim();
+  }
+  return left.replace(FILLER, '').trim() ? title.trim() : undefined;
+}
+
 /** "Headliner with Opener, Opener" */
 export const billOf = ([head, ...rest]: string[]): string => (rest.length ? `${head} with ${rest.join(', ')}` : (head ?? ''));
 
