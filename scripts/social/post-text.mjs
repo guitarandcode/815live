@@ -144,7 +144,7 @@ export function postText({ picks, day, others, question }) {
   let shown = also.length;
   while (shown && instagram(shown).join('\n').length > IG_MAX) shown--;
   return {
-    fb: post((e) => e.venueName, 'Times, towns, and the rest of the week are on our site. The address is on the poster.'),
+    fb: post((e) => e.venueName, 'Full week: 815live.com'),
     instagram: instagram(shown),
   };
 }

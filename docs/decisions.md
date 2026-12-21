@@ -2540,7 +2540,8 @@ Fifteen files (Thu Dec 17 2026; weekdays checked against dates).
   full week". Its second line names only kinds listed from tonight through the
   next 7 days.
 - **No web address in the Facebook post:** "the address is on the
-  poster". Instagram says the link is in the bio.
+  poster". Instagram says the link is in the bio. (Replaced 2026-12-21: Facebook
+  now ends "Full week: 815live.com", see below.)
 - **The Reel is unchanged.** It was built from the numbered feed pages, so those
   pages are still drawn, as working files in `social/reel-frames/`.
 - `sharp` (already installed through Astro) is now a listed dev dependency: it
@@ -2572,3 +2573,5 @@ image for the daily feed post" above, this stands.
 - **Margins on the Story and the Reel:** x=162-918, y=220-1536 (this replaces 130-950
   on Stories). A test fails on anything outside.
 - The group post's upcoming shows are the poster's.
+- **Facebook text closes with "Full week: 815live.com"** (2026-12-21, user); Instagram
+  keeps "Times, towns, and the rest of the week: link in bio."

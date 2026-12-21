@@ -33,7 +33,7 @@ ALSO TONIGHT
 • Final Acoustic Fest at Screw City Tavern, 4 PM
 • DownShift at Rascals (Loves Park), 8 PM
 
-Times, towns, and the rest of the week are on our site. The address is on the poster.
+Full week: 815live.com
 
 Covers or originals?`);
   const ig = instagram.join('\n');
@@ -43,8 +43,11 @@ Covers or originals?`);
   assert.match(ig, /\n#Rockford #RockfordIL #LovesPark #LiveMusic #815$/);
 });
 
-test('post text: no web address, and no asides even for a fundraiser', () => {
-  for (const t of Object.values(postText(opts))) assert.doesNotMatch(t.join('\n'), /https?:|www\.|815live\.com|cause/i);
+test('post text: only Facebook gives the web address, bare; no asides even for a fundraiser', () => {
+  const { fb, instagram } = postText(opts);
+  for (const t of [fb, instagram]) assert.doesNotMatch(t.join('\n'), /https?:|www\.|cause/i);
+  assert.equal(fb.filter((l) => /815live\.com/.test(l)).join('|'), 'Full week: 815live.com');
+  assert.doesNotMatch(instagram.join('\n'), /815live\.com/);
   const picks = [row('Danny', "Katie's Cup", { eventTitle: 'VFW Christmas Party Fundraiser' })];
   assert.match(postText({ ...opts, picks }).fb[0], /^Danny is playing the VFW Christmas Party Fundraiser at Katie's Cup tonight, 8 PM\.$/);
 });
@@ -74,7 +77,7 @@ test('post text: a quiet night leads with tonight and puts upcoming shows under 
     row('Miles + Kelly', 'The Music Box', { startTime: '19:30', upcoming: 'Wed, Dec 23', downtown: true }),
   ];
   const fb = postText({ ...opts, picks, others: [] }).fb.join('\n');
-  assert.match(fb, /^Winter Solstice Bingo is tonight at Mulligan's, 7 PM\.\n\nCOMING UP\n• Wed, Dec 23: Miles \+ Kelly at The Music Box, 7:30 PM\n\nTimes, towns/);
+  assert.match(fb, /^Winter Solstice Bingo is tonight at Mulligan's, 7 PM\.\n\nCOMING UP\n• Wed, Dec 23: Miles \+ Kelly at The Music Box, 7:30 PM\n\nFull week: 815live\.com\n/);
   assert.doesNotMatch(fb, /Downtown|More good reasons|ALSO/);
 });
 

@@ -57,8 +57,8 @@ test('tonight: 20+ acts make one JPG, the whole night in the text; one Story', a
   assert.match(top(fb), /^Band \wx is playing Venue \d+ tonight, 8 PM\.$/);
   // The opener, 4 more picks and the other 20: everything once.
   assert.equal(fb.split('\n').filter((l) => l.startsWith('• ')).length, 24);
-  assert.match(fb, /The address is on the poster\./);
-  assert.doesNotMatch(fb, /@|\u2014|https?:|\.com/);
+  assert.match(fb, /\nFull week: 815live\.com\n/);
+  assert.doesNotMatch(fb.replace("Full week: 815live.com", ""), /@|\u2014|https?:|\.com/);
   const ig = s.read('-instagram.txt');
   assert.match(top(ig), /^Band \wx is playing @venue\d+ tonight/);
   assert.match(ig, /link in bio/);
