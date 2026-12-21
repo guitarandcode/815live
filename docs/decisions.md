@@ -2575,3 +2575,26 @@ image for the daily feed post" above, this stands.
 - The group post's upcoming shows are the poster's.
 - **Facebook text closes with "Full week: 815live.com"** (2026-12-21, user); Instagram
   keeps "Times, towns, and the rest of the week: link in bio."
+
+## Inbox run (scheduled, 2026-12-21)
+
+Fourteen files (Mon Dec 21 2026; weekdays checked against dates).
+
+- **New:** at District, Hip-Hop & R&B Bingo: Christmas Edition, Wed Dec 23,
+  7-9:30 PM (`bingo`; the DJ and host are left out), Wednesday After Next
+  Christmas Party, Wed Dec 23, doors 9 PM ("Vibes by Tydal Wave": `dj`,
+  existing `dj-tydal-wave`; the food vendor is left out), and Naughty vs Nice
+  Pajama Jam with DJ Nunu, Thu Dec 24, doors 9 PM (`dj`). Doors listed as the
+  start with a "Doors 9 PM" note, as for The Midwest Takeover. Emilio Salinas
+  at Poison Ivy Pub (Roscoe), Wed Dec 23, 5:30-8:30 PM. Pistol Pete at the
+  Grand Slam (Beloit), Sat Mar 20, 2027, 7-10 PM (the bar's own event).
+  Mustang's New Year's Eve with DJ JOZ (new artist `dj-joz`), Thu Dec 31,
+  9 PM, no cover (`cover: null`).
+- **Re-checked** (checked bumped, `source.file` added): Mulligan's Winter
+  Solstice Bingo (today; end 9 PM added), Shattered Gift Bingo Dec 23, Justin
+  Jones at Tipsy Hog Dec 26 (end 9 PM added), Whiskey's Roadhouse Sunday
+  karaoke (9 PM-1 AM; end added, host left out).
+- **Held:** CJ's Public House holiday parties (Dec 25, Dec 31) and Buchanan
+  St Pub's "Bad Santa" (Dec 25): no entertainment named. See needs-review.
+- **Skipped, not a show:** The Music Box holiday hours; an artist's album
+  cover-photo announcement.

@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-23",
+  "startTime": "19:00",
+  "endTime": "21:30",
+  "venue": "district",
+  "category": "bingo",
+  "title": "Hip-Hop & R&B Bingo: Christmas Edition",
+  "artists": [],
+  "checked": "2026-12-21",
+  "source": {
+    "type": "manual",
+    "kind": "venue",
+    "file": "venues/district/2026-12_hip-hop-rnb-bingo-dec-23.jpeg"
+  }
+}

@@ -6,10 +6,11 @@
   "title": "Gift Bingo",
   "artists": [],
   "cover": null,
-  "checked": "2026-12-13",
+  "checked": "2026-12-21",
   "source": {
     "type": "manual",
     "url": "https://www.facebook.com/events/989857590386557/",
-    "kind": "venue"
+    "kind": "venue",
+    "file": "venues/shattered-saloon/2026-12_gift-bingo-dec-23-event.png"
   }
 }

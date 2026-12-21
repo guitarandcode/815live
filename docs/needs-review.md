@@ -1191,3 +1191,29 @@ https://www.facebook.com/HardRockRockford
   https://www.facebook.com/marysmarketcafe
 - **The Lombardi Club**: The Rat Pack Review, 3-6 PM. The flyer says Wednesday
   (Dec 31, 2026 is a Thursday), and the town is unknown.
+
+## Inbox 2026-12-21 (scheduled): held items and questions
+
+- **CJ's Public House: holiday parties, Fri Dec 25 and Thu Dec 31.** The
+  bar's "Holiday Hours" graphic names an "Under the Lights Party" on Dec 25
+  (open 12 PM-2 AM) and an "NYE Party" on Dec 31 (open 10 AM-2 AM), with no
+  entertainment or start time. Not listed; both dates are in
+  `data/held.json`. Publish if music or another listed kind of night is
+  named, with a time. In `waiting/` as
+  `2026-12_cjs-public-house-holiday-hours.jpg`.
+- **Buchanan St Pub: "Bad Santa", Fri Dec 25, 7 PM** (follows the December
+  lineup item above). The pub's Facebook event ("Bad Santa Christmas Party")
+  says "We have secured a ton of unmarked, unclaimed freight all for YOU", so
+  Unclaimed Freight is a gift giveaway, not a band. No entertainment is
+  named, so it stays unlisted unless you want it as `other`. Your call;
+  otherwise drop the held entry. New screenshot in `waiting/` as
+  `2026-12_buchanan-st-pub-bad-santa-event.png`.
+- **District, Thu Dec 24: does the Pajama Jam replace The Hideaway (and
+  karaoke)?** District's "Naughty vs Nice Pajama Jam" with DJ Nunu, doors 9 PM,
+  is published. The weekly Thursday rules (karaoke 9 PM, The Hideaway with DJ
+  Nunu 9:30 PM) still show on Dec 24. If the Pajama Jam is that week's
+  Hideaway, or karaoke is off on Christmas Eve, add `2026-12-24` to the
+  rule's `skip`. Not changed.
+- **Mustang's Bar & Grill street number** (item from 2026-11-10): the bar's
+  New Year's Eve flyer (2026-12-21) also says 482 Gardner St, which matches
+  our record.

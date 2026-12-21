@@ -77,11 +77,25 @@
     "venue": "Buchanan St Pub, Belvidere",
     "act": "Bad Santa: Unclaimed Freight Christmas Party",
     "missing": [
-      "whether Unclaimed Freight is a band"
+      "your call: list it at all? The event page shows Unclaimed Freight is a gift giveaway, not a band; no entertainment named"
     ],
     "files": [
       "waiting/2026-12_buchanan-st-pub-december-lineup.png",
-      "waiting/2026-12_buchanan-st-pub-december-lineup-2.png"
+      "waiting/2026-12_buchanan-st-pub-december-lineup-2.png",
+      "waiting/2026-12_buchanan-st-pub-bad-santa-event.png"
+    ]
+  },
+  {
+    "id": "2026-12-25-cjs-public-house-under-the-lights",
+    "date": "2026-12-25",
+    "startTime": "12:00",
+    "venue": "CJ's Public House, Rockford",
+    "act": "Under the Lights Party",
+    "missing": [
+      "what the entertainment is (the graphic gives only opening hours, 12 PM-2 AM)"
+    ],
+    "files": [
+      "waiting/2026-12_cjs-public-house-holiday-hours.jpg"
     ]
   },
   {
@@ -95,6 +109,18 @@
     ],
     "files": [
       "waiting/2026-12_buchanan-st-pub-december-lineup-2.png"
+    ]
+  },
+  {
+    "id": "2026-12-31-cjs-public-house-nye",
+    "date": "2026-12-31",
+    "venue": "CJ's Public House, Rockford",
+    "act": "NYE Party",
+    "missing": [
+      "start time and what the entertainment is (the graphic gives only opening hours, 10 AM-2 AM)"
+    ],
+    "files": [
+      "waiting/2026-12_cjs-public-house-holiday-hours.jpg"
     ]
   },
   {

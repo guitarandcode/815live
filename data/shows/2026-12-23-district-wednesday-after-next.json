@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-23",
+  "startTime": "21:00",
+  "venue": "district",
+  "category": "dj",
+  "title": "Wednesday After Next Christmas Party",
+  "artists": [
+    "dj-tydal-wave"
+  ],
+  "notes": "Doors 9 PM.",
+  "checked": "2026-12-21",
+  "source": {
+    "type": "manual",
+    "kind": "venue",
+    "file": "venues/district/2026-12_wednesday-after-next-dec-23.jpeg"
+  }
+}

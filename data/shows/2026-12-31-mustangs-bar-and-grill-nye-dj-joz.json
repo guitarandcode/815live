@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-31",
+  "startTime": "21:00",
+  "venue": "mustangs-bar-and-grill",
+  "category": "dj",
+  "title": "New Year's Eve Celebration Party",
+  "artists": [
+    "dj-joz"
+  ],
+  "cover": null,
+  "checked": "2026-12-21",
+  "source": {
+    "type": "manual",
+    "kind": "venue",
+    "file": "venues/mustangs-bar-and-grill/2026-12_nye-dj-joz.png"
+  }
+}
