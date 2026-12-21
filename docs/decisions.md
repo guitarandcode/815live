@@ -2598,3 +2598,25 @@ Fourteen files (Mon Dec 21 2026; weekdays checked against dates).
   St Pub's "Bad Santa" (Dec 25): no entertainment named. See needs-review.
 - **Skipped, not a show:** The Music Box holiday hours; an artist's album
   cover-photo announcement.
+
+## Inbox run (scheduled, 2026-12-21, midday)
+
+One text file of venue-checked listings (Mon Dec 21 2026; weekdays checked).
+
+- **New venues** (Census matches): Culinary Underground, 416 S Main St,
+  Rockford, and Rockford Public Library's Main Library, 215 N Wyman St
+  (`rockford-public-library-main`, separate from the Nordlof Center).
+- **New:** Monday Trivia Night at Culinary Underground, weekly Mondays
+  7-9 PM, free (`trivia`; the venue's event page). Cocoa & Carols: A Winter
+  Solstice Sing-Along at the Main Library, today 3-4 PM, free: `other`. No
+  performer is named; a public carol sing-along is closer to karaoke than to
+  a music act (the Magtones sing-along on Dec 5 was `live-music` because a
+  band played it).
+- **Held:** Xtreme Bar Bingo at The Rock Bar & Grill (Beloit WI) today. The
+  7 PM is inferred from the bar's other nights, not stated. No venue record
+  yet. Its weekly nights are in needs-review, not added.
+- **Not listed** (the file itself says they're unconfirmed): a Janey's Lounge
+  Monday open mic, Trop Club Monday karaoke, and Murphy's Christmas Movie
+  Trivia on Dec 22.
+- The file covers three venues and has an open question, so it's in
+  `waiting/` as `2026-12_checked-listings-dec-21.txt`.

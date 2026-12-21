@@ -1,0 +1,22 @@
+{
+  "venue": "culinary-underground",
+  "category": "trivia",
+  "title": "Monday Trivia Night",
+  "weekday": "monday",
+  "startTime": "19:00",
+  "endTime": "21:00",
+  "cover": null,
+  "checked": "2026-12-21",
+  "source": {
+    "type": "manual",
+    "url": "https://www.culinaryundergroundrockford.com/event-calendar/monday-trivia-night",
+    "kind": "venue",
+    "also": [
+      {
+        "url": "https://www.facebook.com/culinaryundergroundrockford",
+        "kind": "venue"
+      }
+    ],
+    "file": "waiting/2026-12_checked-listings-dec-21.txt"
+  }
+}

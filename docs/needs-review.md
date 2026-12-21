@@ -1217,3 +1217,18 @@ https://www.facebook.com/HardRockRockford
 - **Mustang's Bar & Grill street number** (item from 2026-11-10): the bar's
   New Year's Eve flyer (2026-12-21) also says 482 Gardner St, which matches
   our record.
+
+## Inbox 2026-12-21 (scheduled, midday): The Rock Bar & Grill, Beloit
+
+- **Xtreme Bar Bingo, Mon Dec 21** (moved from its usual Thursday for
+  Christmas week). The Rock Bar & Grill, 101 Maple Ave, Beloit WI 53511 (no
+  venue record yet). Today's post gives no time; 7 PM is only inferred from
+  the bar's other nights, so it's not listed. In `data/held.json`.
+  https://www.facebook.com/TheRockBarAndGrill
+- **Weekly nights there** (from a schedule post of unknown date): Singo
+  (`bingo`) Tuesdays, trivia Wednesdays, Xtreme Bar Bingo Thursdays, all
+  7 PM. Not added as rules because the post's date is unknown. If they're
+  current, create the venue (Census geocode) and the three rules.
+- File: `waiting/2026-12_checked-listings-dec-21.txt`. It's also the source
+  of the published Culinary Underground trivia and library sing-along; when
+  this is settled, move it and update their `source.file`.
