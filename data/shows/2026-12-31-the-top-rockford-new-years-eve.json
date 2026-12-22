@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-31",
+  "startTime": "18:00",
+  "endTime": "01:00",
+  "venue": "the-top-rockford",
+  "category": "dj",
+  "title": "New Year's Eve 2026 Celebration",
+  "artists": [],
+  "cover": 85,
+  "notes": "Tickets $85 per person, with dinner (7-9 PM), a DJ and a midnight champagne toast.",
+  "checked": "2026-12-22",
+  "source": {
+    "type": "manual",
+    "url": "https://thetoprockford.com/event-calendar/new-year-s-eve-2026-celebration",
+    "kind": "venue"
+  }
+}

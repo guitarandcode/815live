@@ -14,20 +14,6 @@
     ]
   },
   {
-    "id": "2026-12-18-tipsys-tavern-dj-graves",
-    "date": "2026-12-18",
-    "startTime": "21:00",
-    "venue": "Tipsy's Tavern (town unknown)",
-    "act": "DJ Graves, Ugly Christmas Sweater Party",
-    "category": "dj",
-    "missing": [
-      "venue town and address"
-    ],
-    "files": [
-      "waiting/2026-12_tipsys-tavern-dj-graves-dec-18.jpg"
-    ]
-  },
-  {
     "id": "2026-12-18-ho-chunk-jones-and-owens-trio",
     "date": "2026-12-18",
     "venue": "Ho-Chunk Gaming Beloit",
@@ -76,6 +62,33 @@
     ]
   },
   {
+    "id": "2026-12-22-cjs-public-house-karaoke-bingo",
+    "date": "2026-12-22",
+    "startTime": "20:00",
+    "venue": "CJ's Public House",
+    "act": "Karaoke Bingo (weekly Tuesdays from Dec 22)",
+    "missing": [
+      "mixed night: karaoke, bingo or both? (then a weekly Tuesday rule)"
+    ],
+    "files": [
+      "waiting/2026-12_cjs-public-house-karaoke-bingo-tuesdays.png"
+    ]
+  },
+  {
+    "id": "2026-12-22-town-hall-lounge-christmas-bingo",
+    "date": "2026-12-22",
+    "startTime": "19:00",
+    "venue": "Town Hall Lounge (town unknown; Songkick says Loves Park)",
+    "act": "Christmas bingo",
+    "category": "bingo",
+    "missing": [
+      "venue address"
+    ],
+    "files": [
+      "waiting/2026-12_town-hall-lounge-christmas-bingo-dec-22.png"
+    ]
+  },
+  {
     "id": "2026-12-24-marys-market-roscoe",
     "date": "2026-12-24",
     "venue": "Mary's Market, Roscoe",
@@ -110,6 +123,35 @@
     ],
     "files": [
       "waiting/2026-12_cjs-public-house-holiday-hours.jpg"
+    ]
+  },
+  {
+    "id": "2026-12-26-tipsys-tavern-dj-graves",
+    "date": "2026-12-26",
+    "startTime": "21:00",
+    "endTime": "01:00",
+    "venue": "Tipsy's Tavern, Loves Park",
+    "act": "DJ Graves",
+    "category": "dj",
+    "missing": [
+      "flyer says \"Friday, December 26th\" but Dec 26, 2026 is a Saturday (old 2025 flyer?)"
+    ],
+    "files": [
+      "waiting/2026-12_tipsys-tavern-dj-graves-dec-26.jpg"
+    ]
+  },
+  {
+    "id": "2026-12-27-cjs-public-house-one-more-song-for-paulie",
+    "date": "2026-12-27",
+    "startTime": "19:00",
+    "venue": "CJ's Public House",
+    "act": "One More Song for Paulie (karaoke, celebration of life)",
+    "category": "karaoke",
+    "missing": [
+      "your call: list a public celebration-of-life karaoke night?"
+    ],
+    "files": [
+      "waiting/2026-12_cjs-public-house-celebration-of-life-dec-27.png"
     ]
   },
   {
@@ -182,17 +224,6 @@
     "act": "815 New Years Eve Players Ball",
     "missing": [
       "whether there is a DJ or live act"
-    ]
-  },
-  {
-    "id": "2026-12-31-the-top-embassy-suites",
-    "date": "2026-12-31",
-    "venue": "The Top, Embassy Suites, Rockford",
-    "act": "New Year's Eve Celebration",
-    "missing": [
-      "start time",
-      "what the entertainment is",
-      "price and age limit"
     ]
   },
   {

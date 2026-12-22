@@ -1,0 +1,14 @@
+{
+  "name": "Tipsy's Tavern",
+  "address": "6450 E Riverside Blvd",
+  "city": "Loves Park",
+  "state": "IL",
+  "zip": "61111",
+  "lat": 42.31874,
+  "lng": -88.99061,
+  "description": "Bar on East Riverside Boulevard in Loves Park.",
+  "social": {
+    "ig_verified": false,
+    "fb_verified": false
+  }
+}

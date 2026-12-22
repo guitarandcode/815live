@@ -1,0 +1,15 @@
+{
+  "name": "The Top Rooftop Bar & Lounge",
+  "address": "416 S Main St",
+  "city": "Rockford",
+  "state": "IL",
+  "zip": "61101",
+  "lat": 42.26841,
+  "lng": -89.09652,
+  "website": "https://www.thetoprockford.com/",
+  "description": "Rooftop bar and lounge on the 12th floor of the Embassy Suites Rockford Riverfront.",
+  "social": {
+    "ig_verified": false,
+    "fb_verified": false
+  }
+}

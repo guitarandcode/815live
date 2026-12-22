@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-25",
+  "startTime": "21:00",
+  "endTime": "01:00",
+  "venue": "district",
+  "category": "dj",
+  "title": "Drinksmas After Dark",
+  "artists": [
+    "dj-tydal-wave",
+    "dj-famous-shon"
+  ],
+  "checked": "2026-12-22",
+  "source": {
+    "type": "manual",
+    "kind": "venue",
+    "file": "venues/district/2026-12_drinksmas-after-dark-dec-25.png"
+  }
+}

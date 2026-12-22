@@ -6,10 +6,11 @@
   "artists": [
     "vj-eddiemix"
   ],
-  "checked": "2026-12-18",
+  "checked": "2026-12-22",
   "source": {
     "type": "manual",
     "url": "https://www.facebook.com/fozzysLP/",
-    "kind": "venue"
+    "kind": "venue",
+    "file": "venues/fozzys-bar-and-grill/2026-12_vj-eddiemix-friday.jpg"
   }
 }

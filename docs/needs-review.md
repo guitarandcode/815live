@@ -1159,7 +1159,10 @@ show is held: confirm whether it moved or was cancelled. Files in `waiting/`:
 Check each venue's Facebook events tab first. The guide (`/new-years-eve`) and
 its posts pick up a fix as soon as the listing changes.
 
-**Weekly Thursday nights: is it on, cancelled or changed?** All five are off the
+**Weekly Thursday nights: is it on, cancelled or changed?**
+(Re-checked 2026-12-22: none of these venues' own sites says anything about
+Dec 31; District's site says only "Thursday Karaoke" in general. Facebook
+can't be fetched, so these need your eyes on each events tab.) All five are off the
 site for Dec 31 (the date is in each rule's `skip`) and in `data/held.json`. If
 one is on, add a dated Dec 31 show in `data/shows` and delete its held entry;
 leave the `skip`.
@@ -1184,8 +1187,8 @@ https://www.facebook.com/HardRockRockford
 - **The Glen**, 722 7th St, Rockford: "815 New Years Eve Players Ball", 8 PM-2 AM,
   "grown folk music". DJ, live or neither? No venue record.
   https://www.eventbrite.com/e/2005937601364
-- **The Top, Embassy Suites Riverfront**, Rockford: New Year's Eve Celebration.
-  Details are on Tock, which refuses bots.
+- ~~**The Top, Embassy Suites Riverfront**~~: resolved 2026-12-22. Its own
+  site (thetoprockford.com) names DJ entertainment, 6 PM-1 AM, $85; published.
 - **Buchanan St Pub**, Belvidere: New Year's Eve Party, 8 PM.
 - **Mary's Market, Roscoe**: its site says only "Holiday Hours".
   https://www.facebook.com/marysmarketcafe
@@ -1232,3 +1235,22 @@ https://www.facebook.com/HardRockRockford
 - File: `waiting/2026-12_checked-listings-dec-21.txt`. It's also the source
   of the published Culinary Underground trivia and library sing-along; when
   this is settled, move it and update their `source.file`.
+
+## Inbox 2026-12-22 (interactive): held items and questions
+
+- **CJ's Public House: "Karaoke Bingo", every Tuesday from Tue Dec 22, 8 PM.**
+  Karaoke and bingo in one night, so it's a mixed night: karaoke, bingo, or
+  two rules? Once you say, it becomes a weekly Tuesday rule. In `data/held.json`;
+  `waiting/2026-12_cjs-public-house-karaoke-bingo-tuesdays.png`.
+- **CJ's Public House: "One More Song for Paulie", Sun Dec 27, 7 PM.** A public
+  celebration of life with karaoke all night (event by a private person, with
+  donation buckets for his children). Your call whether to list it (`karaoke`,
+  no host name). `waiting/2026-12_cjs-public-house-celebration-of-life-dec-27.png`.
+- **Town Hall Lounge: Christmas bingo, Tue Dec 22, 7 PM** ("Tonight" in a post
+  from the morning of Dec 22). Still no address for the bar (Songkick says Loves
+  Park; see the Halloween item above). `waiting/2026-12_town-hall-lounge-christmas-bingo-dec-22.png`.
+- **Tipsy's Tavern: DJ Graves, "Friday, December 26th", 9 PM-1 AM.** Dec 26,
+  2026 is a Saturday (Dec 26, 2025 was a Friday, so this may be last year's
+  flyer). The flyer does give the address, 6450 E Riverside Blvd, Loves Park, so
+  the venue record now exists (Census match). Which day, if any?
+  `waiting/2026-12_tipsys-tavern-dj-graves-dec-26.jpg`.

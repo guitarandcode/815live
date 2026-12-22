@@ -2661,3 +2661,29 @@ One text file of venue-checked listings (Mon Dec 21 2026; weekdays checked).
   Trivia on Dec 22.
 - The file covers three venues and has an open question, so it's in
   `waiting/` as `2026-12_checked-listings-dec-21.txt`.
+
+## 2026-12-22 (interactive): inbox, 17 files
+
+- **Added:** District "Drinksmas After Dark", Fri Dec 25, 9 PM-1 AM, DJ Tydal
+  Wave and DJ Famous Shon (`dj`). Benny's @ Nest, DJ Slick, Sat Dec 26,
+  9 PM-1 AM, no cover, 21+. The Top Rooftop Bar & Lounge (new venue, 416 S Main
+  St, 12th floor of the Embassy Suites; Census match): New Year's Eve, 6 PM-1 AM,
+  DJ (unnamed, like Grand Avenue Pub's DJ Night), $85, from its own site.
+- **Hot Rod Nellie's NYE karaoke moves from 8:30 to 8 PM.** The bar's own
+  Facebook event (Dec 22) says 8 PM; its November events board said 8:30. The
+  newer venue post wins (as with Mary's Place, Oct 30).
+- **Re-confirmed, `checked` bumped:** Chris Lewis at The Hunt Club Dec 26;
+  The Mystery Dates at Rock-A-Bago Dec 26 (the event says 7:59 PM, kept as 8 PM,
+  as with "8:01 PM" before); Austin Karr and the Rock River Revival Band at Grand
+  Avenue Pub Jan 22; Fozzy's VJ Eddiemix Fri Dec 25 (the flyer says only "this
+  Friday"; the listing already had the date).
+- **Tipsy's Tavern venue created** (6450 E Riverside Blvd, Loves Park; Census
+  match) from the address on its Dec 26 flyer. The Dec 18 held item is past and
+  dropped.
+- **Skipped:** Broken Oar's Arctic Winter Bar (The Allstars Dec 23, Blackberry
+  Jam and Hairbanger's Ball Dec 26, LP Vinyl Dec 27): it's in Port Barrington,
+  not the 815 area. Lisa's Brick House, Sterling: out of area. The GOAT's
+  Christmas Eve day party: no music or listed kind of night. Nauti Nauti at the
+  Rockford American Legion, Jan 9: cancelled, and we had no listing.
+  Mustang's Ugly Sweater Party Dec 19: past (filed under the venue).
+
