@@ -243,7 +243,7 @@ Rendered from `data/` with satori + resvg (no browser needed). Output goes to
 `social/` (gitignored).
 
 ```sh
-npm run social:tonight                      # today's post image, Story + captions
+npm run social:tonight                      # today's post image + captions
 npm run social:swap 2 6                     # change a show on the feed image (see below)
 npm run social:tonight -- --date 2026-10-31 # any date
 npm run social:nye                          # New Year's Eve guide images and texts; rerun each posting day
@@ -273,8 +273,8 @@ suggested: `scripts/social/picks.mjs`. If an always-listed venue (Hard Rock, a
 VFW, The Music Box, Mary's Place) turns up after the picks were saved, the run
 prints "NOT ON THE IMAGE" with the command to add it.
 
-It also makes one 1080x1920 Story with the same 5 shows
-(`tonight-YYYY-MM-DD-story.png`), text kept clear of the apps' buttons. The whole
+The Reel uses a 1080x1920 version of the same poster, text kept clear of the
+apps' buttons (no separate Story PNG since 2026-12-22). The whole
 lineup is in the post texts and on the site. Names wrap or shrink, never cut off,
 and every block is measured before it's placed. Fonts are the woff files in
 `scripts/social/fonts/`, so every run renders the same. `social/reel-frames/`
@@ -299,9 +299,9 @@ is in `scripts/social/venue-tags.mjs`. (Until 2026-12-22 the run also wrote
 `-tags.txt`, `-fb-tag-by-hand.txt` and `-rockford-group.txt`; the user
 stopped using them.)
 
-`social:reel` turns the Story into `tonight-YYYY-MM-DD.mp4`: 1080x1920, H.264,
+`social:reel` turns the tall poster into `tonight-YYYY-MM-DD.mp4`: 1080x1920, H.264,
 30 fps, 15 s. The 5 acts come in one at a time, all by 3 s, then it holds; the last
-frame is the Story image. Its audio is
+frame is the whole poster, drawn by `reel-frames.mjs`. Its audio is
 `~/815live-sources/audio/reel.m4a` when that file exists (kept outside this
 public repo); otherwise the video is silent. `tonight-YYYY-MM-DD-reel.txt` is
 its short caption. The 9 AM / 5 PM timer runs it after the graphic.

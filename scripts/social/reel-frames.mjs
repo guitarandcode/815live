@@ -5,15 +5,15 @@ import { TALL, feedImage } from './feed-image.mjs';
 import { png } from './lib.mjs';
 import { actAt, settledAt } from './reel-timing.mjs';
 
-/** Returns frame(n). Once the acts are in, every frame is `story` (the Story PNG) itself. */
-export async function reelFrames(poster, story) {
+/** Returns frame(n). Once the acts are in, every frame is the full 1080x1920 poster, drawn here (no Story PNG since 2026-12-22). */
+export async function reelFrames(poster) {
   const { W, H } = TALL;
-  const { layers } = await feedImage(poster, TALL);
+  const { element, layers } = await feedImage(poster, TALL);
   const uri = async (el) => `data:image/png;base64,${Buffer.from(await png(el, W, H)).toString('base64')}`;
   const base = await uri(layers.base);
   const acts = await Promise.all(layers.acts.map(uri));
   const rules = await Promise.all(layers.rules.map(uri));
-  const last = await sharp(story).ensureAlpha().raw().toBuffer();
+  const last = await sharp(Buffer.from(await png(element, W, H))).ensureAlpha().raw().toBuffer();
   const settled = settledAt(acts.length);
   const image = (href, opacity = 1, dy = 0) => (opacity > 0 ? `<image xlink:href="${href}" width="${W}" height="${H}" opacity="${opacity}" transform="translate(0 ${dy})"/>` : '');
   return (n) => {

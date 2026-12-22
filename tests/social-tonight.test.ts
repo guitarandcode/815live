@@ -8,6 +8,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { TALL_SIDES, outsideSides } from './helpers/margins.ts';
+import { TALL, feedImage } from '../scripts/social/feed-image.mjs';
+import { png } from '../scripts/social/lib.mjs';
 
 const D = '2026-12-19';
 type Show = { act?: string; title?: string; category?: string; date?: string; startTime?: string; status?: string; acts?: string[] };
@@ -54,7 +56,7 @@ test('tonight: 20+ acts make one JPG, the whole night in the text; one Story', a
   assert.equal(r.status, 0, r.text);
   await oneImage(s.out);
   assert.deepEqual(readdirSync(join(s.out, 'reel-frames')), [`${D}.json`]);
-  assert.ok(existsSync(join(s.out, `tonight-${D}-story.png`)));
+  assert.ok(!existsSync(join(s.out, `tonight-${D}-story.png`))); // no Story PNG since 2026-12-22
 
   const fb = s.read('-fb.txt');
   assert.equal(top(fb), 'Tonight in the 815 🎶');
@@ -212,7 +214,7 @@ test('tonight: the bar counts what is left tonight, and names kinds from the nex
   assert.equal(bar([...acts(5), { ...bingo, status: 'cancelled' }]), 'See the full week at 815live.com');
 });
 
-test('tonight: one Story with the same 5 acts, inside x=162-918, busy or quiet, with long names', async () => {
+test('tonight: the tall poster (Reel) has the same 5 acts, inside x=162-918, busy or quiet, with long names', async () => {
   const long = 'The Extraordinarily Long Winded Acoustic Orchestra of Northern Illinois';
   for (const shows of [
     Array.from({ length: 22 }, (_, i) => ({ act: `${long} ${i}` })),
@@ -221,9 +223,11 @@ test('tonight: one Story with the same 5 acts, inside x=162-918, busy or quiet, 
     const s = site(shows);
     const r = s.run();
     assert.equal(r.status, 0, r.text);
-    assert.deepEqual(readdirSync(s.out).filter((f) => f.includes('-story')), [`tonight-${D}-story.png`]);
-    assert.equal(JSON.parse(readFileSync(join(s.out, 'reel-frames', `${D}.json`), 'utf8')).poster.acts.length, 5);
-    assert.deepEqual(await outsideSides(join(s.out, `tonight-${D}-story.png`), { skyline: 1534, strip: 1750, sides: TALL_SIDES }), []);
+    assert.deepEqual(readdirSync(s.out).filter((f) => f.includes('-story')), []);
+    const { poster } = JSON.parse(readFileSync(join(s.out, 'reel-frames', `${D}.json`), 'utf8'));
+    assert.equal(poster.acts.length, 5);
+    const tall = Buffer.from(await png((await feedImage(poster, TALL)).element, TALL.W, TALL.H));
+    assert.deepEqual(await outsideSides(tall, { skyline: 1534, strip: 1750, sides: TALL_SIDES }), []);
     s.done();
   }
 });

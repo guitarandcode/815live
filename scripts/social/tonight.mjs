@@ -1,5 +1,5 @@
 // "Tonight in the 815": the daily post (DESIGN.md), built from data/: one
-// 1080x1350 feed image and one 1080x1920 Story with the same 5 picks, and
+// 1080x1350 feed image with 5 picks (the Reel shows the same 5) and
 // ready-to-paste captions with tags.
 //
 //   node scripts/social/tonight.mjs                 # today (Chicago)
@@ -8,8 +8,8 @@
 //   node scripts/social/tonight.mjs --swap 2 6      # npm run social:swap 2 6
 //
 // Images (feed-image.mjs): social/tonight-YYYY-MM-DD.jpg, always exactly one
-// (Facebook crops several into a collage), and tonight-YYYY-MM-DD-story.png, which
-// is also the Reel's last frame. What they show is saved for reel.mjs in
+// (Facebook crops several into a collage). No Story PNG since 2026-12-22: the
+// Reel draws its own 1080x1920 frames. What the posters show is saved for reel.mjs in
 // social/reel-frames/YYYY-MM-DD.json. The whole lineup is in the post texts and
 // on the site. Short nights fill up with other events, then upcoming shows, and
 // the headline becomes "Tonight + coming up".
@@ -37,7 +37,7 @@ import { CATEGORIES, isMusic } from '../../src/lib/categories.ts';
 import { eventName } from '../../src/lib/names.ts';
 import { buildNow, nightOf } from '../../src/lib/shows.ts';
 import { addDays, chicagoDate } from '../../src/lib/time.ts';
-import { FEED, TALL, feedImage, posterEvent, posterTime, posterVenue } from './feed-image.mjs';
+import { FEED, feedImage, posterEvent, posterTime, posterVenue } from './feed-image.mjs';
 import { mergeSlots } from './lineup.mjs';
 import { shortDay, timeText } from './flyer.mjs';
 import { render } from './lib.mjs';
@@ -220,7 +220,6 @@ const poster = {
 // The same words for both, and for the Reel (reel.mjs), plus its caption's first line.
 const caption = `${noneTonight ? 'Coming Up' : `${isToday ? 'Tonight' : longDate}${someLater ? ' + Coming Up' : ''}`} in the 815 🎶`;
 await render((await feedImage(poster)).element, FEED.W, FEED.H, join(OUT, `tonight-${date}.jpg`));
-await render((await feedImage(poster, TALL)).element, TALL.W, TALL.H, join(OUT, `tonight-${date}-story.png`));
 writeFileSync(join(FRAMES, `${date}.json`), `${JSON.stringify({ caption, poster }, null, 2)}\n`);
 console.log(`Yellow bar: ${bar.filter(Boolean).join(' / ')}`);
 

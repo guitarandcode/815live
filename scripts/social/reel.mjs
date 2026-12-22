@@ -1,15 +1,14 @@
-// The daily Reel: the Story's picture as a 15 s 1080x1920 video, plus a short
+// The daily Reel: the tall (1080x1920) poster as a 15 s 1080x1920 video, plus a short
 // caption (user's Dec 20, 2026 reel). Always one, with the poster's 5 acts. The
 // headline, date, yellow bar and skyline are there from the first frame; the acts
 // come in one at a time, all by 3 s, then it holds: no zoom, no fade out. The last
-// frame is the Story image. Needs ffmpeg (with libx264) on PATH.
+// frame is the whole poster, drawn by reel-frames.mjs. Needs ffmpeg (with libx264) on PATH.
 //
 //   node scripts/social/reel.mjs                 # today (Chicago)
 //   node scripts/social/reel.mjs --date 2026-10-31
 //   node scripts/social/reel.mjs --date 2026-10-31 --out /some/dir   # samples
 //
-// Reads social/reel-frames/YYYY-MM-DD.json and tonight-YYYY-MM-DD-story.png from
-// `npm run social:tonight`. Writes social/tonight-YYYY-MM-DD.mp4 and
+// Reads social/reel-frames/YYYY-MM-DD.json from `npm run social:tonight`. Writes social/tonight-YYYY-MM-DD.mp4 and
 // social/tonight-YYYY-MM-DD-reel.txt. Nothing listed means no reel, and exit 0.
 //
 // Audio (outside the repo, because the repo is public; see docs/decisions.md):
@@ -40,7 +39,6 @@ if (!existsSync(spec)) {
   process.exit(0);
 }
 const { caption, poster } = JSON.parse(readFileSync(spec, 'utf8'));
-const story = readFileSync(join(OUT, `tonight-${date}-story.png`));
 
 const ff = spawnSync('ffmpeg', ['-hide_banner', '-encoders'], { encoding: 'utf8' });
 if (ff.error) throw new Error('ffmpeg not found; install it (sudo apt install ffmpeg)');
@@ -59,7 +57,7 @@ const enc = spawn('ffmpeg', [
   mp4,
 ], { stdio: ['pipe', 'inherit', 'inherit'] });
 const done = new Promise((resolve) => enc.on('close', resolve));
-const frameAt = await reelFrames(poster, story);
+const frameAt = await reelFrames(poster);
 for (let n = 0; n < FRAMES; n++) if (!enc.stdin.write(await frameAt(n))) await new Promise((r) => enc.stdin.once('drain', r));
 enc.stdin.end();
 const status = await done;

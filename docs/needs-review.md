@@ -1238,19 +1238,7 @@ https://www.facebook.com/HardRockRockford
 
 ## Inbox 2026-12-22 (interactive): held items and questions
 
-- **CJ's Public House: "Karaoke Bingo", every Tuesday from Tue Dec 22, 8 PM.**
-  Karaoke and bingo in one night, so it's a mixed night: karaoke, bingo, or
-  two rules? Once you say, it becomes a weekly Tuesday rule. In `data/held.json`;
-  `waiting/2026-12_cjs-public-house-karaoke-bingo-tuesdays.png`.
-- **CJ's Public House: "One More Song for Paulie", Sun Dec 27, 7 PM.** A public
-  celebration of life with karaoke all night (event by a private person, with
-  donation buckets for his children). Your call whether to list it (`karaoke`,
-  no host name). `waiting/2026-12_cjs-public-house-celebration-of-life-dec-27.png`.
-- **Town Hall Lounge: Christmas bingo, Tue Dec 22, 7 PM** ("Tonight" in a post
-  from the morning of Dec 22). Still no address for the bar (Songkick says Loves
-  Park; see the Halloween item above). `waiting/2026-12_town-hall-lounge-christmas-bingo-dec-22.png`.
-- **Tipsy's Tavern: DJ Graves, "Friday, December 26th", 9 PM-1 AM.** Dec 26,
-  2026 is a Saturday (Dec 26, 2025 was a Friday, so this may be last year's
-  flyer). The flyer does give the address, 6450 E Riverside Blvd, Loves Park, so
-  the venue record now exists (Census match). Which day, if any?
-  `waiting/2026-12_tipsys-tavern-dj-graves-dec-26.jpg`.
+All four settled by the user the same day (docs/decisions.md, 2026-12-22):
+CJ's Karaoke Bingo is published as weekly karaoke; One More Song for Paulie,
+Town Hall Lounge's Christmas bingo and Tipsy's Tavern's "Friday, December
+26th" DJ Graves flyer are dropped (files in `skipped/`).

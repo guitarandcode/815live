@@ -68,8 +68,9 @@ area. Astro static site; data is one JSON file per record in `data/`
   slot, each with its own page.)
 - The daily feed post is one image with 5 picks (`npm run social:swap` changes
   them; saved in `social/picks/`, which scheduled runs never overwrite). Don't
-  edit or delete those files. The Story and the Reel show the
-  same 5; the full lineup is in the post text.
+  edit or delete those files. The Reel shows the same 5 (there's
+  no Story PNG since 2026-12-22; the user posts the Reel to Stories);
+  the full lineup is in the post text.
 - **The daily post texts are the user's format** (`-fb.txt`, `-instagram.txt`;
   `scripts/social/post-text.mjs`, decisions 2026-12-21). Never change their
   wording or format unless the user asks for that specific change in the

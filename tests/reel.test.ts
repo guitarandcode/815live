@@ -48,7 +48,7 @@ test('story and reel: text stays inside x=162-918 and y=220-1536, on every frame
     const stack = [boxes.title, boxes.date, ...boxes.acts, boxes.bar];
     for (let i = 1; i < stack.length; i++) assert.ok(stack[i].top >= stack[i - 1].bottom, JSON.stringify(stack));
     assert.ok(boxes.bar.bottom <= 1536);
-    const frame = await reelFrames(poster, await png(img.element, W, H));
+    const frame = await reelFrames(poster);
     for (const n of [0, 10, 14, 30, 46, 62, 78, FRAMES - 1]) {
       const raw = Buffer.from(await frame(n));
       const image = sharp(raw, { raw: { width: W, height: H, channels: 4 } });
@@ -60,9 +60,9 @@ test('story and reel: text stays inside x=162-918 and y=220-1536, on every frame
   }
 });
 
-test('reel: headline, date, bar and skyline from the first frame; the last one is the Story', async () => {
+test('reel: headline, date, bar and skyline from the first frame; the last one is the whole tall poster', async () => {
   const story = await png((await feedImage(quiet, TALL)).element, W, H);
-  const frame = await reelFrames(quiet, story);
+  const frame = await reelFrames(quiet);
   const last = await sharp(story).ensureAlpha().raw().toBuffer();
   assert.ok(last.equals(Buffer.from(await frame(FRAMES - 1))));
   const { boxes } = await feedImage(quiet, TALL);
@@ -75,7 +75,7 @@ test('reel: headline, date, bar and skyline from the first frame; the last one i
   assert.equal(differs(0, boxes.acts[0].top - 4), 0);
   assert.equal(differs(boxes.bar.top, H), 0);
   for (const a of boxes.acts) assert.ok(differs(a.top, a.bottom) > 0);
-  // The moving frames land on the Story without a jump.
+  // The moving frames land on the last frame without a jump.
   const landing = Buffer.from(await frame(settledAt(5) - 1));
   let jump = 0;
   for (let i = 0; i < last.length; i++) jump = Math.max(jump, Math.abs(landing[i] - last[i]));

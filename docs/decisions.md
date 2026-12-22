@@ -2711,3 +2711,25 @@ One text file of venue-checked listings (Mon Dec 21 2026; weekdays checked).
   raised in Rockford, plays pop. The tape helper with `boxShadow: 'none'` draws
   a stray black box in satori, so the date label is a plain yellow block.
 
+## 2026-12-22: held items settled (user)
+
+- **CJ's Public House "Karaoke Bingo", Tuesdays at 8 PM from Dec 22:** listed
+  as `karaoke` (user's call on the mixed night), weekly rule
+  `cjs-public-house-karaoke-tuesday`. No host name.
+- **Dropped:** "One More Song for Paulie" at CJ's, Sun Dec 27 (a private
+  person's celebration of life; user chose not to list it). Town Hall Lounge
+  Christmas bingo, Dec 22 (still no address for the bar, and the night is
+  today). Tipsy's Tavern DJ Graves "Friday, December 26th" (Dec 26 is a
+  Saturday; likely last year's flyer). Their files moved to `skipped/`.
+- The Dec 18 Tipsy's flyer moved from `waiting/` to `venues/tipsys-tavern/`.
+
+## 2026-12-22: no daily Story PNG (user)
+
+- `social:tonight` no longer writes `tonight-DATE-story.png`; the user posts
+  the Reel to Stories through Meta. `reel-frames.mjs` draws the Reel's last
+  frame from the poster itself (the same 1080x1920 image the PNG was).
+- Outside the repo, same day (backups `*.bak-2026-12-22`):
+  `~/.local/share/zwatch/zwatch-815live-check.sh` now looks for
+  `social/tonight-DATE.jpg` at 9:30, and `~/.local/bin/815live-inbox.sh`
+  counts and lists only the `.jpg` in the notification.
+
