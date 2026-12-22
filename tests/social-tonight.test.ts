@@ -68,7 +68,8 @@ test('tonight: 20+ acts make one JPG, the whole night in the text; one Story', a
   assert.match(ig, /\nFull week: link in bio\n/);
   assert.ok(!existsSync(join(s.out, `tonight-${D}-fb-comment.txt`)));
   assert.equal(JSON.parse(readFileSync(join(s.out, 'reel-frames', `${D}.json`), 'utf8')).caption, 'Tonight in the 815 🎶');
-  assert.equal(s.read('-rockford-group.txt').match(/^Sat 12\/19/gm)!.length, 25);
+  // Dropped 2026-12-22 (user): no tag lists or group post.
+  for (const gone of ['-tags.txt', '-fb-tag-by-hand.txt', '-rockford-group.txt']) assert.ok(!existsSync(join(s.out, `tonight-${D}${gone}`)), gone);
   assert.equal((r.text.match(/^ {2}\d\. /gm) ?? []).length, 8);
   assert.match(s.read('-notes.txt'), /social:swap/);
   s.done();

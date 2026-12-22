@@ -2687,3 +2687,14 @@ One text file of venue-checked listings (Mon Dec 21 2026; weekdays checked).
   Rockford American Legion, Jan 9: cancelled, and we had no listing.
   Mustang's Ugly Sweater Party Dec 19: past (filed under the venue).
 
+## 2026-12-22: daily social files trimmed (user)
+
+- `social:tonight` no longer writes `tonight-DATE-tags.txt`,
+  `-fb-tag-by-hand.txt` or `-rockford-group.txt`. It still writes `-fb.txt`,
+  `-instagram.txt`, `-notes.txt`, the `.jpg` and the Story `.png`; `social:reel`
+  still writes the `.mp4` and `-reel.txt`. `groupPost` is gone from
+  `group-post.mjs`; its time and town helpers stay (post texts, feed image, NYE
+  posts). Old files of those names in `social/archive/` are left as they are.
+- `-story.png` is kept for now: the Reel reads it as its last frame, and the
+  9:30 watchdog and the daily notification count it. The user decides.
+

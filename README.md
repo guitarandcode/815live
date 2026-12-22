@@ -289,24 +289,15 @@ holds what the Reel reads. Next to the images, all ready to paste:
   closing lines and hashtags.
 - `tonight-YYYY-MM-DD-fb.txt`: the Facebook caption, with plain venue names
   (no Instagram handles) and "Full week: https://815live.com".
-- `tonight-YYYY-MM-DD-tags.txt`: Instagram handles to tag on the image, the
-  ones the caption doesn't mention first.
-- `tonight-YYYY-MM-DD-fb-tag-by-hand.txt`: up to 5 venues to tag by hand on
-  Facebook (`social.fb_verified`), the picks' venues first, with page URLs.
-- `tonight-YYYY-MM-DD-rockford-group.txt`: the post for the Facebook group
-  "What's Happening in Rockford IL?" (posted from a personal profile). Same
-  lineup as the Facebook post plus morning shows, one line per event with day/date, time,
-  act, venue, street address and town (state too when not Illinois), then
-  "Full list: 815live.com". The group declines posts without typed
-  locations; venues with no `address` are listed in the terminal.
-
 - `tonight-YYYY-MM-DD-notes.txt`: notes for you, not for posting: the
   picks and alternates, any replaced pick, and artist Facebook Pages worth
   tagging (also printed to the terminal).
 
 The two caption files hold only the post text, ready to copy and paste;
-anything meant for you goes in the other files or the terminal. Tag priority
-is in `scripts/social/venue-tags.mjs`.
+anything meant for you goes in the notes file or the terminal. Tag priority
+is in `scripts/social/venue-tags.mjs`. (Until 2026-12-22 the run also wrote
+`-tags.txt`, `-fb-tag-by-hand.txt` and `-rockford-group.txt`; the user
+stopped using them.)
 
 `social:reel` turns the Story into `tonight-YYYY-MM-DD.mp4`: 1080x1920, H.264,
 30 fps, 15 s. The 5 acts come in one at a time, all by 3 s, then it holds; the last

@@ -21,9 +21,9 @@
 //
 // Text: the Instagram caption -instagram.txt and the Facebook caption -fb.txt
 // (post-text.mjs: the user's own format; tonight's whole lineup, then the poster's upcoming shows),
-// the image-tag list -tags.txt, the Facebook venues to tag by
-// hand -fb-tag-by-hand.txt and the Facebook group post -rockford-group.txt
-// (group-post.mjs), then a report of venues missing social handles or addresses.
+// then a report of venues missing social handles. The image-tag list, the
+// Facebook venues to tag by hand and the Facebook group post are no longer
+// written (user, 2026-12-22).
 //
 // Tonight is everything on the site's /tonight (same 4 AM rule). Upcoming shows
 // are one-off live music in the next 7 days: no weekly nights, open mics, jams or DJs.
@@ -38,13 +38,12 @@ import { eventName } from '../../src/lib/names.ts';
 import { buildNow, nightOf } from '../../src/lib/shows.ts';
 import { addDays, chicagoDate } from '../../src/lib/time.ts';
 import { FEED, TALL, feedImage, posterEvent, posterTime, posterVenue } from './feed-image.mjs';
-import { groupPost } from './group-post.mjs';
 import { mergeSlots } from './lineup.mjs';
 import { shortDay, timeText } from './flyer.mjs';
 import { render } from './lib.mjs';
 import { NOT_EVENT, recentVenues, resolvePicks, swapPicks } from './picks.mjs';
 import { barLines, isMorning, postText } from './post-text.mjs';
-import { FB_TOP, IG_CAP, fbPage, handleStatus, igHandle, noEmDash, planTags } from './venue-tags.mjs';
+import { handleStatus, igHandle, noEmDash, planTags } from './venue-tags.mjs';
 
 const ROOT = join(import.meta.dirname, '../..');
 // --out DIR writes somewhere else (samples); the daily job uses social/.
@@ -232,10 +231,8 @@ console.log(`Yellow bar: ${bar.filter(Boolean).join(' / ')}`);
 // handles; pasted @mentions don't link there). Their wording is post-text.mjs,
 // the user's format: never change it unless asked (CLAUDE.md). Anything meant for the poster goes elsewhere:
 // -notes.txt (the picks, how to swap, artist Facebook Pages to tag; also
-// printed here), -tags.txt the Instagram handles to tag on the image, and
-// -fb-tag-by-hand.txt the top FB_TOP venues to tag by hand on Facebook (name
-// and page URL, one per line; empty when none). All start with tonight-DATE so
-// the daily job's cleanup removes them. See venue-tags.mjs for the order.
+// printed here). All start with tonight-DATE so the daily job's cleanup
+// removes them.
 const captionRows = [];
 // The texts list the merged rows too: one line per act per venue per night.
 for (const [cat] of SECTIONS) for (const e of tonightRows.filter((e) => e.category === cat)) captionRows.push(e);
@@ -266,36 +263,15 @@ const noteLines = [
     : []),
   ...(pagesToTag.length ? ['', 'Artist Facebook Pages to tag when you post:', ...pagesToTag] : []),
 ];
-// The venues named in the post first, then the rest of the lineup's.
-const fbTop = [...new Set([...picked.picks.map((e) => e.venue).filter((v) => fbPage(venues[v])), ...plan.fbTop])].slice(0, FB_TOP);
-const fbTagLines = fbTop.map((s) => `${venues[s].name}: ${fbPage(venues[s])}`);
-
 const write = (path, lines) => {
   writeFileSync(path, noEmDash(lines.length ? lines.join('\n') + '\n' : ''));
   console.log(`wrote ${path}`);
 };
 write(join(OUT, `tonight-${date}-instagram.txt`), igLines);
 write(join(OUT, `tonight-${date}-fb.txt`), fbLines);
-// Tag order: venues the caption doesn't mention first.
-const inCaption = new Set(picked.picks.map((e) => e.venue));
-plan.imageTags.sort((a, b) => inCaption.has(a) - inCaption.has(b));
-write(join(OUT, `tonight-${date}-tags.txt`), plan.imageTags.map((h) => `@${igHandle(venues[h])}`));
-write(join(OUT, `tonight-${date}-fb-tag-by-hand.txt`), fbTagLines);
-// The "What's Happening in Rockford IL?" group post: the whole lineup (tonight, then the
-// coming-up rows), every line with its venue's address and town.
-const groupRows = [...captionRows, ...upcoming];
-const group = groupPost(groupRows, venues, {
-  tonightOnly: !upcoming.length,
-  musicOnly: groupRows.every((e) => isMusic(e.category)),
-});
-write(join(OUT, `tonight-${date}-rockford-group.txt`), group.lines);
 write(join(OUT, `tonight-${date}-notes.txt`), noteLines);
 console.log(noteLines.join('\n'));
-if (plan.imageTags.length > IG_CAP) console.log(`note: ${plan.imageTags.length} image tags; Instagram allows ${IG_CAP} per image, so use the first ${IG_CAP}`);
 
 // Report: tonight's venues with missing or unverified handles.
 const todo = plan.needsWork.map((s) => handleStatus(s, venues[s])).filter(Boolean);
-console.log(`venue tags: ${plan.imageTags.length} image tags, ${fbTop.length} Facebook to tag by hand`);
-if (group.missingAddress.length)
-  console.log(`venues with no street address (left off the group post; add "address" in data/venues):\n${group.missingAddress.map((s) => `  - ${venues[s].name} (data/venues/${s}.json)`).join('\n')}`);
 if (todo.length) console.log(`venues to fill in (npm run social:handles for all):\n${todo.map((t) => `  - ${t}`).join('\n')}`);
