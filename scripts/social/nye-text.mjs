@@ -15,10 +15,11 @@ const PAGE_SHORT = PAGE_URL.replace('https://', '');
 export const IG_MAX = 2200;
 
 const OPENERS = [
-  // From this posting date on (Dec 26, 29 and 31 are the planned ones).
+  // From this posting date on (Dec 22, the first post, then Dec 26, 29 and 31).
   ['2026-12-31', "It's New Year's Eve! Here's what's on around the 815 tonight."],
   ['2026-12-29', "New Year's Eve is this Thursday. Still deciding? Here's the list."],
-  ['', "New Year's Eve plans? Here's who's playing around the 815 on Thursday, December 31."],
+  ['2026-12-26', "New Year's Eve plans? Here's who's playing around the 815 on Thursday, December 31."],
+  ['', "Our New Year's Eve guide is here! Get a jump on your plans: here's who's playing around the 815 on Thursday, December 31."],
 ];
 /** The opening line for a post made on `night` ('YYYY-MM-DD', Chicago). */
 export const openerFor = (night) => OPENERS.find(([from]) => night >= from)[1];

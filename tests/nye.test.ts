@@ -107,9 +107,12 @@ test('a time that is only doors says so in every text', () => {
   for (const [name, text] of Object.entries(texts)) assert.match(text.split('\n').find((l) => l.includes('Big Act'))!, /[:,] doors 7 PM$/, name);
 });
 
-test('a different opening line for Dec 26, 29 and 31', () => {
-  const [a, b, c] = ['2026-12-26', '2026-12-29', '2026-12-31'].map(openerFor);
-  assert.equal(new Set([a, b, c]).size, 3);
+test('a different opening line for Dec 22, 26, 29 and 31', () => {
+  const [first, a, b, c] = ['2026-12-22', '2026-12-26', '2026-12-29', '2026-12-31'].map(openerFor);
+  assert.equal(new Set([first, a, b, c]).size, 4);
+  assert.equal(openerFor('2026-12-25'), first);
+  assert.match(first, /guide is here/);
+  assert.doesNotMatch(first, /tonight/);
   assert.equal(openerFor('2026-12-28'), a);
   assert.equal(openerFor('2026-12-30'), b);
   assert.match(c, /tonight/);
