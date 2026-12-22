@@ -2698,3 +2698,16 @@ One text file of venue-checked listings (Mon Dec 21 2026; weekdays checked).
 - `-story.png` is kept for now: the Reel reads it as its last frame, and the
   9:30 watchdog and the daily notification count it. The user decides.
 
+## 2026-12-22: single-act feature posts (`npm run social:feature`)
+
+- The Rollin' Whiskey feature (Dec 19) wasn't made by a script in the repo, so
+  `scripts/social/feature.mjs` now draws that layout from a listing: wordmark
+  and date label, the act in Anton, a photo or (no `--photo`) a text panel of
+  `--fact` lines, an optional "Also" strip (NYE ones link the guide), and the
+  black time/venue/town band. Post texts stay hand-written.
+- First use: Emilio Salinas at Poison Ivy Pub, Wed Dec 23. No photo with
+  permission to reuse was found on his own pages (Wix site, YouTube), so it's
+  the text panel. Facts from his Wix site: acoustic singer-songwriter, born and
+  raised in Rockford, plays pop. The tape helper with `boxShadow: 'none'` draws
+  a stray black box in satori, so the date label is a plain yellow block.
+
