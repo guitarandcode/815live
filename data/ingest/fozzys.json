@@ -1,15 +1,4 @@
 {
-  "https://fozzys.net/events/free-darts/": {
-    "lastmod": "2024-10-06T22:01:03+00:00|2026-12-28 All Day Free Darts",
-    "postId": "2996",
-    "event": {
-      "summary": "Free Darts",
-      "description": "Free Darts",
-      "date": "2026-12-28",
-      "time": "00:00",
-      "url": "https://fozzys.net/events/free-darts/"
-    }
-  },
   "https://fozzys.net/events/dance-floor-classics-music-bingo/": {
     "lastmod": "|2026-12-23 7:00 pm Dance Floor Classics Music Bingo",
     "postId": "5777",
@@ -32,17 +21,6 @@
       "url": "https://fozzys.net/events/chance-to-win-3100-6/"
     }
   },
-  "https://fozzys.net/events/vj-eddiemix-live-dj-6/": {
-    "lastmod": "|2026-12-25 9:00 pm VJ Eddiemix – Live DJ",
-    "postId": "5778",
-    "event": {
-      "summary": "VJ Eddiemix – Live DJ",
-      "description": "VJ Eddiemix at Fozzy’s Loves Park on Friday, December 25th from 9 PM.\nThe songs you know, mixed live, with the videos to go with them.\nReserve your table: https://fozzys.net/reservations",
-      "date": "2026-12-25",
-      "time": "21:00",
-      "url": "https://fozzys.net/events/vj-eddiemix-live-dj-6/"
-    }
-  },
   "https://fozzys.net/events/dj-visio-live-dj-7/": {
     "lastmod": "|2026-12-26 9:00 pm DJ Visio – Live DJ",
     "postId": "5779",
@@ -52,6 +30,17 @@
       "date": "2026-12-26",
       "time": "21:00",
       "url": "https://fozzys.net/events/dj-visio-live-dj-7/"
+    }
+  },
+  "https://fozzys.net/events/free-darts/": {
+    "lastmod": "|2026-12-28 All Day Free Darts",
+    "postId": "2996",
+    "event": {
+      "summary": "Free Darts",
+      "description": "Free Darts",
+      "date": "2026-12-28",
+      "time": "00:00",
+      "url": "https://fozzys.net/events/free-darts/"
     }
   },
   "https://fozzys.net/events/90s-2000s-hip-hop-music-bingo/": {
