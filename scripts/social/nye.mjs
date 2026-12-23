@@ -3,9 +3,9 @@
 //
 //   npm run social:nye                          # the opening line for today (Chicago)
 //   npm run social:nye -- --date 2026-12-29     # as if posted that day
-//   npm run social:nye -- --out /some/dir       # somewhere other than social/
+//   npm run social:nye -- --out /some/dir       # somewhere other than social/nye/
 //
-// Writes social/nye-2026-N.png (feed, 1080x1350) and nye-2026-story-N.png
+// Writes social/nye/nye-2026-N.png (feed, 1080x1350) and nye-2026-story-N.png
 // (1080x1920), then nye-2026-fb.txt, -instagram.txt and -groups.txt, which hold
 // only the post. Safe to rerun: its own old images are removed first, so a
 // shorter list leaves no stale page behind. Once the night is over (4 AM on
@@ -36,7 +36,7 @@ const BIG_ONES = [
 ];
 const DATA = process.env.SITE_DATA ? join(ROOT, process.env.SITE_DATA) : join(ROOT, 'data');
 const arg = (name) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : undefined);
-const OUT = arg('--out') ?? join(ROOT, 'social');
+const OUT = arg('--out') ?? join(ROOT, 'social/nye');
 const night = arg('--date') ?? chicagoNight(new Date());
 if (!/^\d{4}-\d{2}-\d{2}$/.test(night)) throw new Error(`Bad --date: ${night}`);
 if (night > NYE) {

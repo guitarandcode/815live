@@ -5,13 +5,16 @@
 //
 //   node scripts/social/feature.mjs --show 2026-12-23-poison-ivy-pub-emilio-salinas \
 //     [--photo path.jpg] [--when Tomorrow] [--fact "Acoustic singer-songwriter"]... \
-//     [--also 2026-12-31-beloit-club-emilio-salinas] [--out social]
+//     [--also 2026-12-31-beloit-club-emilio-salinas] [--out social/features]
 //
 // --fact lines go in the text panel (no --photo only); keep them to what the
 // listing or the act's own pages say. --also adds a "Also" strip for another
 // listing; one on New Year's Eve points at the NYE guide. Writes
-// social/815live-feature-<artist>.jpg. The post texts are written by hand.
-import { readFileSync } from 'node:fs';
+// social/features/815live-feature-<artist>.jpg, plus a .json of the same name
+// holding the show's id and date: that's how social:archive knows when the show
+// has passed. The post texts are written by hand next to them, named
+// 815live-feature-<artist>-fb.txt and -instagram.txt.
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { NYE, NYE_PATH } from '../../src/lib/nye.ts';
 import { clock } from './flyer.mjs';
@@ -95,4 +98,6 @@ const page = h('div', { width: W, height: H, flexDirection: 'column', background
   band);
 
 const slug = show.artists?.[0] ?? id;
-await render(page, W, H, join(arg('--out') ?? join(ROOT, 'social'), `815live-feature-${slug}.jpg`));
+const base = join(arg('--out') ?? join(ROOT, 'social/features'), `815live-feature-${slug}`);
+await render(page, W, H, `${base}.jpg`);
+writeFileSync(`${base}.json`, `${JSON.stringify({ show: id, date: show.date }, null, 2)}\n`);

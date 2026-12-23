@@ -240,16 +240,22 @@ swapping JSON for SQLite/Postgres or a live loader means changing that one modul
 ## Social images
 
 Rendered from `data/` with satori + resvg (no browser needed). Output goes to
-`social/` (gitignored).
+`social/` (gitignored). The top level holds only the current day's `tonight-*`
+files; New Year's Eve posts go to `social/nye/` and single-act features to
+`social/features/`. `social:archive` moves `tonight-*` files once their day has
+passed, the NYE files from January 2, and a feature's image and texts the day
+after its show. It reads the show date from the `.json` that `social:feature`
+writes next to the image; without one, the feature stays where it is.
 
 ```sh
 npm run social:tonight                      # today's post image + captions
 npm run social:swap 2 6                     # change a show on the feed image (see below)
 npm run social:tonight -- --date 2026-10-31 # any date
-npm run social:nye                          # New Year's Eve guide images and texts; rerun each posting day
+npm run social:nye                          # New Year's Eve guide images and texts; rerun each posting day (social/nye/)
+npm run social:feature -- --show SHOW_ID     # one-act feature image (social/features/); texts are written by hand
 npm run social:reel                         # today's 5 shows as a 9:16 Reel + short caption (needs ffmpeg)
 npm run social:brand                        # profile picture + FB cover (docs/redesign/social/), public/og.png, intro post (social/brand/)
-npm run social:archive                      # move past days' tonight-* files to social/archive/YYYY-MM/
+npm run social:archive                      # move past posts to social/archive/YYYY-MM/ (the 9 AM job runs it)
 npm run social:handles                      # venues with missing or unverified social handles
 ```
 

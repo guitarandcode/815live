@@ -2744,3 +2744,15 @@ One text file of venue-checked listings (Mon Dec 21 2026; weekdays checked).
   `runs.log` and sends one critical desktop notification ("CRASHED").
   Skips and failures the script already handles are unchanged.
 - Outside the repo; backup `815live-inbox.sh.bak-2026-12-23_errtrap`.
+
+## 2026-12-23: social/ top level is only today's posts (user)
+
+- `social:nye` now writes to `social/nye/` and `social:feature` to
+  `social/features/` (`--out` still overrides). Existing files were moved.
+- `social:archive` (9 AM job) also moves `nye-YYYY-*` to `archive/YYYY-12/`
+  from January 2, and a feature's image and texts to `archive/YYYY-MM/` the day
+  after its show.
+- **How it knows a feature's date:** `social:feature` writes
+  `815live-feature-<act>.json` (show id and date) next to the image. No usable
+  date there: the feature is left alone. If a show's date changes, rerun
+  `social:feature`. The Emilio Salinas one was written by hand (Dec 23).
