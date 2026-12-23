@@ -2756,3 +2756,14 @@ One text file of venue-checked listings (Mon Dec 21 2026; weekdays checked).
   `815live-feature-<act>.json` (show id and date) next to the image. No usable
   date there: the feature is left alone. If a show's date changes, rerun
   `social:feature`. The Emilio Salinas one was written by hand (Dec 23).
+
+## 2026-12-23: Inbox run (scheduled)
+
+1 file. Fozzy's DJ Visio flyer, "This Saturday Night, starting at 9PM", no
+date; it arrived Wed Dec 23, so Sat Dec 26 (weekday checked). It matches our
+existing listing, and Visio's earlier Fozzy's dates were Fridays, so this is a
+new flyer, not an old one re-saved.
+- **Re-confirmed, `checked` bumped:** DJ Visio at Fozzy's, Sat Dec 26, 9 PM
+  (`data/shows/2026-12-26-fozzys-dj-visio.json`), `source.file` set to
+  `venues/fozzys-bar-and-grill/2026-12_dj-visio-this-saturday.jpg`.
+- Nothing skipped or waiting.

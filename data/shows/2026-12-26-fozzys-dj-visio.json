@@ -6,10 +6,11 @@
   "artists": [
     "dj-visio"
   ],
-  "checked": "2026-12-18",
+  "checked": "2026-12-23",
   "source": {
     "type": "manual",
     "url": "https://www.facebook.com/fozzysLP/",
-    "kind": "venue"
+    "kind": "venue",
+    "file": "venues/fozzys-bar-and-grill/2026-12_dj-visio-this-saturday.jpg"
   }
 }
