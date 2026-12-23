@@ -90,7 +90,7 @@ const badge = (i, n) =>
   n > 1 && h('div', { background: C.ink, color: C.yellow, fontFamily: 'Anton', fontSize: 36, lineHeight: 1, padding: '10px 16px 8px' }, `${i + 1}/${n}`);
 
 // Page 1: the headline starts 143 px down, below what a square crop takes off.
-const counts = sections.map((s) => `${s.label} ${s.rows.length}`).join(' · ');
+const counts = sections.map((s) => s.label).join(" · ");
 const bigHeader = (n) =>
   h('div', { width: INNER, flexDirection: 'column', flexShrink: 0 },
     h('div', { justifyContent: 'space-between', alignItems: 'center' }, wordmark(58), badge(0, n)),
