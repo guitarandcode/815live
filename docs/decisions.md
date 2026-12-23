@@ -2733,3 +2733,14 @@ One text file of venue-checked listings (Mon Dec 21 2026; weekdays checked).
   `social/tonight-DATE.jpg` at 9:30, and `~/.local/bin/815live-inbox.sh`
   counts and lists only the `.jpg` in the notification.
 
+
+## 2026-12-23: daily job no longer dies silently
+
+- The 9:31 run made every social file, then exited 1 with no message:
+  `fingerprint()` in `~/.local/bin/815live-inbox.sh` ran `cat` on a `.png`
+  glob that matches nothing since the Story PNG was dropped, and `set -e`
+  stopped the script. It now hashes only the files that exist.
+- Any unexpected exit now writes the line and command to the run log and
+  `runs.log` and sends one critical desktop notification ("CRASHED").
+  Skips and failures the script already handles are unchanged.
+- Outside the repo; backup `815live-inbox.sh.bak-2026-12-23_errtrap`.
