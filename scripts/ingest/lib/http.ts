@@ -13,14 +13,14 @@ const hostDelay = new Map<string, number>();
 
 export class RobotsBlocked extends Error {}
 
-/** The site answered 403: it's refusing the bot, so stop (no retry, no way around it). */
+/** The site answered 403 or sent a bot-check page: it's refusing the bot, so stop (no retry, no way around it). */
 export class SourceBlocked extends Error {}
 
 const BLOCKED_GRACE_DAYS = 7;
 
 /**
- * True when a failed source should only warn: it answered 403 and was last read
- * cleanly within the past week. Its listings stay up meanwhile. A longer block,
+ * True when a failed source should only warn: it blocked us (403 or a bot-check
+ * page) and was last read cleanly within the past week. Its listings stay up meanwhile. A longer block,
  * or any other error, still fails the run.
  */
 export function isShortBlock(e: unknown, lastChecked: string | undefined, today: string): boolean {
@@ -103,12 +103,18 @@ export async function fetchText(url: string): Promise<string> {
   return (await fetchResponse(url)).text;
 }
 
+/** An HTML page whose inline script reloads it after a delay: a bot check sent with HTTP 200 in place of the source. */
+function isBotCheck(r: Fetched): boolean {
+  return /^text\/html\b/i.test(r.contentType) && /\bsetTimeout\([^<]{0,200}?\blocation\.reload\(/.test(r.text);
+}
+
 const SNIPPET_CHARS = 300;
 
 /**
  * The error an adapter throws when its source lists nothing, so the run keeps
  * every existing listing. Says what the server actually sent (status, type,
  * size, start of the body) so a glitch can be told from a block or a format change.
+ * A bot-check page gives SourceBlocked, so it gets the same grace as a 403.
  */
 export function emptySourceError(what: string, responses: Fetched | Fetched[]): Error {
   const sent = [responses].flat().map((r) => {
@@ -116,5 +122,6 @@ export function emptySourceError(what: string, responses: Fetched | Fetched[]): 
     const snippet = chars.slice(0, SNIPPET_CHARS).join('') + (chars.length > SNIPPET_CHARS ? '…' : '');
     return `${r.url}: HTTP ${r.status}, ${r.contentType}, ${r.bytes} bytes, body: "${snippet}"`;
   });
-  return new Error(`${what}; refusing to treat every listing as removed (${sent.join('; ')})`);
+  const message = `${what}; refusing to treat every listing as removed (${sent.join('; ')})`;
+  return [responses].flat().some(isBotCheck) ? new SourceBlocked(message) : new Error(message);
 }

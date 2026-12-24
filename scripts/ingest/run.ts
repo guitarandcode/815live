@@ -4,7 +4,7 @@
 //   --full     refetch every source page, ignoring saved lastmod state
 //   --dry-run  fetch and parse, print what would change, write nothing
 // One failing adapter doesn't stop the others; the exit code is 1 if any failed.
-// A source that answers 403 only warns until it has gone a week without a clean read.
+// A source that answers 403 or sends a bot-check page only warns until it has gone a week without a clean read.
 import { join } from 'node:path';
 import * as fozzys from './adapters/fozzys.ts';
 import * as hardRock from './adapters/hard-rock-rockford.ts';
