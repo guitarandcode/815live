@@ -1253,3 +1253,17 @@ Town Hall Lounge's Christmas bingo and Tipsy's Tavern's "Friday, December
 
 Settled the same day (docs/decisions.md, 2026-12-24): A Night for Paulie isn't
 listed. The three new Music Box shows are 18+, confirmed on their DICE pages.
+
+## Inbox 2026-12-24 (scheduled): Murphy's open mic, 6 or 7 PM?
+
+- **Murphy's Pub & Grill, Wednesday open mic: time conflict.** The "December
+  Headliners" flyer (12/2 to 12/30) came in again today and says "Every
+  Wednesday at 7 PM". It's the same graphic we filed on Dec 1
+  (`venues/murphys-pub-and-grill/2026-12_open-mic-december-headliners.png`).
+  The pub's later flyer for Dec 16 says 6 PM and names a different Dec 16
+  headliner, so it looks like the newer word: **the listing stays at 6 PM**
+  (`data/recurring/murphys-pub-and-grill-open-mic-wednesday.json`, `checked`
+  not bumped). To settle before the next one, Wed Dec 30: ask the pub, or
+  check whether today's image was a new post. If it's 7 PM, set `startTime`
+  to `19:00`. In `waiting/` as
+  `2026-12_murphys-open-mic-december-headliners-7pm.jpg`.

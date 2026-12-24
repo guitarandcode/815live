@@ -2814,3 +2814,14 @@ Filed in one session, then checked image by image, tested and pushed in a second
 - **BB & The Billies changed to 7:30 PM, doors 6:30** (later the same day,
   replacing the 8 PM call above): the user found 7:30 PM on the live website, and
   DICE's event data says the same.
+
+## 2026-12-24: Inbox run (scheduled)
+
+1 file: Murphy's "December Headliners" open mic flyer (Wednesdays Dec 2, 9, 16
+and 23, past; Dec 30, upcoming; weekdays checked).
+
+- **No listing change.** The weekly open mic rule already covers Dec 30, and
+  headliners given by first name only aren't stored, as before. The flyer says
+  7 PM, but it's the graphic already filed on Dec 1, and the pub's later Dec 16
+  flyer says 6 PM. The rule stays at 6 PM and `checked` isn't bumped.
+- **Waiting:** the flyer, for the 6 or 7 PM question (needs-review).
