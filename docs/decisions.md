@@ -2804,8 +2804,9 @@ Filed in one session, then checked image by image, tested and pushed in a second
 - **A Night for Paulie, Rue Marché, Dec 26: not listed.** A private person's
   celebration of life with no entertainment named, handled like "One More Song
   for Paulie" (2026-12-22). Held entry removed; file moved to `skipped/`.
-- **18+ removed from the three new Music Box shows** (Dec 31, Feb 5, Feb 18). The
-  source on file doesn't state it, and `ageLimit` is only for what a source says.
+- **The three new Music Box shows are 18+** (Dec 31, Feb 5, Feb 18). Each one's
+  DICE page says "This is an 18+ event". `ageLimit` was briefly removed because
+  only the venue's post had been checked, then restored the same day.
 - **BB & The Billies stays at 8 PM,** the venue's own post. The conflict with
   DICE stays in needs-review.
 - **Tonight's picks:** DJ Dez + DJ Tydal Wave at Spider on Quinta takes spot 5,

@@ -1252,4 +1252,4 @@ Town Hall Lounge's Christmas bingo and Tipsy's Tavern's "Friday, December
   The venue's Facebook post said doors 4 PM, show 8 PM.
 
 Settled the same day (docs/decisions.md, 2026-12-24): A Night for Paulie isn't
-listed, and the unconfirmed 18+ is off the three new Music Box shows.
+listed. The three new Music Box shows are 18+, confirmed on their DICE pages.
