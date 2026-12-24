@@ -1247,18 +1247,10 @@ Town Hall Lounge's Christmas bingo and Tipsy's Tavern's "Friday, December
 
 ## Inbox 2026-12-24 (interactive): held items and questions
 
-- **Rue Marché: A Night for Paulie, Sat Dec 26, 6 PM.** The Facebook event is a
-  celebration of a private person's life, with sales proceeds donated. Two
-  questions: list it at all, and what's the entertainment? The post is cut off
-  at "We are having a night...", and a microphone in the artwork is the only
-  hint of any. You chose not to list the similar "One More Song for Paulie" at
-  CJ's (2026-12-22). Not listed; in `data/held.json`. In `waiting/` as
-  `2026-12_rue-marche-a-night-for-paulie-dec-26.png`.
 - **The Music Box: BB & The Billies, Fri Feb 5, 2027: time conflict.** The
   venue's Facebook post says doors 4 PM, show 8 PM; DICE says doors 6:30, show
   7:30. Listed at 8 PM (the venue's own post), with no doors time in the notes.
   Confirm with the venue.
-- **The Music Box: 18+ on three new listings** (New Year's Eve Open Jam, BB &
-  The Billies, Dan Tedesco + Dave Tamkin). The venue's post in the inbox image
-  doesn't give an age limit, so the image can't confirm it. Kept as entered;
-  confirm, or remove `ageLimit`.
+
+Settled the same day (docs/decisions.md, 2026-12-24): A Night for Paulie isn't
+listed, and the unconfirmed 18+ is off the three new Music Box shows.

@@ -2798,3 +2798,15 @@ Filed in one session, then checked image by image, tested and pushed in a second
   night), Nauti-Nauti in Fort Atkinson WI on Jan 9 (out of area), a radio
   track-of-the-day post (not a show).
 - **Waiting:** A Night for Paulie at Rue Marché, Dec 26 (needs-review).
+
+## 2026-12-24: open questions settled (user: "use your best judgement")
+
+- **A Night for Paulie, Rue Marché, Dec 26: not listed.** A private person's
+  celebration of life with no entertainment named, handled like "One More Song
+  for Paulie" (2026-12-22). Held entry removed; file moved to `skipped/`.
+- **18+ removed from the three new Music Box shows** (Dec 31, Feb 5, Feb 18). The
+  source on file doesn't state it, and `ageLimit` is only for what a source says.
+- **BB & The Billies stays at 8 PM,** the venue's own post. The conflict with
+  DICE stays in needs-review.
+- **Tonight's picks:** DJ Dez + DJ Tydal Wave at Spider on Quinta takes spot 5,
+  replacing Benny's @ Nest karaoke.
