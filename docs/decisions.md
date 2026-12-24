@@ -2810,3 +2810,6 @@ Filed in one session, then checked image by image, tested and pushed in a second
   DICE stays in needs-review.
 - **Tonight's picks:** DJ Dez + DJ Tydal Wave at Spider on Quinta takes spot 5,
   replacing Benny's @ Nest karaoke.
+- **BB & The Billies changed to 7:30 PM, doors 6:30** (later the same day,
+  replacing the 8 PM call above): the user found 7:30 PM on the live website, and
+  DICE's event data says the same.

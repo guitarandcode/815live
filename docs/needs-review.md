@@ -1247,10 +1247,9 @@ Town Hall Lounge's Christmas bingo and Tipsy's Tavern's "Friday, December
 
 ## Inbox 2026-12-24 (interactive): held items and questions
 
-- **The Music Box: BB & The Billies, Fri Feb 5, 2027: time conflict.** The
-  venue's Facebook post says doors 4 PM, show 8 PM; DICE says doors 6:30, show
-  7:30. Listed at 8 PM (the venue's own post), with no doors time in the notes.
-  Confirm with the venue.
+- ~~**The Music Box: BB & The Billies, Fri Feb 5, 2027: time conflict.**~~
+  **Resolved 2026-12-24:** 7:30 PM, doors 6:30 (user's website check, and DICE).
+  The venue's Facebook post said doors 4 PM, show 8 PM.
 
 Settled the same day (docs/decisions.md, 2026-12-24): A Night for Paulie isn't
 listed, and the unconfirmed 18+ is off the three new Music Box shows.

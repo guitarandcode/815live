@@ -1,6 +1,6 @@
 {
   "date": "2027-02-05",
-  "startTime": "20:00",
+  "startTime": "19:30",
   "venue": "the-music-box",
   "category": "live-music",
   "artists": [
@@ -8,7 +8,7 @@
   ],
   "cover": null,
   "ticketUrl": "https://link.dice.fm/V396392bd6ee",
-  "notes": "Free First Friday show, with a suggested $10 donation for the band. Seating is first come, first served.",
+  "notes": "Doors 6:30 PM. Free First Friday show, with a suggested $10 donation for the band. Seating is first come, first served.",
   "checked": "2026-12-24",
   "source": {
     "type": "manual",
