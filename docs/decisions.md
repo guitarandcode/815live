@@ -2767,3 +2767,34 @@ new flyer, not an old one re-saved.
   (`data/shows/2026-12-26-fozzys-dj-visio.json`), `source.file` set to
   `venues/fozzys-bar-and-grill/2026-12_dj-visio-this-saturday.jpg`.
 - Nothing skipped or waiting.
+
+## 2026-12-24 (interactive): inbox, 13 files
+
+Filed in one session, then checked image by image, tested and pushed in a second.
+
+- **New:** Jingle Jingle Twerk, DJ Dez and DJ Tydal Wave, Spider on Quinta,
+  tonight, 9 PM, 21+ (`dj`). DJ B-Side, CJ's Public House, Fri Dec 25, 8 PM
+  (`dj`; its held entry is removed). New Year's Eve Open Jam, The Music Box, Thu
+  Dec 31, 9 PM, free. Mike Owens, Tad's on the Rock, Fri Jan 1, 2-5 PM. BB & The
+  Billies, The Music Box, Fri Feb 5, 8 PM, free. Dan Tedesco + Dave Tamkin, The
+  Music Box, Thu Feb 18, 7:30 PM, from $15.08. Shifty Boys Unplugged, Stumpy's
+  Pub, Sat May 8, 8-11 PM.
+- **New venues:** Spider on Quinta and Stumpy's Pub (5801 Columbia Pkwy,
+  Rockford).
+- **Spider on Quinta's address is 1111 5th Ave, not the flyer's "1111 5th
+  Street".** Rock River Current gives 1111 Fifth Ave, and the Census geocoder
+  matches it.
+- **The Music Box open jam is `live-music`, not `open-mic`:** a named band, Miles
+  Nielsen & The Rusted Hearts, hosts it as the house band. The notes say to
+  bring an instrument.
+- **BB & The Billies is listed at 8 PM,** the venue's own post, over DICE's 7:30
+  (needs-review).
+- **Facebook event times shown in GMT** were converted: Stumpy's "May 9, 1-4 AM
+  GMT" is Sat May 8, 8-11 PM, which its own text also says.
+- **Re-confirmed, `checked` bumped:** Decades at Best Dam Bar Dec 26, Justin Jones
+  at Tipsy Hog Dec 26, The Real Deal at Kings Dec 31, Benny's @ Nest Thursday
+  karaoke (its post says it's on tonight, 8 PM to midnight).
+- **Skipped:** The GOAT's Christmas Eve day party (no music or listed kind of
+  night), Nauti-Nauti in Fort Atkinson WI on Jan 9 (out of area), a radio
+  track-of-the-day post (not a show).
+- **Waiting:** A Night for Paulie at Rue Marché, Dec 26 (needs-review).

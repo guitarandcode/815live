@@ -1,0 +1,14 @@
+{
+  "name": "Spider on Quinta",
+  "address": "1111 5th Ave",
+  "city": "Rockford",
+  "state": "IL",
+  "zip": "61104",
+  "lat": 42.26147,
+  "lng": -89.08056,
+  "description": "Event space on Fifth Avenue in Rockford's Midtown, in the former Ellida Lodge.",
+  "social": {
+    "ig_verified": false,
+    "fb_verified": false
+  }
+}

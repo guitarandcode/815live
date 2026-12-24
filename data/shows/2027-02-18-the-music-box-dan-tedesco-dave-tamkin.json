@@ -1,0 +1,21 @@
+{
+  "date": "2027-02-18",
+  "startTime": "19:30",
+  "venue": "the-music-box",
+  "category": "live-music",
+  "artists": [
+    "dan-tedesco",
+    "dave-tamkin"
+  ],
+  "cover": 15.08,
+  "ticketUrl": "https://link.dice.fm/Of0d765aa8bb",
+  "ageLimit": "18+",
+  "notes": "Doors 6:30 PM. Tickets: Reserved table $20.11 / General admission $15.08.",
+  "checked": "2026-12-24",
+  "source": {
+    "type": "manual",
+    "url": "https://themusicboxrockford.com/",
+    "kind": "venue",
+    "file": "venues/the-music-box/2026-12_nye-open-jam-and-february-shows.png"
+  }
+}

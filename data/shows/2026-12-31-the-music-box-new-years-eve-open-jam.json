@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-31",
+  "startTime": "21:00",
+  "venue": "the-music-box",
+  "category": "live-music",
+  "title": "New Year's Eve Open Jam",
+  "artists": [
+    "miles-nielsen-and-the-rusted-hearts"
+  ],
+  "cover": null,
+  "ticketUrl": "https://link.dice.fm/Nc6e50e4b1d9",
+  "ageLimit": "18+",
+  "notes": "Doors 4 PM, jam at 9 PM. Free, with a suggested $10 donation for the house band. Bring an instrument to join in. Seating is first come, first served.",
+  "checked": "2026-12-24",
+  "source": {
+    "type": "manual",
+    "url": "https://themusicboxrockford.com/",
+    "kind": "venue",
+    "file": "venues/the-music-box/2026-12_nye-open-jam-and-february-shows.png"
+  }
+}

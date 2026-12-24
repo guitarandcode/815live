@@ -1,0 +1,20 @@
+{
+  "date": "2027-02-05",
+  "startTime": "20:00",
+  "venue": "the-music-box",
+  "category": "live-music",
+  "artists": [
+    "bb-and-the-billies"
+  ],
+  "cover": null,
+  "ticketUrl": "https://link.dice.fm/V396392bd6ee",
+  "ageLimit": "18+",
+  "notes": "Free First Friday show, with a suggested $10 donation for the band. Seating is first come, first served.",
+  "checked": "2026-12-24",
+  "source": {
+    "type": "manual",
+    "url": "https://themusicboxrockford.com/",
+    "kind": "venue",
+    "file": "venues/the-music-box/2026-12_nye-open-jam-and-february-shows.png"
+  }
+}

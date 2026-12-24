@@ -1,0 +1,16 @@
+{
+  "date": "2027-05-08",
+  "startTime": "20:00",
+  "endTime": "23:00",
+  "venue": "stumpys-pub",
+  "category": "live-music",
+  "artists": [
+    "shifty-boys-unplugged"
+  ],
+  "checked": "2026-12-24",
+  "source": {
+    "type": "manual",
+    "kind": "artist",
+    "file": "venues/stumpys-pub/2027-05_shifty-boys-unplugged-event.png"
+  }
+}

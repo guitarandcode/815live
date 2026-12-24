@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-24",
+  "startTime": "21:00",
+  "venue": "spider-on-quinta",
+  "category": "dj",
+  "title": "Jingle Jingle Twerk",
+  "artists": [
+    "dj-dez",
+    "dj-tydal-wave"
+  ],
+  "ageLimit": "21+",
+  "notes": "Doors 9 PM. Ladies free 9 to 10:30 PM.",
+  "checked": "2026-12-24",
+  "source": {
+    "type": "manual",
+    "kind": "presenter",
+    "file": "venues/spider-on-quinta/2026-12_jingle-jingle-twerk-dec-24.jpg"
+  }
+}

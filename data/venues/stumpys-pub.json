@@ -1,0 +1,14 @@
+{
+  "name": "Stumpy's Pub",
+  "address": "5801 Columbia Pkwy",
+  "city": "Rockford",
+  "state": "IL",
+  "zip": "61108",
+  "lat": 42.23926,
+  "lng": -89.00469,
+  "description": "Neighborhood bar on Columbia Parkway on Rockford's southeast side.",
+  "social": {
+    "ig_verified": false,
+    "fb_verified": false
+  }
+}

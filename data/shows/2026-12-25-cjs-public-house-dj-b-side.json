@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-25",
+  "startTime": "20:00",
+  "venue": "cjs-public-house",
+  "category": "dj",
+  "title": "Under the Lights",
+  "artists": [
+    "dj-b-side"
+  ],
+  "checked": "2026-12-24",
+  "source": {
+    "type": "manual",
+    "kind": "venue",
+    "file": "venues/cjs-public-house/2026-12_under-the-lights-dj-b-side-dec-25.png"
+  }
+}
