@@ -2855,3 +2855,24 @@ everything else costs money.
 - **Redirect:** `/free` goes to the home page with a 301 (`public/_redirects`).
 - **Kept:** the Free badge on listings and weekly nights, `cover` (`null` is
   free, left out is unknown) and `isAccessibleForFree` in the JSON-LD.
+
+## 2026-12-26: Inbox run (scheduled)
+
+4 files.
+
+- **New:** New Year's Eve Party at Murphy's Pub & Grill, Thu Dec 31, 9 PM to
+  close (`dj`; "close" gives no end time), and New Year's Eve Glow Party with DJ
+  Slick at Benny's @ Nest, Thu Dec 31, 8:30 PM-12:30 AM (`dj`). Benny's Facebook
+  event starts at 7 PM; the flyer's DJ hours are the listed time and the notes
+  say "Party from 7 PM". Neither gives a cover, so `cover` is left out.
+- **Murphy's DJ is one act, new artist `dj-jbhvnfun`:** the flyer prints "DJ JB
+  HVN FUN" on two lines; the pub's November posts typed it "DJ Jbhvnfun".
+- **Murphy's flyer has no date beyond "New Year's Eve".** It arrived Dec 26, so
+  it's taken as this year's.
+- **Karaoke at both bars that night:** each party overlaps the weekly Thursday
+  karaoke, so it's treated as replaced. The rules already skip Dec 31; both held
+  entries are removed.
+- **Buchanan St Pub, Dec 31: not listed.** The pub replied by email that there's
+  no DJ or band. Held entry removed; the reply is filed under the venue.
+- **Waiting:** a second, identical copy of CJ's Public House holiday hours (Dec 31
+  party still has no entertainment or start time).

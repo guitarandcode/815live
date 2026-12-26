@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-31",
+  "startTime": "21:00",
+  "venue": "murphys-pub-and-grill",
+  "category": "dj",
+  "title": "New Year's Eve Party",
+  "artists": [
+    "dj-jbhvnfun"
+  ],
+  "checked": "2026-12-26",
+  "source": {
+    "type": "manual",
+    "kind": "venue",
+    "file": "venues/murphys-pub-and-grill/2026-12_nye-dj-jbhvnfun.jpg"
+  }
+}

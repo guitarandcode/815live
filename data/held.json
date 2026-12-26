@@ -86,19 +86,6 @@
     ]
   },
   {
-    "id": "2026-12-31-buchanan-st-pub-nye",
-    "date": "2026-12-31",
-    "startTime": "20:00",
-    "venue": "Buchanan St Pub, Belvidere",
-    "act": "New Year's Eve Party",
-    "missing": [
-      "what the entertainment is"
-    ],
-    "files": [
-      "waiting/2026-12_buchanan-st-pub-december-lineup-2.png"
-    ]
-  },
-  {
     "id": "2026-12-31-cjs-public-house-nye",
     "date": "2026-12-31",
     "venue": "CJ's Public House, Rockford",
@@ -107,7 +94,8 @@
       "start time and what the entertainment is (the graphic gives only opening hours, 10 AM-2 AM)"
     ],
     "files": [
-      "waiting/2026-12_cjs-public-house-holiday-hours.jpg"
+      "waiting/2026-12_cjs-public-house-holiday-hours.jpg",
+      "waiting/2026-12_cjs-public-house-holiday-hours-2.jpg"
     ]
   },
   {
@@ -170,33 +158,10 @@
     ]
   },
   {
-    "id": "2026-12-31-bennys-at-nest-karaoke",
-    "date": "2026-12-31",
-    "startTime": "20:00",
-    "endTime": "00:00",
-    "venue": "Benny's @ Nest, Machesney Park",
-    "act": "Karaoke",
-    "category": "karaoke",
-    "missing": [
-      "whether the weekly night is on for New Year's Eve"
-    ]
-  },
-  {
     "id": "2026-12-31-district-karaoke",
     "date": "2026-12-31",
     "startTime": "21:00",
     "venue": "District, Rockford",
-    "act": "Karaoke",
-    "category": "karaoke",
-    "missing": [
-      "whether the weekly night is on for New Year's Eve"
-    ]
-  },
-  {
-    "id": "2026-12-31-murphys-karaoke",
-    "date": "2026-12-31",
-    "startTime": "21:00",
-    "venue": "Murphy's Pub & Grill, Rockford",
     "act": "Karaoke",
     "category": "karaoke",
     "missing": [

@@ -860,7 +860,8 @@ points at the pub's own Dec 11 post in `venues/buchanan-st-pub/`) and
 "Bad Santa: Unclaimed Freight Christmas Party" Dec 25, 7 PM (still open, as
 above). New on it: **Thu Dec 31, "New Year's Eve Party", 8 PM**, no
 entertainment named. Not published; publish if music or another listed
-kind of night is named.
+kind of night is named. (Resolved 2026-12-26: the pub replied by email that
+there's no DJ or band on New Year's Eve. Not listed; held entry removed.)
 
 ## The Rat Pack Review, New Year's Eve at "The Lombardi Club": weekday and venue
 
@@ -1169,11 +1170,12 @@ leave the `skip`.
 
 - **Sheila's Daiquiri Lounge**: karaoke, 7-11 PM.
   https://www.facebook.com/p/Sheilas-Daiquiri-Lounge-61558605670373/
-- **Benny's @ Nest**: karaoke, 8 PM-midnight. No Facebook page on file.
+- ~~**Benny's @ Nest**: karaoke, 8 PM-midnight.~~ Resolved 2026-12-26: its own
+  event is a Glow Party with DJ Slick, 8:30 PM-12:30 AM; published.
 - **District**: karaoke, 9 PM, and The Hideaway with DJ Nunu, 9:30 PM.
   https://www.facebook.com/districtbarandgrillrockford/
-- **Murphy's Pub & Grill**: karaoke, 9 PM.
-  https://www.facebook.com/150484878343634/
+- ~~**Murphy's Pub & Grill**: karaoke, 9 PM.~~ Resolved 2026-12-26: its own flyer
+  is a New Year's Eve Party with a DJ, 9 PM to close; published.
 
 **Show time not found.** The Righteous Brothers, Hard Rock Live: the casino's
 graphic and event page give only "Doors 7PM", so it's listed as doors
@@ -1189,7 +1191,8 @@ https://www.facebook.com/HardRockRockford
   https://www.eventbrite.com/e/2005937601364
 - ~~**The Top, Embassy Suites Riverfront**~~: resolved 2026-12-22. Its own
   site (thetoprockford.com) names DJ entertainment, 6 PM-1 AM, $85; published.
-- **Buchanan St Pub**, Belvidere: New Year's Eve Party, 8 PM.
+- ~~**Buchanan St Pub**, Belvidere: New Year's Eve Party, 8 PM.~~ Resolved
+  2026-12-26: no DJ or band (the pub's email reply). Not listed.
 - **Mary's Market, Roscoe**: its site says only "Holiday Hours".
   https://www.facebook.com/marysmarketcafe
 - **The Lombardi Club**: The Rat Pack Review, 3-6 PM. The flyer says Wednesday
@@ -1205,7 +1208,9 @@ https://www.facebook.com/HardRockRockford
   entertainment or start time. Dec 31 isn't listed; it's in
   `data/held.json`. Publish if music or another listed kind of night is
   named, with a time. In `waiting/` as
-  `2026-12_cjs-public-house-holiday-hours.jpg`.
+  `2026-12_cjs-public-house-holiday-hours.jpg`. (2026-12-26: the identical
+  graphic came in again, nothing new; in `waiting/` as
+  `2026-12_cjs-public-house-holiday-hours-2.jpg`.)
 - **Buchanan St Pub: "Bad Santa", Fri Dec 25, 7 PM** (follows the December
   lineup item above). The pub's Facebook event ("Bad Santa Christmas Party")
   says "We have secured a ton of unmarked, unclaimed freight all for YOU", so

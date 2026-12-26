@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-31",
+  "startTime": "20:30",
+  "endTime": "00:30",
+  "venue": "bennys-at-nest",
+  "category": "dj",
+  "title": "New Year's Eve Glow Party",
+  "artists": [
+    "dj-slick"
+  ],
+  "notes": "Party from 7 PM.",
+  "checked": "2026-12-26",
+  "source": {
+    "type": "manual",
+    "kind": "venue",
+    "file": "venues/bennys-at-nest/2026-12_nye-glow-party-dj-slick.png"
+  }
+}
