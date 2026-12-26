@@ -1,0 +1,15 @@
+{
+  "date": "2027-01-12",
+  "startTime": "18:00",
+  "venue": "fozzys-bar-and-grill",
+  "category": "trivia",
+  "title": "90s Blockbuster Battle Trivia",
+  "artists": [],
+  "checked": "2026-12-26",
+  "source": {
+    "type": "venue-site",
+    "url": "https://fozzys.net/events/90s-blockbuster-battle-trivia/",
+    "kind": "venue",
+    "uid": "fozzys:90s-blockbuster-battle-trivia:2027-01-12T18:00"
+  }
+}
