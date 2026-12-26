@@ -7,7 +7,7 @@
 // - Top-level files named tonight-YYYY-MM-DD* (png, txt, mp4, -1.png, -fb.txt,
 //   -reel.txt, coming-up variants, ...) dated before today.
 // - nye/nye-YYYY-*: from January 2 of the next year, into archive/YYYY-12/.
-// - features/815live-feature-ACT.jpg, -fb.txt, -instagram.txt and .json, together,
+// - features/815live-feature-ACT.jpg, -fb.txt and .json, together,
 //   once the show date in the .json (written by feature.mjs) is before today.
 //   No .json, or no usable date in it: left alone and reported. If any of them
 //   is already in the month folder, none of them moves.
@@ -20,8 +20,8 @@ import { join } from 'node:path';
 
 const NAME = /^tonight-(\d{4})-(\d{2})-(\d{2})\b/;
 const NYE_NAME = /^nye-(\d{4})-/;
-const FEATURE_NAME = /^(815live-feature-.+?)(?:-fb\.txt|-instagram\.txt|\.jpg|\.json)$/;
-const FEATURE_PARTS = ['.jpg', '-fb.txt', '-instagram.txt', '.json'];
+const FEATURE_NAME = /^(815live-feature-.+?)(?:-fb\.txt|\.jpg|\.json)$/;
+const FEATURE_PARTS = ['.jpg', '-fb.txt', '.json'];
 
 const filesIn = (dir) =>
   existsSync(dir) ? readdirSync(dir).sort().filter((name) => statSync(join(dir, name)).isFile()) : [];

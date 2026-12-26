@@ -66,8 +66,8 @@ const sections = [
 ];
 const texts = nyeTexts(sections, venues, '2026-12-26') as Record<string, string>;
 
-test('three texts, each with the page link and every listing', () => {
-  assert.deepEqual(Object.keys(texts), ['fb', 'instagram', 'groups']);
+test('two texts, each with the page link and every listing', () => {
+  assert.deepEqual(Object.keys(texts), ['fb', 'groups']);
   for (const [name, text] of Object.entries(texts)) {
     assert.match(text, /815live\.com\/new-years-eve/, name);
     for (const act of ['Night Owls', 'The Band', 'Karaoke at']) assert.ok(text.includes(act), `${name}: ${act}`);
@@ -129,14 +129,14 @@ test('social:nye reruns cleanly: stale pages go, other files stay, nothing after
     run('2026-12-26');
     const files = readdirSync(out);
     assert.ok(!files.includes('nye-2026-99.png'));
-    for (const f of ['tonight-2026-12-30.png', 'nye-2026-1.png', 'nye-2026-story-1.png', 'nye-2026-fb.txt', 'nye-2026-instagram.txt', 'nye-2026-groups.txt']) assert.ok(files.includes(f), f);
+    for (const f of ['tonight-2026-12-30.png', 'nye-2026-1.png', 'nye-2026-story-1.png', 'nye-2026-fb.txt', 'nye-2026-groups.txt']) assert.ok(files.includes(f), f);
+    assert.ok(!files.includes('nye-2026-instagram.txt'));
     const first = readFileSync(join(out, 'nye-2026-fb.txt'), 'utf8');
     run('2026-12-29');
     const second = readFileSync(join(out, 'nye-2026-fb.txt'), 'utf8');
     assert.deepEqual(readdirSync(out), files);
     assert.notEqual(second.split('\n')[0], first.split('\n')[0]);
     assert.deepEqual(second.split('\n').slice(1), first.split('\n').slice(1));
-    assert.ok(readFileSync(join(out, 'nye-2026-instagram.txt'), 'utf8').length <= 2200);
     assert.match(run('2027-01-01'), /has passed/);
     assert.equal(readFileSync(join(out, 'nye-2026-fb.txt'), 'utf8'), second);
   } finally {

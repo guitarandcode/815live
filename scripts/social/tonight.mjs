@@ -1,6 +1,6 @@
 // "Tonight in the 815": the daily post (DESIGN.md), built from data/: one
-// 1080x1350 feed image with 5 picks (the Reel shows the same 5) and
-// ready-to-paste captions with tags.
+// 1080x1350 feed image with 5 picks (the Reel shows the same 5) and a
+// ready-to-paste Facebook caption.
 //
 //   node scripts/social/tonight.mjs                 # today (Chicago)
 //   node scripts/social/tonight.mjs --date 2026-10-31
@@ -10,7 +10,7 @@
 // Images (feed-image.mjs): social/tonight-YYYY-MM-DD.jpg, always exactly one
 // (Facebook crops several into a collage). No Story PNG since 2026-12-22: the
 // Reel draws its own 1080x1920 frames. What the posters show is saved for reel.mjs in
-// social/reel-frames/YYYY-MM-DD.json. The whole lineup is in the post texts and
+// social/reel-frames/YYYY-MM-DD.json. The whole lineup is in the post text and
 // on the site. Short nights fill up with other events, then upcoming shows, and
 // the headline becomes "Tonight + coming up".
 //
@@ -19,16 +19,16 @@
 // keep. --swap changes one and rewrites the files. Suggestions for a date ahead
 // aren't saved until the day itself, or until you swap one.
 //
-// Text: the Instagram caption -instagram.txt and the Facebook caption -fb.txt
-// (post-text.mjs: the user's own format; tonight's whole lineup, then the poster's upcoming shows),
-// then a report of venues missing social handles. The image-tag list, the
+// Text: the Facebook caption -fb.txt (post-text.mjs: the user's own format;
+// tonight's whole lineup, then the poster's upcoming shows), then a report of
+// venues missing a Facebook Page. The image-tag list, the
 // Facebook venues to tag by hand and the Facebook group post are no longer
 // written (user, 2026-12-22).
 //
 // Tonight is everything on the site's /tonight (same 4 AM rule). Upcoming shows
 // are one-off live music in the next 7 days: no weekly nights, open mics, jams or DJs.
 //
-// One entry per act per venue per night on the images and in the captions
+// One entry per act per venue per night on the images and in the caption
 // (lineup.mjs): an act with two slots at one venue gets one row or caption
 // line, "at 6:30 and 9". The site and data/ keep one listing per slot.
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -43,7 +43,7 @@ import { shortDay, timeText } from './flyer.mjs';
 import { render } from './lib.mjs';
 import { NOT_EVENT, recentVenues, resolvePicks, swapPicks } from './picks.mjs';
 import { barLines, isMorning, postText } from './post-text.mjs';
-import { handleStatus, igHandle, noEmDash, planTags } from './venue-tags.mjs';
+import { handleStatus, noEmDash, planTags } from './venue-tags.mjs';
 
 const ROOT = join(import.meta.dirname, '../..');
 // --out DIR writes somewhere else (samples); the daily job uses social/.
@@ -107,11 +107,9 @@ const toEvent = (e) => {
     names,
     eventTitle: names.length ? eventName(e.title, names) : undefined,
     venueName: v.name,
-    city: v.city,
     // Town shown after the venue: none for Rockford or when the name already says it.
     town: v.city === 'Rockford' || v.name.toLowerCase().includes(v.city.toLowerCase()) ? null : v.city,
     downtown: v.city === 'Rockford' && /\bdowntown Rockford\b/i.test(v.description ?? ''),
-    ig: igHandle(v),
     artistPages: (e.artists ?? []).map((a) => artists[a]?.socials?.facebook).filter(Boolean),
   };
 };
@@ -225,15 +223,14 @@ console.log(`Yellow bar: ${bar.filter(Boolean).join(' / ')}`);
 
 // ---------- caption ----------
 // Post files hold ONLY the post text, ready to paste (user rule, 2026-11-07):
-// tonight-DATE-instagram.txt is the Instagram caption (verified venues as
-// @handle) and -fb.txt the Facebook caption (plain venue names, never IG
-// handles; pasted @mentions don't link there). Their wording is post-text.mjs,
-// the user's format: never change it unless asked (CLAUDE.md). Anything meant for the poster goes elsewhere:
+// tonight-DATE-fb.txt is the Facebook caption (plain venue names; pasted
+// @mentions don't link there). Its wording is post-text.mjs, the user's format:
+// never change it unless asked (CLAUDE.md). Anything meant for the poster goes elsewhere:
 // -notes.txt (the picks, how to swap, artist Facebook Pages to tag; also
 // printed here). All start with tonight-DATE so the daily job's cleanup
 // removes them.
 const captionRows = [];
-// The texts list the merged rows too: one line per act per venue per night.
+// The text lists the merged rows too: one line per act per venue per night.
 for (const [cat] of SECTIONS) for (const e of tonightRows.filter((e) => e.category === cat)) captionRows.push(e);
 const appearances = [
   ...captionRows.map((e) => ({ venue: e.venue, category: e.category })),
@@ -243,7 +240,7 @@ const plan = planTags(appearances, venues);
 
 // The post (the user's format, post-text.mjs): the Reel's headline, TONIGHT with
 // every listing that night in start-time order, then the poster's COMING UP.
-const { fb: fbLines, instagram: igLines } = postText({
+const { fb: fbLines } = postText({
   header: caption,
   picks: shown,
   others: notPicked.map(named),
@@ -266,11 +263,10 @@ const write = (path, lines) => {
   writeFileSync(path, noEmDash(lines.length ? lines.join('\n') + '\n' : ''));
   console.log(`wrote ${path}`);
 };
-write(join(OUT, `tonight-${date}-instagram.txt`), igLines);
 write(join(OUT, `tonight-${date}-fb.txt`), fbLines);
 write(join(OUT, `tonight-${date}-notes.txt`), noteLines);
 console.log(noteLines.join('\n'));
 
-// Report: tonight's venues with missing or unverified handles.
+// Report: tonight's venues with missing or unverified Facebook Pages.
 const todo = plan.needsWork.map((s) => handleStatus(s, venues[s])).filter(Boolean);
 if (todo.length) console.log(`venues to fill in (npm run social:handles for all):\n${todo.map((t) => `  - ${t}`).join('\n')}`);

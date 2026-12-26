@@ -12,8 +12,8 @@
 // listing; one on New Year's Eve points at the NYE guide. Writes
 // social/features/815live-feature-<artist>.jpg, plus a .json of the same name
 // holding the show's id and date: that's how social:archive knows when the show
-// has passed. The post texts are written by hand next to them, named
-// 815live-feature-<artist>-fb.txt and -instagram.txt.
+// has passed. The Facebook text is written by hand next to them, named
+// 815live-feature-<artist>-fb.txt.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { NYE, NYE_PATH } from '../../src/lib/nye.ts';

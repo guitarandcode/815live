@@ -2,7 +2,7 @@
 // slug/id. Shapes are flat on purpose so each collection maps to a SQL table:
 //   venues(slug PK, name, address, city, state, zip, lat, lng, website, description)
 //     + venue_aliases(venue_slug, name)
-//     + venue_social(venue_slug, ig, ig_verified BOOL, fb, fb_verified BOOL, large BOOL)
+//     + venue_social(venue_slug, fb, fb_verified BOOL, large BOOL)
 //   artists(slug PK, name, hometown, website, bio)
 //     + artist_genres(artist_slug, genre) + artist_links(artist_slug, platform, url)
 //   shows(id PK, date, start_time, end_time, venue_slug FK, category, title NULL,
@@ -42,18 +42,15 @@ const venues = defineCollection({
       .optional()
       .describe('Where lat/lng came from when it is not a Census geocoder address match (e.g. a TIGER road intersection)'),
     description: z.string(),
-    // Used by the social caption (scripts/social/venue-tags.mjs) to tag venues.
-    // Each handle is only used when its own platform flag is verified; large rooms are tagged last.
+    // The venue's Facebook Page (scripts/social/venue-tags.mjs). Only used when
+    // fb_verified; large rooms rank last.
     social: z
       .object({
-        ig: z.string().regex(/^[A-Za-z0-9._]{1,30}$/).optional().describe('Instagram username, no @'),
         fb: z.string().optional().describe('Facebook Page URL or name'),
-        ig_verified: z.boolean().default(false).describe('Instagram account clearly matches the venue (name, city, address)'),
         fb_verified: z.boolean().default(false).describe('Facebook Page clearly matches the venue (name, city, address)'),
-        large: z.boolean().optional().describe('Big room (casino, theater): tagged after smaller venues'),
+        large: z.boolean().optional().describe('Big room (casino, theater): ranked after smaller venues'),
       })
-      // Verified means a human checked an actual handle, so a flag needs its handle.
-      .refine((s) => !s.ig_verified || !!s.ig, { message: 'ig_verified needs an ig handle', path: ['ig_verified'] })
+      // Verified means a human checked an actual Page, so the flag needs its Page.
       .refine((s) => !s.fb_verified || !!s.fb, { message: 'fb_verified needs an fb page', path: ['fb_verified'] })
       .optional(),
     placeholder,

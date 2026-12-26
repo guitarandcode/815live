@@ -1,4 +1,4 @@
-// The daily Facebook and Instagram texts are the user's own format (2026-12-21).
+// The daily Facebook text is the user's own format (2026-12-21).
 // The first two tests run the real daily script on a snapshot of the Dec 20 and
 // Dec 21, 2026 listings (tests/fixtures/post-text) and must give, line for line,
 // what the user posted by hand those days (minus hand-added extras such as
@@ -7,7 +7,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { barLines, postText } from '../scripts/social/post-text.mjs';
@@ -22,60 +22,55 @@ function daily(date: string) {
     encoding: 'utf8', env: { ...process.env, SITE_DATA: join(FIX, 'data'), BUILD_NOW: `${date}T18:00:00Z` },
   });
   assert.equal(r.status, 0, r.stdout + r.stderr);
-  const read = (name: string) => readFileSync(join(out, `tonight-${date}-${name}.txt`), 'utf8');
-  const files = { fb: read('fb'), instagram: read('instagram') };
+  // The only texts: the Facebook post and the user's own notes.
+  assert.deepEqual(readdirSync(out).filter((f) => f.endsWith('.txt')).sort(), [`tonight-${date}-fb.txt`, `tonight-${date}-notes.txt`]);
+  const fb = readFileSync(join(out, `tonight-${date}-fb.txt`), 'utf8');
   rmSync(out, { recursive: true });
-  return files;
+  return fb;
 }
 
-const DEC21 = (venue: (name: string, ig: string) => string, fullWeek: string) => `Tonight + Coming Up in the 815 🎶
+const DEC21 = `Tonight + Coming Up in the 815 🎶
 
 TONIGHT
 • Cocoa & Carols: A Winter Solstice Sing-Along at Rockford Public Library (Main Library), 3 PM
-• Winter Solstice Bingo at ${venue("Mulligan's Pub & Grill", 'mulligans_of_rockford')}, 7 PM
-• Name That Tune at ${venue('Screw City Tavern', 'screwcitytavernrockford')}, 7 PM
+• Winter Solstice Bingo at Mulligan's Pub & Grill, 7 PM
+• Name That Tune at Screw City Tavern, 7 PM
 • Monday Trivia Night at Culinary Underground, 7 PM
 
 COMING UP
 • Wed, Dec 23: Long-Shot Unplugged at Abreo, 6 PM
-• Wed, Dec 23: A Holiday Evening with Miles & Kelly (Miles Nielsen + Kelly Steward) at ${venue('The Music Box', 'themusicboxrockford')}, 7:30 PM
-• Sat, Dec 26: Ronnie Nyles at ${venue('Hard Rock Casino Rockford', 'hardrockrockford')}, 6 PM
+• Wed, Dec 23: A Holiday Evening with Miles & Kelly (Miles Nielsen + Kelly Steward) at The Music Box, 7:30 PM
+• Sat, Dec 26: Ronnie Nyles at Hard Rock Casino Rockford, 6 PM
 
-Full week: ${fullWeek}
+Full week: https://815live.com
 Got a show? shows@815live.com
 
 #Rockford #RockfordIL #LiveMusic #815
 `;
 
-const DEC20 = (venue: (name: string, ig: string) => string, fullWeek: string) => `Tonight + Coming Up in the 815 🎶
+const DEC20 = `Tonight + Coming Up in the 815 🎶
 
 TONIGHT
 • The Ginja Jesus Toy Drive at District, 6 PM: Ginja Jesus + RSN Hendo + HOPE! + Goofy Tooth + Lil KS
-• Open Stage at ${venue("Mary's Place", 'marys_place_rkfd')}, 7 PM
+• Open Stage at Mary's Place, 7 PM
 • Karaoke at Whiskey's Roadhouse, 9 PM
 
 COMING UP
 • Wed, Dec 23: Long-Shot Unplugged at Abreo, 6 PM
-• Wed, Dec 23: A Holiday Evening with Miles & Kelly (Miles Nielsen + Kelly Steward) at ${venue('The Music Box', 'themusicboxrockford')}, 7:30 PM
+• Wed, Dec 23: A Holiday Evening with Miles & Kelly (Miles Nielsen + Kelly Steward) at The Music Box, 7:30 PM
 
-Full week: ${fullWeek}
+Full week: https://815live.com
 Got a show? shows@815live.com
 
 #Rockford #RockfordIL #LiveMusic #815
 `;
-const fbVenue = (name: string) => name;
-const igVenue = (_: string, ig: string) => `@${ig}`;
 
 test('post text: Mon Dec 21 listings give the text the user posted', () => {
-  const { fb, instagram } = daily('2026-12-21');
-  assert.equal(fb, DEC21(fbVenue, 'https://815live.com'));
-  assert.equal(instagram, DEC21(igVenue, 'link in bio'));
+  assert.equal(daily('2026-12-21'), DEC21);
 });
 
 test('post text: Sun Dec 20 listings give the text the user posted', () => {
-  const { fb, instagram } = daily('2026-12-20');
-  assert.equal(fb, DEC20(fbVenue, 'https://815live.com'));
-  assert.equal(instagram, DEC20(igVenue, 'link in bio'));
+  assert.equal(daily('2026-12-20'), DEC20);
 });
 
 // ---------- the rules, one at a time ----------
@@ -87,10 +82,9 @@ const HEADER = 'Tonight in the 815 🎶';
 const text = (picks: object[], others: object[] = [], header = HEADER) => postText({ header, picks, others });
 
 test('post text: header, TONIGHT, closing; no old lines', () => {
-  const { fb, instagram } = text([row('Solo', 'Bar')]);
+  const { fb } = text([row('Solo', 'Bar')]);
   assert.deepEqual(fb, [HEADER, '', 'TONIGHT', '• Solo at Bar, 8 PM', '', 'Full week: https://815live.com', 'Got a show? shows@815live.com', '', '#Rockford #RockfordIL #LiveMusic #815']);
-  assert.deepEqual(instagram.slice(-4), ['Full week: link in bio', 'Got a show? shows@815live.com', '', '#Rockford #RockfordIL #LiveMusic #815']);
-  for (const t of [fb, instagram]) assert.doesNotMatch(t.join('\n'), /More good reasons|Downtown needs|ALSO TONIGHT|\?$|no live music|tonight at|is playing/im);
+  assert.doesNotMatch(fb.join('\n'), /More good reasons|Downtown needs|ALSO TONIGHT|\?$|no live music|tonight at|is playing/im);
 });
 
 test('post text: TONIGHT is everything in start-time order, start times only; after midnight comes last', () => {
@@ -150,30 +144,24 @@ test('post text: nothing tonight gives no TONIGHT block, never a "nothing listed
   assert.doesNotMatch(fb.join('\n'), /TONIGHT|no live|nothing/i);
 });
 
-test('post text: "at", never "@", on Facebook; handles only on Instagram; venue names with "@" stay', () => {
-  const picks = [row('Solo', "Mary's Place", { ig: 'marys_place_rkfd' }), row('Duo', "Benny's @ Nest")];
-  const { fb, instagram } = text(picks);
+test('post text: "at", never "@"; venue names with "@" stay', () => {
+  const picks = [row('Solo', "Mary's Place"), row('Duo', "Benny's @ Nest")];
+  const { fb } = text(picks);
   assert.doesNotMatch(fb.join('\n').replace("Benny's @ Nest", '').replace('shows@815live.com', ''), /@/);
-  assert.match(instagram.join('\n'), /• Solo at @marys_place_rkfd, 8 PM\n• Duo at Benny's @ Nest, 8 PM/);
+  assert.match(fb.join('\n'), /• Solo at Mary's Place, 8 PM\n• Duo at Benny's @ Nest, 8 PM/);
 });
 
-test('post text: Instagram town hashtags; Facebook keeps the four', () => {
-  const { fb, instagram } = text([row('Away', 'Rascals', { city: 'Loves Park', town: 'Loves Park' })]);
-  assert.equal(instagram.at(-1), '#Rockford #RockfordIL #LovesPark #LiveMusic #815');
+test('post text: always the same four hashtags, whatever the town', () => {
+  const { fb } = text([row('Away', 'Rascals', { city: 'Loves Park', town: 'Loves Park' })]);
   assert.equal(fb.at(-1), '#Rockford #RockfordIL #LiveMusic #815');
 });
 
-test('post text: Instagram stays within 20 handles and 2,200 characters, picks first', () => {
-  const picks = [row('Pick', "Mary's Place", { ig: 'marys_place_rkfd' })];
-  const many = Array.from({ length: 60 }, (_, i) => row(`Band Number ${i} With a Longish Name`, `Venue ${i}`, { ig: `venue${i}`, startTime: '21:00' }));
-  const { fb, instagram } = text(picks, many);
-  const ig = instagram.join('\n');
-  assert.ok(ig.length <= 2200, String(ig.length));
-  assert.equal(ig.replace('shows@815live.com', '').match(/@\w+/g)!.length, 20);
-  assert.match(ig, /@marys_place_rkfd/);
-  const listed = ig.match(/Band Number/g)!.length;
-  assert.match(ig, new RegExp(`\\n\\+ ${60 - listed} more on our site\\n\\nFull week: link in bio\\n`));
-  assert.equal(fb.join('\n').match(/Band Number/g)!.length, 60);
+test('post text: every show is listed, however many', () => {
+  const picks = [row('Pick', "Mary's Place")];
+  const many = Array.from({ length: 60 }, (_, i) => row(`Band Number ${i} With a Longish Name`, `Venue ${i}`, { startTime: '21:00' }));
+  const fb = text(picks, many).fb.join('\n');
+  assert.equal(fb.match(/Band Number/g)!.length, 60);
+  assert.doesNotMatch(fb, /more on our site/);
 });
 
 test('yellow bar: full lineup only with more shows tonight, and only the kinds listed', () => {

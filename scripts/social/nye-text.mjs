@@ -1,5 +1,5 @@
 // The words of the New Year's Eve posts (nye.mjs): the opening line for each
-// posting date and the three post texts. No files, no clock: tested in
+// posting date and the two post texts. No files, no clock: tested in
 // tests/nye.test.ts.
 //
 // Rules: "at" between act and venue, never "@"; one line per act per venue,
@@ -7,12 +7,10 @@
 // link in every text; nothing in a text but the post itself.
 import { timeText } from './flyer.mjs';
 import { clean, groupTime, townOf } from './group-post.mjs';
-import { IG_CAP, igHandle, noEmDash, planTags } from './venue-tags.mjs';
+import { noEmDash } from './venue-tags.mjs';
 
 export const PAGE_URL = 'https://815live.com/new-years-eve';
 const PAGE_SHORT = PAGE_URL.replace('https://', '');
-/** Instagram's caption limit. */
-export const IG_MAX = 2200;
 
 const OPENERS = [
   // From this posting date on (Dec 22, the first post, then Dec 26, 29 and 31).
@@ -57,7 +55,6 @@ const tail = (e, time) => [time, priceText(e.cover)].filter(Boolean).join(', ');
 /** sections: [{ label, rows }] in guide order, rows merged by lineup.mjs. Returns the lines of each text. */
 export function nyeTexts(sections, venues, night) {
   const opener = openerFor(night);
-  const rows = sections.flatMap((s) => s.rows);
   const list = (line) => sections.flatMap(({ label, rows }) => [label.toUpperCase(), ...rows.map(line), '']);
   // "Easy Tiger (Loves Park)", but "The Overflowing Cup (Josiah's Place), Beloit".
   const town = (e) => (!e.town ? '' : e.venueName.endsWith(')') ? `, ${e.town}` : ` (${e.town})`);
@@ -70,28 +67,6 @@ export function nyeTexts(sections, venues, night) {
     '',
     ...list((e) => `• ${actText(e)} at ${e.venueName}${town(e)}, ${tail(e, when(e))}`),
     `Details for every show: ${PAGE_URL}`,
-    'Times can change, so check with the venue before you go.',
-    'Playing or hosting? shows@815live.com',
-    '',
-    '#Rockford #RockfordIL #NewYearsEve #LiveMusic #815',
-  ];
-
-  // Instagram: verified venues as @handles, IG_CAP mentions at most.
-  const plan = planTags(rows.map((e) => ({ venue: e.venue, category: e.category })), venues);
-  let left = IG_CAP;
-  const seen = new Set();
-  const igVenue = (e) => {
-    const firstsToCome = [...plan.igTagged].filter((v) => !seen.has(v)).length;
-    if (!plan.igTagged.has(e.venue) || (seen.has(e.venue) && left <= firstsToCome)) return e.venueName;
-    seen.add(e.venue);
-    left--;
-    return `@${igHandle(venues[e.venue])}`;
-  };
-  const instagram = [
-    `${opener} 🎉`,
-    '',
-    ...list((e) => `• ${actText(e)} at ${igVenue(e)}${town(e)}, ${tail(e, when(e))}`),
-    `Details for every show: ${PAGE_SHORT} (link in bio)`,
     'Times can change, so check with the venue before you go.',
     'Playing or hosting? shows@815live.com',
     '',
@@ -111,5 +86,5 @@ export function nyeTexts(sections, venues, night) {
     'Times can change, so check with the venue before you go.',
   ];
 
-  return Object.fromEntries(Object.entries({ fb, instagram, groups }).map(([k, lines]) => [k, noEmDash(lines.join('\n')) + '\n']));
+  return Object.fromEntries(Object.entries({ fb, groups }).map(([k, lines]) => [k, noEmDash(lines.join('\n')) + '\n']));
 }

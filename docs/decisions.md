@@ -2825,3 +2825,20 @@ and 23, past; Dec 30, upcoming; weekdays checked).
   7 PM, but it's the graphic already filed on Dec 1, and the pub's later Dec 16
   flyer says 6 PM. The rule stays at 6 PM and `checked` isn't bumped.
 - **Waiting:** the flyer, for the 6 or 7 PM question (needs-review).
+
+## 2026-12-26: Instagram removed (user)
+
+815live no longer has an Instagram account, so nothing here makes Instagram
+posts or stores Instagram handles any more. Entries above that mention
+Instagram are history.
+
+- **Site:** the footer links to Facebook only.
+- **Posts:** `social:tonight` writes `-fb.txt` and `-notes.txt`; `social:nye`
+  writes `-fb.txt` and `-groups.txt`; a feature post has one text, `-fb.txt`. The
+  handles, the 20-mention and 2,200-character limits and "link in bio" are gone.
+  The Facebook text, the daily image, the picks and the Reel are unchanged.
+- **Venues:** `social` holds `fb`, `fb_verified` and `large`. `social:handles`
+  reports Facebook Pages only.
+- **Kept:** a venue's or band's own Instagram post can still be a listing's
+  source ("Instagram post" in `src/lib/data.ts`), and an artist's own Instagram
+  link is still accepted in `data/artists`.

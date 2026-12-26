@@ -1,7 +1,7 @@
 // Profile picture, Facebook cover and the site's link-preview card, in the
 // DESIGN.md look. Run by hand after a brand change: npm run social:brand
 //
-//   docs/redesign/social/profile.png   1080x1080. Facebook and Instagram crop it
+//   docs/redesign/social/profile.png   1080x1080. Facebook crops it
 //                                       to a circle, so the mark sits well inside it.
 //   docs/redesign/social/cover.png     1640x624 Facebook cover. Phones crop the
 //                                       sides, so text and key art stay in the

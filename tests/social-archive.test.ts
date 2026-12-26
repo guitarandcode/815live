@@ -75,14 +75,14 @@ test('social:archive moves NYE files to December from January 2, not before', ()
   assert.equal(readFileSync(join(dir, 'archive/2026-12/nye-2026-fb.txt'), 'utf8'), 'archive/2026-12/nye-2026-fb.txt');
 });
 
-const feature = (act: string) => ['.jpg', '-fb.txt', '-instagram.txt', '.json'].map((part) => `815live-feature-${act}${part}`);
+const feature = (act: string) => ['.jpg', '-fb.txt', '.json'].map((part) => `815live-feature-${act}${part}`);
 
 test("social:archive moves a feature's files together once its show date has passed", () => {
   const dir = setup([...feature('emilio'), ...feature('emilio-salinas')].map((n) => `features/${n}`));
   writeFileSync(join(dir, 'features/815live-feature-emilio.json'), '{"date":"2027-01-05"}');
   writeFileSync(join(dir, 'features/815live-feature-emilio-salinas.json'), '{"date":"2026-12-23"}');
   assert.equal(archiveSocial(dir, '2026-12-23').moved.length, 0, 'show day: stays');
-  assert.equal(archiveSocial(dir, '2026-12-24').moved.length, 4);
+  assert.equal(archiveSocial(dir, '2026-12-24').moved.length, 3);
   assert.deepEqual(readdirSync(join(dir, 'archive/2026-12')).sort(), feature('emilio-salinas').sort());
   assert.deepEqual(readdirSync(join(dir, 'features')).sort(), feature('emilio').sort());
 });
@@ -94,8 +94,8 @@ test('social:archive leaves a feature alone when its date is unknown or a file i
   writeFileSync(join(dir, 'features/815live-feature-c.json'), '{"date":"2026-12-23"}');
   const { moved, skipped, undated } = archiveSocial(dir, '2027-02-01');
   assert.deepEqual(moved, []);
-  assert.equal(skipped.length, 4);
+  assert.equal(skipped.length, 3);
   assert.deepEqual(undated, ['features/815live-feature-a', 'features/815live-feature-b']);
-  assert.equal(readdirSync(join(dir, 'features')).length, 11);
+  assert.equal(readdirSync(join(dir, 'features')).length, 8);
   assert.equal(readFileSync(join(dir, 'archive/2026-12/815live-feature-c.jpg'), 'utf8'), 'archive/2026-12/815live-feature-c.jpg');
 });

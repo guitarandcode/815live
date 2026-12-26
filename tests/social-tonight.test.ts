@@ -24,7 +24,7 @@ function site(shows: Show[]) {
     const names = s.acts ?? (s.act ? [s.act] : []);
     const slugs = names.map((n) => n.toLowerCase().replace(/\W+/g, '-'));
     names.forEach((n, j) => put(`artists/${slugs[j]}`, { name: n }));
-    put(`venues/venue-${i}`, { name: `Venue ${i}`, city: 'Rockford', state: 'IL', address: `${i} Main St`, social: { ig: `venue${i}`, ig_verified: true } });
+    put(`venues/venue-${i}`, { name: `Venue ${i}`, city: 'Rockford', state: 'IL', address: `${i} Main St` });
     put(`shows/show-${i}`, { date: s.date ?? D, startTime: s.startTime ?? '20:00', venue: `venue-${i}`, category: s.category ?? 'live-music', artists: slugs, ...(s.title && { title: s.title }), ...(s.status && { status: s.status }) });
   };
   shows.forEach((s, i) => set(i, s));
@@ -64,14 +64,11 @@ test('tonight: 20+ acts make one JPG, the whole night in the text; one Story', a
   assert.equal(fb.split('\n').filter((l) => l.startsWith('• ')).length, 25);
   assert.match(fb, /\nFull week: https:\/\/815live\.com\nGot a show\? shows@815live\.com\n/);
   assert.doesNotMatch(fb.replace('shows@815live.com', ''), /@|\u2014/);
-  const ig = s.read('-instagram.txt');
-  assert.equal(top(ig), 'Tonight in the 815 🎶');
-  assert.match(ig, /\n• Band \wx at @venue\d+, 8 PM\n/);
-  assert.match(ig, /\nFull week: link in bio\n/);
+  assert.match(fb, /\n• Band \wx at Venue \d+, 8 PM\n/);
   assert.ok(!existsSync(join(s.out, `tonight-${D}-fb-comment.txt`)));
   assert.equal(JSON.parse(readFileSync(join(s.out, 'reel-frames', `${D}.json`), 'utf8')).caption, 'Tonight in the 815 🎶');
-  // Dropped 2026-12-22 (user): no tag lists or group post.
-  for (const gone of ['-tags.txt', '-fb-tag-by-hand.txt', '-rockford-group.txt']) assert.ok(!existsSync(join(s.out, `tonight-${D}${gone}`)), gone);
+  // Dropped 2026-12-22 (user): no tag lists or group post. 2026-12-26: no Instagram.
+  for (const gone of ['-tags.txt', '-fb-tag-by-hand.txt', '-rockford-group.txt', '-instagram.txt']) assert.ok(!existsSync(join(s.out, `tonight-${D}${gone}`)), gone);
   assert.equal((r.text.match(/^ {2}\d\. /gm) ?? []).length, 8);
   assert.match(s.read('-notes.txt'), /social:swap/);
   s.done();
@@ -236,8 +233,6 @@ test('tonight: an event name with an act inside it reaches the posts', () => {
   const s = site([{ acts: ['Ginja Jesus', 'Goofy Tooth'], title: 'The Ginja Jesus Toy Drive', startTime: '18:00' }]);
   const r = s.run();
   assert.equal(r.status, 0, r.text);
-  const line = (venue: string) => `\n• The Ginja Jesus Toy Drive at ${venue}, 6 PM: Ginja Jesus + Goofy Tooth\n`;
-  assert.ok(s.read('-fb.txt').includes(line('Venue 0')));
-  assert.ok(s.read('-instagram.txt').includes(line('@venue0')));
+  assert.ok(s.read('-fb.txt').includes('\n• The Ginja Jesus Toy Drive at Venue 0, 6 PM: Ginja Jesus + Goofy Tooth\n'));
   s.done();
 });

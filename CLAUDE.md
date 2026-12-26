@@ -63,7 +63,7 @@ area. Astro static site; data is one JSON file per record in `data/`
 - Lineup images: one entry per act per venue per day; multiple slots merge
   onto one line as 'at 6:30 and 9'. (`scripts/social/lineup.mjs`, used by
   `tonight.mjs` for tonight and upcoming shows, on the images and
-  in the post texts. The site's night lists merge
+  in the post text. The site's night lists merge
   the same way, "also at 9" (`src/lib/night.ts`); `data/` keeps one listing per
   slot, each with its own page.)
 - The daily feed post is one image with 5 picks (`npm run social:swap` changes
@@ -71,8 +71,8 @@ area. Astro static site; data is one JSON file per record in `data/`
   edit or delete those files. The Reel shows the same 5 (there's
   no Story PNG since 2026-12-22; the user posts the Reel to Stories);
   the full lineup is in the post text.
-- **The daily post texts are the user's format** (`-fb.txt`, `-instagram.txt`;
-  `scripts/social/post-text.mjs`, decisions 2026-12-21). Never change their
+- **The daily post text is the user's format** (`-fb.txt`;
+  `scripts/social/post-text.mjs`, decisions 2026-12-21). Never change its
   wording or format unless the user asks for that specific change in the
   current session. Work on picks, images or listings doesn't count as
   permission. `tests/social-post-text.test.ts` holds the format; don't

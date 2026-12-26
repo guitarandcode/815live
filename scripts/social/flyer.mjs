@@ -22,7 +22,7 @@ export const shortDay = (d) => dayFmt.format(new Date(`${d}T12:00:00Z`)); // 'Th
 // between shows, the Rockford skyline with 815live.com at the bottom.
 // Every block is measured by satori before packing, so nothing is clipped.
 export const FORMATS = {
-  // Feed posts (Instagram and Facebook portrait).
+  // Feed posts (Facebook portrait).
   feed: { W: 1080, H: 1350, safeTop: 0, safeBottom: 0, suffix: '' },
   // Stories: the apps cover the top and bottom 250 px, so content stays out of them.
   story: { W: 1080, H: 1920, safeTop: 250, safeBottom: 250, suffix: '-story' },

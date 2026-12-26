@@ -1,10 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { planTags, rankVenues, noEmDash, handleStatus, igHandle, fbPage } from '../scripts/social/venue-tags.mjs';
+import { planTags, rankVenues, noEmDash, handleStatus, fbPage } from '../scripts/social/venue-tags.mjs';
 
-const v = (ig: string | null, extra: Record<string, unknown> = {}) => ({
-  name: ig ?? 'x',
-  social: { ...(ig ? { ig, fb: `https://facebook.com/${ig}` } : {}), ig_verified: true, fb_verified: true, ...extra },
+const v = (page: string, extra: Record<string, unknown> = {}) => ({
+  name: page,
+  social: { fb: `https://facebook.com/${page}`, fb_verified: true, ...extra },
 });
 
 test('venue tags: category order, then small before large, then caption order', () => {
@@ -23,7 +23,7 @@ test('venue tags: category order, then small before large, then caption order', 
   assert.deepEqual(order, ['bar', 'casino', 'club', 'pub', 'next']);
 });
 
-test('venue tags: cap of 20, each venue once, overflow first in image tags', () => {
+test('venue tags: each venue once, top 5 Facebook Pages', () => {
   const venues: Record<string, ReturnType<typeof v>> = {};
   const apps = [];
   for (let i = 0; i < 25; i++) {
@@ -31,46 +31,27 @@ test('venue tags: cap of 20, each venue once, overflow first in image tags', () 
     apps.push({ venue: `v${i}`, category: 'live-music' }, { venue: `v${i}`, category: 'live-music' });
   }
   const plan = planTags(apps, venues);
-  assert.equal(plan.igTagged.size, 20);
-  assert.equal(plan.imageTags.length, 25);
-  assert.deepEqual(plan.imageTags.slice(0, 5), ['v20', 'v21', 'v22', 'v23', 'v24']);
-  assert.equal(plan.fbTop.length, 5);
+  assert.equal(plan.ranked.length, 25);
+  assert.deepEqual(plan.fbTop, ['v0', 'v1', 'v2', 'v3', 'v4']);
+  assert.deepEqual(plan.needsWork, []);
 });
 
-test('venue tags: unverified handles are never used', () => {
+test('venue tags: a Page is used only when verified; the rest are reported', () => {
   const venues = {
-    a: { name: 'A', social: { ig: 'a', ig_verified: false, fb: 'https://facebook.com/a', fb_verified: false } },
+    ok: { name: 'OK', social: { fb: 'https://facebook.com/ok', fb_verified: true } },
+    a: { name: 'A', social: { fb: 'https://facebook.com/a', fb_verified: false } },
     b: { name: 'B' },
+    c: { name: 'C', social: { fb_verified: false } },
   };
-  const plan = planTags([{ venue: 'a', category: 'live-music' }, { venue: 'b', category: 'dj' }], venues);
-  assert.equal(plan.igTagged.size, 0);
-  assert.deepEqual(plan.fbTop, []);
-  assert.deepEqual(plan.needsWork, ['a', 'b']);
-  assert.equal(handleStatus('a', venues.a), 'A (a): Instagram unverified (@a), Facebook unverified (https://facebook.com/a)');
+  const plan = planTags(['a', 'ok', 'b', 'c'].map((venue) => ({ venue, category: 'live-music' })), venues);
+  assert.deepEqual(plan.fbTop, ['ok']);
+  assert.deepEqual(plan.needsWork, ['a', 'b', 'c']);
+  assert.equal(fbPage(venues.ok), 'https://facebook.com/ok');
+  assert.equal(fbPage(venues.a), null);
+  assert.equal(handleStatus('ok', venues.ok), null);
+  assert.equal(handleStatus('a', venues.a), 'A (a): Facebook unverified (https://facebook.com/a)');
   assert.match(handleStatus('b', venues.b)!, /no social entry/);
-});
-
-test('venue tags: each platform uses its own flag', () => {
-  const venues = {
-    fbOnly: { name: 'FB only', social: { ig: 'fbonly', ig_verified: false, fb: 'https://facebook.com/fbonly', fb_verified: true } },
-    igOnly: { name: 'IG only', social: { ig: 'igonly', ig_verified: true, fb: 'https://facebook.com/igonly', fb_verified: false } },
-    noIg: { name: 'No IG', social: { ig_verified: false, fb: 'https://facebook.com/noig', fb_verified: true } },
-  };
-  assert.equal(igHandle(venues.fbOnly), null);
-  assert.equal(fbPage(venues.fbOnly), 'https://facebook.com/fbonly');
-  assert.equal(igHandle(venues.igOnly), 'igonly');
-  assert.equal(fbPage(venues.igOnly), null);
-
-  const plan = planTags(
-    ['fbOnly', 'igOnly', 'noIg'].map((venue) => ({ venue, category: 'live-music' })),
-    venues,
-  );
-  assert.deepEqual([...plan.igTagged], ['igOnly']);
-  assert.deepEqual(plan.imageTags, ['igOnly']);
-  assert.deepEqual(plan.fbTop, ['fbOnly', 'noIg']);
-  assert.equal(handleStatus('fbOnly', venues.fbOnly), 'FB only (fbOnly): Instagram unverified (@fbonly)');
-  assert.equal(handleStatus('igOnly', venues.igOnly), 'IG only (igOnly): Facebook unverified (https://facebook.com/igonly)');
-  assert.equal(handleStatus('noIg', venues.noIg), 'No IG (noIg): no Instagram');
+  assert.equal(handleStatus('c', venues.c), 'C (c): no Facebook');
 });
 
 test('captions never contain an em-dash', () => {

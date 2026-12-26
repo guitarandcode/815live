@@ -1,4 +1,4 @@
-// The Facebook and Instagram posts for the daily image. THE FORMAT IS THE USER'S
+// The Facebook post for the daily image. THE FORMAT IS THE USER'S
 // (2026-12-21): the text they post by hand. Don't change its wording or layout
 // unless the user asks for that specific change in the current session (CLAUDE.md).
 //
@@ -11,18 +11,16 @@
 //   COMING UP
 //   • Wed, Dec 23: A Holiday Evening with Miles & Kelly (Miles Nielsen + Kelly Steward) at The Music Box, 7:30 PM
 //
-//   Full week: https://815live.com          (Instagram: "Full week: link in bio")
+//   Full week: https://815live.com
 //   Got a show? shows@815live.com
 //
-//   #Rockford #RockfordIL #LiveMusic #815   (Instagram: town tags after #RockfordIL)
+//   #Rockford #RockfordIL #LiveMusic #815
 //
 // TONIGHT is every listing that night (the picks and the rest), in start-time
 // order, start times only. COMING UP is the poster's upcoming shows. "at", never
-// "@", except real Instagram handles (and venue names that hold one).
+// "@" (except in venue names that hold one).
 import { groupTime } from './group-post.mjs';
-import { IG_CAP } from './venue-tags.mjs';
 
-const IG_MAX = 2200; // characters Instagram allows in a caption
 // An 8 AM coffee-shop set isn't going out tonight; a 12:30 AM set is (nights run to 4 AM).
 export const isMorning = (e) => e.startTime >= '04:00' && e.startTime < '12:00';
 
@@ -49,48 +47,34 @@ const byNight = (a, b) => nightOrder(a).localeCompare(nightOrder(b)); // stable:
 
 /**
  * header: the first line (tonight.mjs's caption, as on the Reel). picks: rows in
- * image order, each with `upcoming` ("Wed, Dec 23") when it's not tonight, and
- * `ig` (a verified handle). others: the rest of that night's rows. Rows carry
- * act, names, eventTitle (set only when it adds to the act names), venueName,
- * town, city, date, startTime, times. Returns { fb, instagram } as lines.
+ * image order, each with `upcoming` ("Wed, Dec 23") when it's not tonight.
+ * others: the rest of that night's rows. Rows carry act, names, eventTitle (set
+ * only when it adds to the act names), venueName, town, date, startTime, times.
+ * Returns { fb } as lines.
  */
 export function postText({ header, picks, others }) {
   const also = others.filter((e) => !isMorning(e));
   const later = picks.filter((e) => e.upcoming).sort(byNight);
 
-  const post = (venue, fullWeek, alsoShown = also.length) => {
-    const at = (e) => `at ${venue(e)}${e.town ? ` (${e.town})` : ''}, ${startTimes(e)}`;
-    const named = (e) => e.eventTitle && e.artists.length;
-    const tonightLine = (e) =>
-      named(e) ? `• ${e.eventTitle} ${at(e)}${titleHasActs(e) ? '' : `: ${e.act}`}` : `• ${e.act} ${at(e)}`;
-    const laterLine = (e) =>
-      `• ${e.upcoming}: ${named(e) ? (titleHasActs(e) ? e.eventTitle : `${e.eventTitle} (${e.act})`) : e.act} ${at(e)}`;
-    const tonight = [...picks.filter((e) => !e.upcoming), ...also.slice(0, alsoShown)].sort(byNight);
-    const left = also.length - alsoShown;
-    const block = (head, lines) => (lines.length ? [head, ...lines, ''] : []);
-    return [
+  const at = (e) => `at ${placeName(e.venueName)}${e.town ? ` (${e.town})` : ''}, ${startTimes(e)}`;
+  const named = (e) => e.eventTitle && e.artists.length;
+  const tonightLine = (e) =>
+    named(e) ? `• ${e.eventTitle} ${at(e)}${titleHasActs(e) ? '' : `: ${e.act}`}` : `• ${e.act} ${at(e)}`;
+  const laterLine = (e) =>
+    `• ${e.upcoming}: ${named(e) ? (titleHasActs(e) ? e.eventTitle : `${e.eventTitle} (${e.act})`) : e.act} ${at(e)}`;
+  const tonight = [...picks.filter((e) => !e.upcoming), ...also].sort(byNight);
+  const block = (head, lines) => (lines.length ? [head, ...lines, ''] : []);
+  return {
+    fb: [
       header,
       '',
-      ...block('TONIGHT', [...tonight.map(tonightLine), ...(left ? [`+ ${left} more on our site`] : [])]),
+      ...block('TONIGHT', tonight.map(tonightLine)),
       ...block('COMING UP', later.map(laterLine)),
-      `Full week: ${fullWeek}`,
+      'Full week: https://815live.com',
       'Got a show? shows@815live.com',
       '',
-    ];
-  };
-
-  // Instagram: handles for verified venues, the picks' first, at most IG_CAP.
-  const tagged = new Set([...picks, ...also].filter((e) => e.ig).slice(0, IG_CAP));
-  const towns = [...new Set(picks.map((e) => e.city).filter((c) => c && c !== 'Rockford'))].map((c) => `#${c.replace(/\W/g, '')}`);
-  const instagram = (shown) => [
-    ...post((e) => (tagged.has(e) ? `@${e.ig}` : placeName(e.venueName)), 'link in bio', shown),
-    ['#Rockford', '#RockfordIL', ...towns, '#LiveMusic', '#815'].join(' '),
-  ];
-  let shown = also.length;
-  while (shown && instagram(shown).join('\n').length > IG_MAX) shown--;
-  return {
-    fb: [...post((e) => placeName(e.venueName), 'https://815live.com'), '#Rockford #RockfordIL #LiveMusic #815'],
-    instagram: instagram(shown),
+      '#Rockford #RockfordIL #LiveMusic #815',
+    ],
   };
 }
 

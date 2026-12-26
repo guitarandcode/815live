@@ -52,13 +52,13 @@ Any record can set `"placeholder": true` for test data: it renders with a
   "genres": ["indie rock"],
   "hometown": "Rockford, IL",
   "website": "https://example.com",
-  "socials": { "facebook": "https://facebook.com/…", "instagram": "https://instagram.com/…" },
+  "socials": { "facebook": "https://facebook.com/…", "bandcamp": "https://….bandcamp.com" },
   "bio": "Short bio."
 }
 ```
 
-Only `name` is required; `genres`, `hometown`, `website`, `bio` and every `socials` key are optional. Allowed socials keys:
-`facebook`, `instagram`, `bandcamp`, `spotify`, `youtube`, `tiktok`.
+Only `name` is required; `genres`, `hometown`, `website`, `bio` and every `socials` key are optional. Socials keys include
+`facebook`, `bandcamp`, `spotify`, `youtube`, `tiktok`.
 
 ### Add a show: `data/shows/<YYYY-MM-DD>-<venue-slug>.json`
 
@@ -256,7 +256,7 @@ npm run social:feature -- --show SHOW_ID     # one-act feature image (social/fea
 npm run social:reel                         # today's 5 shows as a 9:16 Reel + short caption (needs ffmpeg)
 npm run social:brand                        # profile picture + FB cover (docs/redesign/social/), public/og.png, intro post (social/brand/)
 npm run social:archive                      # move past posts to social/archive/YYYY-MM/ (the 9 AM job runs it)
-npm run social:handles                      # venues with missing or unverified social handles
+npm run social:handles                      # venues with a missing or unverified Facebook Page
 ```
 
 Each run makes the feed post, `tonight-YYYY-MM-DD.jpg`: always exactly one
@@ -271,7 +271,7 @@ npm run social:swap 2 groove hotel            # any listed show, by act or venue
 npm run social:swap 2 6 -- --date 2026-12-24  # another date
 ```
 
-That rewrites the image and texts. Picks are saved in
+That rewrites the image and text. Picks are saved in
 `social/picks/YYYY-MM-DD.json` and every later run keeps them; a pick is only
 replaced when its show is cancelled, postponed, moved or no longer listed, and
 the run says so ("PICK REPLACED", also in the notes file). How shows are
@@ -281,25 +281,22 @@ prints "NOT ON THE IMAGE" with the command to add it.
 
 The Reel uses a 1080x1920 version of the same poster, text kept clear of the
 apps' buttons (no separate Story PNG since 2026-12-22). The whole
-lineup is in the post texts and on the site. Names wrap or shrink, never cut off,
+lineup is in the post text and on the site. Names wrap or shrink, never cut off,
 and every block is measured before it's placed. Fonts are the woff files in
 `scripts/social/fonts/`, so every run renders the same. `social/reel-frames/`
 holds what the Reel reads. Next to the images, all ready to paste:
 
-- `tonight-YYYY-MM-DD-instagram.txt`: the Instagram caption. Venues whose Instagram
-  is verified (`social.ig_verified` in `data/venues`) appear as @handle, and
-  it says "Full week: link in bio". Same format as the Facebook post
-  (`scripts/social/post-text.mjs`, the user's own format; never changed unless
-  the user asks): the headline, TONIGHT with every listing that night in
+- `tonight-YYYY-MM-DD-fb.txt`: the Facebook caption, with plain venue names
+  and "Full week: https://815live.com". Its format
+  (`scripts/social/post-text.mjs`) is the user's own; never changed unless
+  the user asks: the headline, TONIGHT with every listing that night in
   start-time order, COMING UP with the poster's upcoming shows, then the
   closing lines and hashtags.
-- `tonight-YYYY-MM-DD-fb.txt`: the Facebook caption, with plain venue names
-  (no Instagram handles) and "Full week: https://815live.com".
 - `tonight-YYYY-MM-DD-notes.txt`: notes for you, not for posting: the
   picks and alternates, any replaced pick, and artist Facebook Pages worth
   tagging (also printed to the terminal).
 
-The two caption files hold only the post text, ready to copy and paste;
+The caption file holds only the post text, ready to copy and paste;
 anything meant for you goes in the notes file or the terminal. Tag priority
 is in `scripts/social/venue-tags.mjs`. (Until 2026-12-22 the run also wrote
 `-tags.txt`, `-fb-tag-by-hand.txt` and `-rockford-group.txt`; the user
