@@ -68,11 +68,6 @@ export function onNight<T extends Dated>(shows: T[], night: string): T[] {
   return shows.filter((s) => nightOf(s) === night).sort(byStart);
 }
 
-/** Listed shows known to be free: cover null or 0 (an omitted cover is unknown, not free). */
-export function freeShows<T extends Dated & { recurring?: string; cover?: number | null }>(shows: T[], now: Date): T[] {
-  return listing(shows, now).filter((s) => s.cover === null || s.cover === 0);
-}
-
 export function groupByNight<T extends Dated>(shows: T[]): { date: string; shows: T[] }[] {
   const nights = new Map<string, T[]>();
   for (const s of [...shows].sort(byStart)) {

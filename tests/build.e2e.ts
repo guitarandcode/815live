@@ -176,7 +176,7 @@ test('home: tonight only, then the Tomorrow banner, the next days, and the links
   assert.equal(Number(count[1]), readFileSync('dist/tomorrow.html', 'utf8').match(/data-row=/g)!.length);
   assert.deepEqual([...html.slice(html.indexOf('class="next-days"')).matchAll(/data-day-link="([\d-]+)"/g)].map((m) => m[1]), ['26', '27', '28', '29', '30'].map((d) => `2026-10-${d}`));
   assert.ok(html.indexOf('class="group"') < html.indexOf('tomorrow-banner') && html.indexOf('tomorrow-banner') < html.indexOf('next-days'));
-  for (const p of ['this-weekend', 'calendar', 'weekly', 'free']) assert.match(html, new RegExp(`href="/${p}"`));
+  for (const p of ['this-weekend', 'calendar', 'weekly']) assert.match(html, new RegExp(`href="/${p}"`));
   assert.match(homeHtml, /<meta property="og:image" content="https:\/\/815live.com\/og.png">/);
   assert.ok(existsSync('dist/og.png'));
   // The date picker moved to the calendar and date pages; it still works without JS.
@@ -194,8 +194,8 @@ test('quiet night: the usual note, then the next nights with music, each under i
   assert.match(unescape(n.html), />Quiet night for live music\. Here's what's coming up\.</);
   assert.deepEqual([...n.html.matchAll(/data-quiet-day="([\d-]+)"/g)].map((m) => m[1]), ['2027-06-02', '2027-06-09']);
   assert.match(n.html, /Wednesday, Jun 2[\s\S]*Fixture Open Mic/);
-  assert.deepEqual(groupCounts(n.html), {}); // nothing on tonight: no bars, only the Free button
-  assert.match(n.html, /<nav class="jump"[^>]*>\s*<a class="to-free" href="\/free">Free<\/a>\s*<\/nav>/);
+  assert.deepEqual(groupCounts(n.html), {}); // nothing on tonight: no bars and no empty button row
+  assert.doesNotMatch(n.html, /<nav class="jump"/);
   assert.match(n.html, /Tomorrow: 1 event</);
 });
 
@@ -336,24 +336,26 @@ test('listings show their source, last-checked date and a report link', () => {
   assert.match(rowLines(readFileSync('dist/tomorrow.html', 'utf8'), '2026-10-28-fixture-hall')[0], /^Fixture Band, more TBA · Wednesday Fixture Show · Fixture Hall/);
 });
 
-test('tonight, tomorrow and free landing pages', () => {
+test('tonight and tomorrow landing pages', () => {
   buildAt('2026-10-27T23:00:00Z'); // Tuesday 6 PM Chicago
   const days = (file: string) => [...readFileSync(`dist/${file}`, 'utf8').matchAll(/data-show-date="([\d-]+)"/g)].map((m) => m[1]);
   assert.ok(days('tonight.html').every((d) => d === '2026-10-27' || d === '2026-10-28'));
   assert.ok(days('tonight.html').includes('2026-10-27'));
   assert.ok(days('tomorrow.html').every((d) => d === '2026-10-28' || d === '2026-10-29'));
   assert.match(readFileSync('dist/tonight.html', 'utf8'), /<title>Live Music in Rockford Tonight \| 815live<\/title>/);
-  const free = readFileSync('dist/free.html', 'utf8');
-  assert.match(free, /<title>Free Live Music in Rockford \| 815live<\/title>/);
-  for (const [, id] of free.matchAll(/href="\/shows\/([^"]+)"/g)) {
-    const file = `data/shows/${id}.json`;
-    if (existsSync(file)) {
-      const cover = JSON.parse(readFileSync(file, 'utf8')).cover;
-      assert.ok(cover === null || cover === 0, `${id} is on /free with cover ${cover}`);
-    }
-  }
   const sitemap = readFileSync('dist/sitemap.xml', 'utf8');
-  for (const p of ['tonight', 'tomorrow', 'free']) assert.match(sitemap, new RegExp(`<loc>https://815live.com/${p}</loc>`));
+  for (const p of ['tonight', 'tomorrow']) assert.match(sitemap, new RegExp(`<loc>https://815live.com/${p}</loc>`));
+});
+
+test('no Free page (removed 2026-12-26): /free redirects home, nothing links to it, badges stay', () => {
+  buildAt('2026-10-27T23:00:00Z');
+  assert.ok(!existsSync('dist/free.html'));
+  assert.match(readFileSync('dist/_redirects', 'utf8'), /^\/free \/ 301$/m);
+  const pages = readdirSync('dist', { recursive: true, encoding: 'utf8' }).filter((f) => /\.(html|xml)$/.test(f));
+  assert.ok(pages.length > 100);
+  for (const f of pages) assert.doesNotMatch(readFileSync(`dist/${f}`, 'utf8'), /(href="|815live\.com)\/free["<\/]/, f);
+  assert.match(readFileSync('dist/weekly.html', 'utf8'), /class="free">Free</);
+  assert.ok(pages.some((f) => f.startsWith('shows/') && readFileSync(`dist/${f}`, 'utf8').includes('"isAccessibleForFree":true')));
 });
 
 test('Chicago dates on a UTC build: 02:00 UTC is still the previous evening', () => {
@@ -389,7 +391,7 @@ test('preview builds keep production canonicals and sitemap URLs', () => {
 });
 
 
-test('internal links: home, header, day strip and filters reach /tonight, /tomorrow and /free', () => {
+test('internal links: home, header, day strip and filters reach /tonight and /tomorrow', () => {
   buildAt('2026-10-27T23:00:00Z'); // Tuesday 6 PM
   const read = (f: string) => readFileSync(`dist/${f}`, 'utf8');
   const home = read('index.html');
@@ -400,9 +402,6 @@ test('internal links: home, header, day strip and filters reach /tonight, /tomor
   assert.match(strip, /href="\/date\/2026-10-29" data-day-link="2026-10-29" class="day-chip/);
   assert.match(shownNight(home).html, /href="\/tomorrow" data-day-link="2026-10-28"/);
   assert.match(shownNight(home).html, /href="\/date\/2026-10-29" data-day-link="2026-10-29"/);
-  assert.match(home, /<nav class="jump"[\s\S]*?href="\/free">Free<\/a>/);
-  assert.match(read('karaoke.html'), /<nav class="filters"[\s\S]*?<a href="\/free">Free<\/a>/);
-  assert.match(read('free.html'), /<a href="\/free" aria-current="page">Free<\/a>/);
   // Home and /tonight, and the date pages and the landing pages, don't share a title or h1.
   const head = (f: string) => [read(f).match(/<title>([^<]*)/)![1], read(f).match(/<h1[^>]*>([\s\S]*?)<\/h1>/)![1]];
   const pages = ['index.html', 'tonight.html', 'date/2026-10-27.html', 'tomorrow.html', 'date/2026-10-28.html'];
@@ -469,8 +468,8 @@ test('other events: after the music, each in its own group; category pages linke
     const trivia = html.indexOf('data-group="trivia"');
     assert.ok(html.indexOf('Fixture Open Mic') < trivia && html.indexOf('Wednesday Fixture Show') < trivia && html.indexOf('Fixture Trivia') > trivia);
   }
-  const filters = read('free.html').match(/<nav class="filters"[^>]*>([\s\S]*?)<\/nav>/)![1];
-  assert.deepEqual([...filters.matchAll(/href="([^"]+)"/g)].map((m) => m[1]), ['/', '/live-music', '/open-mic', '/free', '/weekly', '/other-events']);
+  const filters = read('live-music.html').match(/<nav class="filters"[^>]*>([\s\S]*?)<\/nav>/)![1];
+  assert.deepEqual([...filters.matchAll(/href="([^"]+)"/g)].map((m) => m[1]), ['/', '/live-music', '/open-mic', '/weekly', '/other-events']);
   const footer = home.slice(home.indexOf('<footer'));
   for (const p of ['live-music', 'open-mic', 'trivia', 'bingo', 'karaoke', 'other-events', 'weekly']) assert.match(footer, new RegExp(`href="/${p}"`));
   assert.doesNotMatch(footer, /href="\/comedy"/);
@@ -541,8 +540,6 @@ test("a quiet night's other events come first as tonight's, then the note and th
   const tonight = main(read('tonight.html'));
   assert.match(tonight, /Quiet night for live music\. Try tomorrow or this weekend\./);
   assert.match(tonight, /Fixture Bingo/);
-  const free = main(read('free.html'));
-  assert.ok(free.indexOf('Fixture Bingo') > free.indexOf('Also free') && free.indexOf('Fixture Open Mic') < free.indexOf('Also free'));
 });
 
 test("New Year's Eve guide: listed and linked until 4 AM on Jan 1, then kept with a note", () => {

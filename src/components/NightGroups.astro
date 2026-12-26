@@ -21,14 +21,13 @@ const Bar = `h${level}` as 'h2';
 ---
 
 {
-  jump && (
+  jump && groups.length > 0 && (
     <nav class="jump" aria-label="Jump to a type">
       {groups.map((g) => (
         <a href={`#${g.id}-${date}`} data-jump={g.id}>
           {g.label}{' '}<span class="n">{g.count}</span>
         </a>
       ))}
-      {!guide && <a class="to-free" href="/free">Free</a>}
     </nav>
   )
 }

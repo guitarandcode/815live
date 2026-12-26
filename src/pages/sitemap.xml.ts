@@ -15,7 +15,6 @@ export const GET: APIRoute = async ({ site }) => {
     '/tonight',
     '/tomorrow',
     '/this-weekend',
-    '/free',
     '/calendar',
     // Like past shows: the page stays up, but leaves the sitemap with its home page link.
     ...(!nyePassed(NOW) && onNye(all).length ? [NYE_PATH] : []),

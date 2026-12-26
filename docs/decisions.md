@@ -2842,3 +2842,16 @@ Instagram are history.
 - **Kept:** a venue's or band's own Instagram post can still be a listing's
   source ("Instagram post" in `src/lib/data.ts`), and an artist's own Instagram
   link is still accepted in `data/artists`.
+
+## 2026-12-26: Free page removed (user)
+
+Most listings have an unknown cover, so a Free page wrongly suggested that
+everything else costs money.
+
+- **Gone:** `/free`, its sitemap entry, and every link and button to it (filter
+  row, type buttons, /tonight, /tomorrow, footer). A night with nothing on has
+  no type buttons, so its button row isn't printed. The "Also happening" block
+  went too: only /free still used it.
+- **Redirect:** `/free` goes to the home page with a 301 (`public/_redirects`).
+- **Kept:** the Free badge on listings and weekly nights, `cover` (`null` is
+  free, left out is unknown) and `isAccessibleForFree` in the JSON-LD.

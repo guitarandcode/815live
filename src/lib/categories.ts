@@ -1,7 +1,7 @@
 // Music is the site; other events are a side door. A listing's category alone
 // decides which side it's on, so the two can never disagree.
 export const MUSIC_CATEGORIES = ['live-music', 'dj', 'open-mic'] as const;
-/** Listed under "Also happening", after the music. 'other' is the catch-all (e.g. a poetry open mic). */
+/** Listed after the music. 'other' is the catch-all (e.g. a poetry open mic). */
 export const OTHER_CATEGORIES = ['trivia', 'bingo', 'karaoke', 'comedy', 'other'] as const;
 export const CATEGORIES = [...MUSIC_CATEGORIES, ...OTHER_CATEGORIES] as const;
 export type Category = (typeof CATEGORIES)[number];

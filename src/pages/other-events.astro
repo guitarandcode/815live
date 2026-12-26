@@ -8,8 +8,8 @@ import { pageListing } from '../lib/data.ts';
 import { itemList } from '../lib/jsonld.ts';
 
 // The side door: everything that isn't music (trivia, bingo, karaoke, comedy
-// and the rest). Linked from the filter row's "Other events" chip and from
-// every "Also happening" block; it links on to each category's own page.
+// and the rest). Linked from the filter row's "Other events" chip and
+// the footer; it links on to each category's own page.
 const listed = await pageListing();
 const shows = listed.shows.filter((s) => !isMusic(s.category));
 const weekly = listed.weekly.filter((r) => !isMusic(r.category));

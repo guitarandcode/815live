@@ -229,6 +229,7 @@ npx wrangler pages deploy dist
 Then add `815live.com` under the project's Custom domains.
 
 `public/_headers` sets content types and caching for the feeds and hashed assets.
+`public/_redirects` sends removed pages (`/free`) to the home page.
 
 ## Moving to a database later
 

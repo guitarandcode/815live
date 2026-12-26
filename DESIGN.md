@@ -59,7 +59,7 @@ Atkinson → `system-ui, sans-serif`.
 | Day tape | Anton | 1.4rem / 1.15 | black on yellow, rotated −1.2°, 2px offset shadow |
 | Multi-day page day heading | Anton | 2rem / 1 | full-width yellow strip, 6px rule above, "N events" at 1.1rem |
 | Group bar (Music, Karaoke…) | Anton | 1.6rem / 1.15 | paper on a full-width ink bar, count at the right |
-| Type button | Atkinson 700 | 1rem, 2.75rem tall | 2.5px ink border, count in pink; Free uses the Free badge's colours |
+| Type button | Atkinson 700 | 1rem, 2.75rem tall | 2.5px ink border, count in pink |
 | Start time | Anton | 1.35rem / 1.2 | on its own line, once, above its shows (a 4.6rem column on category, venue and artist pages) |
 | DJ / Open mic tag, cancelled / postponed | Atkinson 700 | 0.75rem, uppercase | white on pink |
 | Tomorrow banner | Anton | 1.7rem / 1.15 | white on pink, full width |
@@ -78,7 +78,7 @@ print a night the same way (`src/lib/night.ts`, `NightGroups.astro`):
 
 - **Groups** in this order: Music (live music, DJ, open mic), Karaoke, Bingo,
   Trivia, Comedy, Other. Each opens on an ink bar with its count; types with
-  nothing on are left out. One-night pages put type buttons above, plus Free.
+  nothing on are left out. One-night pages put type buttons above.
 - **Start times** once each, shows under them. 2px ink rule between times, 1px
   `--hairline` between rows at the same time.
 - **Rows are one line:** "**Act** · Venue, Town · $10 · also at 9". The town is
