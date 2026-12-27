@@ -2,6 +2,7 @@
 // Usage: node scripts/ingest/run.ts [--full] [--dry-run] [adapter-id ...]
 //   (adapters marked onlyWhenNamed, e.g. fozzys, run only when listed)
 //   --full     refetch every source page, ignoring saved lastmod state
+//   (adapters marked oncePerDay, e.g. rpl-nordlof, are skipped if already read today)
 //   --dry-run  fetch and parse, print what would change, write nothing
 // One failing adapter doesn't stop the others; the exit code is 1 if any failed.
 // A source that answers 403 or sends a bot-check page only warns until it has gone a week without a clean read.
@@ -35,6 +36,10 @@ const newest = readJson<Record<string, string>>(newestPath, {});
 
 for (const adapter of ADAPTERS) {
   if (only.length ? !only.includes(adapter.id) : 'onlyWhenNamed' in adapter && adapter.onlyWhenNamed) continue;
+  if ('oncePerDay' in adapter && adapter.oncePerDay && checked[adapter.id] === today) {
+    console.log(`[${adapter.id}] already read today; not requested again`);
+    continue;
+  }
   const statePath = join(DATA, 'ingest', `${adapter.id}.json`);
   try {
     // Each adapter defines the shape of its own saved state.

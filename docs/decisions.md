@@ -2886,3 +2886,17 @@ everything else costs money.
   start-time order.
 - **Jams:** a title with "jam" still keeps a show out of Coming Up, except his
   shows, and shows at The Music Box and Mary's Place with a named act.
+
+## 2026-12-27: Nordlof Center moves to the library's RSS feed (user)
+
+- **The library asked for it:** `rpl-nordlof` now reads the RSS link they gave us
+  and nothing requests their calendar feed. Same User-Agent, at most one read a
+  day (`run.ts` skips it if it was already read that day).
+- **Reach:** the link says `"days":1`, but on Dec 27 it listed 50 events, Jan 6 to
+  Dec 28, 2027. 50 may be the feed's limit.
+- **Concerts only, linked to their event pages.** The four coming up (Jan 30,
+  Feb 6, Mar 13, Apr 24) were already entered from Crossroads. Those entries stay
+  (6 PM show, 5 PM doors; the library gives 5 PM), with the library's event page
+  as the source link and Crossroads' page in `source.also`.
+- The library spells the Feb 6 act "Steven Hull Band"; Crossroads' flyer has
+  Stephen Hull Band, which stands.

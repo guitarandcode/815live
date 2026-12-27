@@ -9,11 +9,17 @@
   ],
   "cover": null,
   "notes": "Dave Specter with Brother John Kattke. In the J.R. Sullivan Theater. Doors 5 PM. Presented by Crossroads Blues Society.",
-  "checked": "2026-10-25",
+  "checked": "2026-12-27",
   "source": {
     "type": "manual",
-    "url": "https://crossroadsbluessociety.com/music-off-the-rock",
-    "kind": "presenter",
+    "url": "https://rockford.libnet.info/event/17558877",
+    "kind": "venue",
+    "also": [
+      {
+        "url": "https://crossroadsbluessociety.com/music-off-the-rock",
+        "kind": "presenter"
+      }
+    ],
     "file": "venues/rpl-nordlof-center/2026-10_music-off-the-rock-2026-2027.jpg"
   }
 }

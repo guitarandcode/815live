@@ -200,7 +200,7 @@ test('mendelssohn: bills, event page date, price line and tickets', () => {
 });
 
 test('rpl: music picked by keywords, acts from the title', () => {
-  const ev = (summary: string, description = '') => ({ uid: '1', summary, description, start: { date: '2026-11-20', time: '17:00' } });
+  const ev = (summary: string, description = '') => ({ uid: '1', url: 'https://rockford.libnet.info/event/1', summary, description, start: { date: '2026-11-20', time: '17:00' } });
   assert.equal(rpl.isMusic(ev('The Nick Moss Trio', 'Music Off the Rock')), true);
   assert.equal(rpl.isMusic(ev("Reverend Raven and the Chain Smokin' Altar Boys", 'Great blues music, free admission.')), true);
   assert.equal(rpl.isMusic(ev('250th Anniversary Film Series - American Movies', 'Music on screen')), false);
@@ -208,11 +208,47 @@ test('rpl: music picked by keywords, acts from the title', () => {
   assert.equal(rpl.isMusic(ev("A Songwriter's Workshop")), false);
   assert.deepEqual(rpl.actsOf('Anthony Geraci: Where Were You'), ['Anthony Geraci']);
   assert.deepEqual(rpl.actsOf('Dave Specter with Brother John Kattke'), ['Dave Specter', 'Brother John Kattke']);
-  const show = rpl.toShow({ ...ev('The Nick Moss Trio', 'Crossroads Blues Society: free'), location: 'Nordlof Center - J.R. Sullivan Theater' });
+  const show = rpl.toShow(ev('The Nick Moss Trio', 'Crossroads Blues Society: free'));
   assert.equal(show.title, 'Music Off The Rock');
   assert.equal(show.cover, null);
-  assert.equal(show.notes, 'In the J.R. Sullivan Theater.');
-  assert.equal(show.sourceUrl, 'https://services.rockfordpubliclibrary.org/event/1');
+  assert.equal(show.sourceUrl, 'https://rockford.libnet.info/event/1');
+});
+
+test('rpl: reads the library RSS feed, with local times from the description', async () => {
+  const item = (id: number, title: string, description: string) => `<item><title><![CDATA[${title}]]></title>
+    <link>https://rockford.libnet.info/event/${id}</link><description><![CDATA[${description}]]></description>
+    <pubDate>Sat, 30 Jan 2027 17:00:00 +0000</pubDate></item>`;
+  const xml = `<rss><channel><title>RSS Feed</title><link>https://rockford.libnet.info/</link>${[
+    item(1, 'New Blues Band', 'Saturday, January 30 2027 5:00pm - 10:00pm \n Free concert'),
+    item(2, "A Songwriter's Workshop", 'Tuesday, February 09 2027 6:00pm - 8:00pm \n Collaborate.'),
+    item(3, 'CANCELLED: Jazz Trio', 'Friday, February 12 2027 12:00pm - 1:00pm \n Free concert'),
+    item(4, 'Undated Quartet', 'Soon'),
+  ].join('')}</channel></rss>`;
+  const [concert, , noon] = rpl.parseFeed(xml);
+  assert.deepEqual(concert, {
+    uid: '1', url: 'https://rockford.libnet.info/event/1', summary: 'New Blues Band', description: 'Free concert',
+    start: { date: '2027-01-30', time: '17:00' }, endTime: '22:00',
+  });
+  assert.equal(noon.start?.time, '12:00');
+
+  const real = globalThis.fetch;
+  const requested: [string, string][] = [];
+  globalThis.fetch = (async (url: string, init: RequestInit) => {
+    requested.push([url, new Headers(init.headers).get('user-agent')!]);
+    return url.endsWith('/robots.txt') ? new Response('', { status: 404 }) : new Response(xml);
+  }) as typeof fetch;
+  try {
+    const r = await rpl.run({}, '2026-12-27');
+    assert.deepEqual([r.refetched.get('2'), r.refetched.get('3'), r.refetched.has('4')], [[], [], false]);
+    assert.ok(r.alive.has('4') && r.log.some((l) => l.startsWith('WARN') && l.includes('Undated Quartet')));
+    assert.equal(r.newest, '2027-02-12');
+  } finally {
+    globalThis.fetch = real;
+  }
+  // One feed request, to the library's RSS link, as 815liveBot.
+  assert.deepEqual(requested.map(([u]) => u), ['https://rockford.libnet.info/robots.txt', rpl.FEED]);
+  assert.ok(requested.every(([, ua]) => ua.startsWith('815liveBot/1.0')));
+  assert.equal(JSON.parse(Buffer.from(new URL(rpl.FEED).searchParams.get('data')!, 'base64').toString()).feedType, 'rss');
 });
 
 test('inscape: concerts and open mics listed, other music mentions flagged', () => {
