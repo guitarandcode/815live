@@ -2876,3 +2876,13 @@ everything else costs money.
   no DJ or band. Held entry removed; the reply is filed under the venue.
 - **Waiting:** a second, identical copy of CJ's Public House holiday hours (Dec 31
   party still has no entertainment or start time).
+
+## 2026-12-27: Miles Nielsen first in the daily picks (user)
+
+- **Always on the image:** a Miles Nielsen show, solo or with the Rusted Hearts,
+  tonight or in the next 7 days, ranks ahead of every venue, Hard Rock included,
+  and is first in its section (Tonight or Coming Up). Picks already saved stay
+  put; the notes point him out if they leave him out. The post text keeps its
+  start-time order.
+- **Jams:** a title with "jam" still keeps a show out of Coming Up, except his
+  shows, and shows at The Music Box and Mary's Place with a named act.

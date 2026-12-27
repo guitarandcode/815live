@@ -23,6 +23,31 @@ test('picks: Hard Rock, VFW, The Music Box, Mary\'s Place, then big events, then
   assert.deepEqual(top(6, rows), ['At Hard Rock', 'At VFW', 'At Box', 'At Marys', 'A + B + C', 'Plain']);
 });
 
+const miles = (o = {}) => row('Miles Nielsen & The Rusted Hearts', { artists: ['miles-nielsen-and-the-rusted-hearts'], ...o });
+
+test('picks: Miles Nielsen, solo or with the band, comes before every venue tonight', () => {
+  const rows = [row('At Hard Rock', at.hardRock), row('At VFW', at.vfw)];
+  assert.equal(rank([...rows, miles()])[0].act, 'Miles Nielsen & The Rusted Hearts');
+  assert.equal(rank([...rows, row('Miles Nielsen + Kelly Steward', { artists: ['miles-nielsen', 'kelly-steward'] })])[0].act, 'Miles Nielsen + Kelly Steward');
+  // Even at a venue where another act plays two sets.
+  assert.equal(rank([row('Two sets', { ...at.hardRock, times: ['18:00', '21:00'] }), miles(at.hardRock)])[0].artists[0], 'miles-nielsen-and-the-rusted-hearts');
+});
+
+test('picks: an upcoming Miles Nielsen show is on the image even on a full night, first under Coming Up', () => {
+  const week = [row('Soon', { ...at.hardRock, date: '2026-12-20' }), miles({ ...at.musicBox, date: '2026-12-26' })];
+  const full = resolve(null, tonight, { week });
+  assert.equal(full.picks.length, 5);
+  assert.deepEqual(full.picks.map((p: { date: string }) => p.date), [D, D, D, D, '2026-12-26']);
+  assert.deepEqual(acts(resolve(null, [row('One')], { week }).picks), ['One', 'Miles Nielsen & The Rusted Hearts', 'Soon']);
+});
+
+test('picks: saved picks stay put, but a Miles Nielsen show they leave out is pointed out', () => {
+  const saved = resolve(null).state;
+  const again = resolve(saved, tonight, { week: [miles({ date: '2026-12-26' })] });
+  assert.deepEqual(acts(again.picks), saved.picks.map((p: { act: string }) => p.act));
+  assert.deepEqual(acts(again.leftOut), ['Miles Nielsen & The Rusted Hearts']);
+});
+
 test('picks: any VFW event counts, but the other always-list venues need an act', () => {
   const rows = [row('Band'), event('Bingo', 'bingo', at.vfw), event('Karaoke & Open Mic Night', 'karaoke', at.musicBox), event("Live Music at Mary's", 'live-music', at.marys)];
   assert.deepEqual(top(2, rows), ['Bingo', 'Band']);

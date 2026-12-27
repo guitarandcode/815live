@@ -27,6 +27,8 @@
 //
 // Tonight is everything on the site's /tonight (same 4 AM rule). Upcoming shows
 // are one-off live music in the next 7 days: no weekly nights, open mics, jams or DJs.
+// A jam at The Music Box or Mary's Place counts when it has a named act, and any
+// Miles Nielsen show counts.
 //
 // One entry per act per venue per night on the images and in the caption
 // (lineup.mjs): an act with two slots at one venue gets one row or caption
@@ -41,7 +43,7 @@ import { FEED, feedImage, posterEvent, posterTime, posterVenue } from './feed-im
 import { mergeSlots } from './lineup.mjs';
 import { shortDay, timeText } from './flyer.mjs';
 import { render } from './lib.mjs';
-import { NOT_EVENT, recentVenues, resolvePicks, swapPicks } from './picks.mjs';
+import { NOT_EVENT, isMiles, recentVenues, resolvePicks, swapPicks } from './picks.mjs';
 import { barLines, isMorning, postText } from './post-text.mjs';
 import { handleStatus, noEmDash, planTags } from './venue-tags.mjs';
 
@@ -79,8 +81,10 @@ const allShows = Object.values(showFiles).filter((s) => !s.placeholder && (s.sta
 const nextDate = addDays(date, 1);
 const oneOffs = allShows.filter((s) => s.date === date || s.date === nextDate);
 const HIGHLIGHT_CATEGORIES = ['live-music'];
-const isHighlight = (s) =>
-  HIGHLIGHT_CATEGORIES.includes(s.category ?? 'live-music') && !/\bjam\b/i.test(s.title ?? '');
+const JAM_VENUES = ['the-music-box', 'marys-place']; // a jam with a named act still counts here
+const isHighlight = (s) => isMiles(s) ||
+  HIGHLIGHT_CATEGORIES.includes(s.category ?? 'live-music')
+  && (!/\bjam\b/i.test(s.title ?? '') || (JAM_VENUES.includes(s.venue) && s.artists?.length > 0));
 // Recurring nights, minus any that a one-off at the same venue replaces (same rule as the site).
 const rules = Object.values(load('recurring')).filter((r) => !r.placeholder);
 const rulesOn = (d) =>
@@ -132,7 +136,7 @@ const heading = isToday ? 'Tonight' : longDate.split(',')[0];
 const on = (e) => e.status !== 'postponed'; // cancelled ones are already out
 const tonightRows = mergeSlots(all.filter(on), nightOf);
 const weekRows = mergeSlots(
-  allShows.filter((s) => on(s) && nightOf(s) > date && nightOf(s) <= weekEnd && isHighlight(s) && s.artists?.length).map(toEvent).sort(byStart),
+  allShows.filter((s) => on(s) && nightOf(s) > date && nightOf(s) <= weekEnd && isHighlight(s) && (s.artists?.length || isMiles(s))).map(toEvent).sort(byStart),
   nightOf,
 );
 const picksFile = (d) => join(OUT, 'picks', `${d}.json`);
@@ -252,7 +256,7 @@ const noteLines = [
   ...picked.state.replaced.map((r) => `PICK REPLACED: ${r}`),
   `Picks on the image${picked.state.chosen ? ' (your choice, saved)' : ''}:`,
   ...picked.picks.map((e, i) => pickLine(e, i + 1)),
-  ...picked.leftOut.map((e) => `NOT ON THE IMAGE: ${e.act} at ${e.venueName}, ${timeText(e)} (a venue you always list). Add it: npm run social:swap ${picked.picks.length} "${e.act}"${dateFlag}`),
+  ...picked.leftOut.map((e) => `NOT ON THE IMAGE: ${e.act} at ${e.venueName}, ${timeText(e)} (${isMiles(e) ? 'an act' : 'a venue'} you always list). Add it: npm run social:swap ${picked.picks.length} "${e.act}"${dateFlag}`),
   ...(picked.alternates.length
     ? ['Alternates:', ...picked.alternates.map((e, i) => pickLine(e, picked.picks.length + i + 1)),
       `To swap: npm run social:swap 1 ${picked.picks.length + 1}${dateFlag} (puts number ${picked.picks.length + 1} in spot 1), or use part of a name instead of the second number`]

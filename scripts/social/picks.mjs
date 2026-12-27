@@ -1,5 +1,7 @@
 // The 5 shows on the daily feed image, and the alternates (user rules,
 // 2026-12-19). Suggestions go in this order:
+//   0. Miles Nielsen, solo or with a band, tonight or coming up: always on the
+//      image, first in his section (user, 2026-12-27)
 //   1. Hard Rock Casino  2. any VFW event  3. The Music Box  4. Mary's Place
 //      (always listed when they have an act that night)
 //   5. Big, topical or holiday events, named ones like "Final Acoustic Fest" too
@@ -34,6 +36,10 @@ const TOPICAL = /christmas|x-?mas|holiday|santa|grinch|onesie|ugly sweater|solst
 const BIG = /\bfest(ival)?\b|fundraiser|benefit|charity|toy drive|toys for tots|anniversary|farewell|takeover|tribute|awareness/i;
 const FILL_ORDER = ['comedy', 'other', 'bingo', 'trivia', 'karaoke'];
 
+/** A Miles Nielsen show, solo or with the Rusted Hearts. Takes a listing or a row. */
+export const isMiles = (e) =>
+  (e.artists ?? []).some((a) => /^miles-nielsen(-|$)/.test(a)) || /\bmiles nielsen\b/i.test(`${e.act ?? ''} ${e.title ?? ''}`);
+
 const hasAct = (e) => isMusic(e.category) && e.artists?.length > 0;
 const eventOf = (e) => (hasAct(e) ? e.eventTitle : isMusic(e.category) && e.category !== 'open-mic' ? e.title : undefined);
 const isBigEvent = (e) => {
@@ -42,6 +48,7 @@ const isBigEvent = (e) => {
 };
 
 function stepOf(e) {
+  if (isMiles(e)) return 0;
   // An act, or a one-off music night named in its title; not their karaoke or open mic.
   const plays = hasAct(e) || isBigEvent(e);
   if (e.venue === HARD_ROCK && plays) return 1;
@@ -78,7 +85,7 @@ function shuffle(s) {
 export function rankPicks({ date, tonight, week, recent }) {
   const rows = [
     ...tonight.map((e) => ({ e, step: stepOf(e), sub: 0, first: 0, day: '' })),
-    ...week.map((e) => ({ e, step: 8, sub: stepOf(e), first: stepOf(e) === 3 || stepOf(e) === 4 ? 0 : 1, day: e.date })),
+    ...week.map((e) => ({ e, step: isMiles(e) ? 0 : 8, sub: stepOf(e), first: stepOf(e) === 3 || stepOf(e) === 4 ? 0 : 1, day: e.date })),
   ].map((r) => ({
     ...r,
     sets: r.e.times?.length > 1 ? 1 : 0,
@@ -90,13 +97,13 @@ export function rankPicks({ date, tonight, week, recent }) {
   const compare = (a, b) =>
     a.step - b.step || a.first - b.first || a.day.localeCompare(b.day) || a.sub - b.sub || b.score - a.score || b.rest - a.rest || a.tie - b.tie;
   rows.sort(compare);
-  // A venue's spot goes to its act with two sets, if it has one.
+  // A venue's spot goes to its act with two sets, if it has one (never ahead of Miles Nielsen).
   const twoSets = new Set(rows.filter((r) => r.sets && r.step < 8).map((r) => r.e.venue));
   const best = [];
   const others = [];
   const venues = new Set();
   for (const r of rows) {
-    const second = venues.has(r.e.venue) || (twoSets.has(r.e.venue) && !r.sets);
+    const second = venues.has(r.e.venue) || (r.step > 0 && twoSets.has(r.e.venue) && !r.sets);
     (second ? others : best).push(r);
     if (!second) venues.add(r.e.venue);
   }
@@ -149,9 +156,9 @@ export function resolvePicks({ saved, date, tonight, week, recent, why, keepAlte
   });
   const full = picks.filter(Boolean);
   for (const e of ranked) if (full.length < PICKS && !full.some((p) => p.venue === e.venue)) full.push(e);
-  // Fresh suggestions list upcoming shows in date order. Saved spots don't move.
+  // Fresh suggestions list upcoming shows in date order, after Miles Nielsen. Saved spots don't move.
   if (!saved) {
-    const later = full.filter((e) => week.includes(e)).sort((a, b) => a.date.localeCompare(b.date) || a.startTime.localeCompare(b.startTime));
+    const later = full.filter((e) => week.includes(e)).sort((a, b) => isMiles(b) - isMiles(a) || a.date.localeCompare(b.date) || a.startTime.localeCompare(b.startTime));
     full.splice(0, full.length, ...full.filter((e) => !week.includes(e)), ...later);
   }
   const free = ranked.filter((e) => !full.includes(e));
@@ -164,9 +171,9 @@ export function resolvePicks({ saved, date, tonight, week, recent, why, keepAlte
     picks: full,
     alternates,
     replaced,
-    // Always-list venues that saved picks leave out.
-    leftOut: rankPicks({ date, tonight, week: [], recent }).filter((e, i, all) =>
-      stepOf(e) <= 4 && !full.some((p) => p.venue === e.venue) && all.findIndex((x) => x.venue === e.venue) === i),
+    // Always-list venues and Miles Nielsen shows that saved picks leave out.
+    leftOut: rankPicks({ date, tonight, week: week.filter(isMiles), recent }).filter((e, i, all) =>
+      stepOf(e) <= 4 && !full.some((p) => p === e || (p.venue === e.venue && (!isMiles(e) || isMiles(p)))) && all.findIndex((x) => x.venue === e.venue) === i),
     state: {
       date,
       chosen: saved?.chosen ?? false,

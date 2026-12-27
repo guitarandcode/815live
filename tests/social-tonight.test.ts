@@ -176,6 +176,30 @@ test('tonight: an always-list venue missing from your own picks is pointed out, 
   s.done();
 });
 
+test("tonight: an upcoming jam counts only at The Music Box and Mary's Place, and only with a named act; Miles Nielsen's count anywhere", () => {
+  const s = site([{ act: 'Elsewhere', title: 'Open Jam', date: '2026-12-21' }]);
+  s.put('venues/the-music-box', { name: 'The Music Box', city: 'Rockford', state: 'IL' });
+  s.put('venues/marys-place', { name: "Mary's Place", city: 'Rockford', state: 'IL' });
+  for (const a of ['box', 'marys']) s.put(`artists/${a}-band`, { name: `${a} band` });
+  const jam = (id: string, venue: string, date: string, artists: string[]) =>
+    s.put(`shows/${id}`, { date, startTime: '21:00', venue, category: 'live-music', title: "New Year's Eve Open Jam", artists });
+  jam('box', 'the-music-box', '2026-12-22', ['box-band']);
+  jam('marys', 'marys-place', '2026-12-23', ['marys-band']);
+  jam('box-no-act', 'the-music-box', '2026-12-24', []);
+  const ids = () => {
+    rmSync(join(s.out, 'picks'), { recursive: true, force: true }); // fresh suggestions
+    const r = s.run();
+    assert.equal(r.status, 0, r.text);
+    return JSON.parse(readFileSync(join(s.out, 'picks', `${D}.json`), 'utf8')).picks.map((p: { ids: string[] }) => p.ids[0]);
+  };
+  assert.deepEqual(ids(), ['shows/box', 'shows/marys']);
+  s.put('artists/miles-nielsen', { name: 'Miles Nielsen' });
+  s.put('venues/bar', { name: 'Some Bar', city: 'Rockford', state: 'IL' });
+  jam('miles', 'bar', '2026-12-25', ['miles-nielsen']);
+  assert.deepEqual(ids(), ['shows/miles', 'shows/box', 'shows/marys']);
+  s.done();
+});
+
 test('tonight: suggestions for a later date are not saved until you swap', () => {
   const s = site(acts(5).map((a) => ({ ...a, date: '2026-12-22' })));
   const file = join(s.out, 'picks', '2026-12-22.json');
