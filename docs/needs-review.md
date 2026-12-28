@@ -1292,5 +1292,5 @@ listed. The three new Music Box shows are 18+, confirmed on their DICE pages.
   `data/held.json`. In `waiting/` as
   `2027-02_paul-bronson-prairie-state-winery-genoa.png`.
 - ~~**The Real Deal at Kings Bar & Grill, Thu Dec 31: 8 or 9 PM.**~~ Resolved
-  2026-12-28 by the user: 9 PM, as in the band's own post and schedule. (The
-  band's Facebook event says 8 PM-midnight; not confirmed with Kings.)
+  2026-12-28 by the user: 8 PM-midnight, as in the band's Facebook event. (Its
+  earlier post and schedule say 9 PM; not confirmed with Kings.)
