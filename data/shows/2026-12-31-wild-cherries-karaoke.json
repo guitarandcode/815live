@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "startTime": "20:30",
+  "venue": "wild-cherries",
+  "category": "karaoke",
+  "title": "New Year's Eve Party",
+  "artists": [],
+  "checked": "2026-12-28",
+  "source": {
+    "type": "manual",
+    "kind": "venue",
+    "file": "waiting/2026-12_wild-cherries-week-of-dec-30.png"
+  }
+}

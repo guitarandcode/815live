@@ -10,10 +10,11 @@
   ],
   "cover": 45,
   "notes": "Party 8 PM to 1 AM; the band plays 9 PM to midnight. Tickets $45 or $65, light show included.",
-  "checked": "2026-12-18",
+  "checked": "2026-12-28",
   "source": {
     "type": "manual",
     "url": "https://www.milb.com/beloit/news/nye-x5743",
-    "kind": "venue"
+    "kind": "venue",
+    "file": "venues/abc-supply-stadium/2026-12_nye-dirty-pop-event.png"
   }
 }

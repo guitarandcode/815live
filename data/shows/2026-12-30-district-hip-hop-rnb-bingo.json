@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-30",
+  "startTime": "19:00",
+  "endTime": "21:30",
+  "venue": "district",
+  "category": "bingo",
+  "title": "Hip-Hop & R&B Bingo: End of the Year",
+  "artists": [],
+  "cover": null,
+  "checked": "2026-12-28",
+  "source": {
+    "type": "manual",
+    "kind": "presenter",
+    "file": "venues/district/2026-12_hip-hop-rnb-bingo-dec-30.jpg"
+  }
+}

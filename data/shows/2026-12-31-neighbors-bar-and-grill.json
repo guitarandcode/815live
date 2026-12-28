@@ -5,15 +5,15 @@
   "category": "live-music",
   "title": "NYE Bash with Land of Linkin",
   "artists": [
-    "land-of-linkin"
+    "land-of-linkin",
+    "bailey-evert"
   ],
-  "notes": "Linkin Park tribute; also an LOL acoustic set. Special guests TBA.",
-  "lineupPartial": true,
-  "checked": "2026-12-18",
+  "notes": "Linkin Park tribute; acoustic music to start the night.",
+  "checked": "2026-12-28",
   "source": {
     "type": "manual",
     "url": "https://allevents.in/loves-park/nye-bash-with-land-of-linkin/200031059730900",
     "kind": "artist",
-    "file": "venues/neighbors-bar-and-grill/2026-12_nye-land-of-linkin.jpg"
+    "file": "venues/neighbors-bar-and-grill/2026-12_nye-land-of-linkin-bailey-evert-event.png"
   }
 }

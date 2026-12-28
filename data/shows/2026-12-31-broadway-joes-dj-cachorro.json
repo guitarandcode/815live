@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-31",
+  "startTime": "21:00",
+  "venue": "broadway-joes",
+  "category": "dj",
+  "title": "Ring in 2027: New Year's Eve",
+  "artists": [
+    "dj-cachorro"
+  ],
+  "checked": "2026-12-28",
+  "source": {
+    "type": "manual",
+    "kind": "venue",
+    "file": "venues/broadway-joes/2026-12_new-years-eve-dj-cachorro.png"
+  }
+}

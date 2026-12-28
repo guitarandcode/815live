@@ -1172,8 +1172,9 @@ leave the `skip`.
   https://www.facebook.com/p/Sheilas-Daiquiri-Lounge-61558605670373/
 - ~~**Benny's @ Nest**: karaoke, 8 PM-midnight.~~ Resolved 2026-12-26: its own
   event is a Glow Party with DJ Slick, 8:30 PM-12:30 AM; published.
-- **District**: karaoke, 9 PM, and The Hideaway with DJ Nunu, 9:30 PM.
-  https://www.facebook.com/districtbarandgrillrockford/
+- ~~**District**: karaoke, 9 PM, and The Hideaway with DJ Nunu, 9:30 PM.~~
+  Resolved 2026-12-28: its own post is a New Year's Eve Party with two DJs, doors
+  9 PM; published.
 - ~~**Murphy's Pub & Grill**: karaoke, 9 PM.~~ Resolved 2026-12-26: its own flyer
   is a New Year's Eve Party with a DJ, 9 PM to close; published.
 
@@ -1272,3 +1273,25 @@ listed. The three new Music Box shows are 18+, confirmed on their DICE pages.
   check whether today's image was a new post. If it's 7 PM, set `startTime`
   to `19:00`. In `waiting/` as
   `2026-12_murphys-open-mic-december-headliners-7pm.jpg`.
+
+## Inbox 2026-12-28 (scheduled): held items and questions
+
+- **District, "R&B Turnt Taco Tuesday" with DJ Nunu: no start time or date.**
+  District's post (Dec 27) says only Tuesday, no cover. Dec 29 is the next
+  Tuesday; it could also be weekly. Add as `dj` (`cover: null`) once a time is
+  known, or as a rule if it's every week. In `data/held.json`. In `waiting/` as
+  `2026-12_district-rnb-turnt-taco-tuesday.png`.
+- **Wild Cherries (Belvidere), Free Progressive Bingo, Wed Dec 30: no start
+  time.** Add as `bingo` once it's known. In `data/held.json`. The same post is
+  the source of the published New Year's Eve karaoke (8:30 PM), so when this is
+  settled, move the file and update that listing's `source.file`. In `waiting/`
+  as `2026-12_wild-cherries-week-of-dec-30.png`.
+- **Prairie State Winery, Genoa: Paul Bronson, Sat Feb 13, 2027, 1:30-4 PM
+  (area call).** Genoa is borderline, the same open question as Genoa Veterans
+  Home above. If it's in, add the venue (Census coordinates) and the show. In
+  `data/held.json`. In `waiting/` as
+  `2027-02_paul-bronson-prairie-state-winery-genoa.png`.
+- **The Real Deal at Kings Bar & Grill, Thu Dec 31: moved from 9 PM to 8 PM,
+  worth a check.** The band's Facebook event used to be titled "at 9pm"; it now
+  says "at 8pm", 8 PM-midnight, so that's what's listed. The band's earlier post
+  and its schedule said 9 PM.

@@ -1,0 +1,16 @@
+{
+  "date": "2027-02-27",
+  "startTime": "20:00",
+  "endTime": "23:00",
+  "venue": "neighbors-bar-and-grill",
+  "category": "live-music",
+  "artists": [
+    "paul-bronson"
+  ],
+  "checked": "2026-12-28",
+  "source": {
+    "type": "manual",
+    "kind": "artist",
+    "file": "venues/neighbors-bar-and-grill/2027-02_paul-bronson-feb-27-event.png"
+  }
+}

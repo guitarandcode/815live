@@ -86,6 +86,33 @@
     ]
   },
   {
+    "id": "2026-12-29-district-rnb-turnt-taco-tuesday",
+    "date": "2026-12-29",
+    "venue": "District, Rockford",
+    "act": "R&B Turnt Taco Tuesday with DJ Nunu",
+    "category": "dj",
+    "missing": [
+      "start time",
+      "the date (the post says only Tuesday; Dec 29 is the next one)"
+    ],
+    "files": [
+      "waiting/2026-12_district-rnb-turnt-taco-tuesday.png"
+    ]
+  },
+  {
+    "id": "2026-12-30-wild-cherries-progressive-bingo",
+    "date": "2026-12-30",
+    "venue": "Wild Cherries, Belvidere",
+    "act": "Free Progressive Bingo",
+    "category": "bingo",
+    "missing": [
+      "start time"
+    ],
+    "files": [
+      "waiting/2026-12_wild-cherries-week-of-dec-30.png"
+    ]
+  },
+  {
     "id": "2026-12-31-cjs-public-house-nye",
     "date": "2026-12-31",
     "venue": "CJ's Public House, Rockford",
@@ -158,28 +185,6 @@
     ]
   },
   {
-    "id": "2026-12-31-district-karaoke",
-    "date": "2026-12-31",
-    "startTime": "21:00",
-    "venue": "District, Rockford",
-    "act": "Karaoke",
-    "category": "karaoke",
-    "missing": [
-      "whether the weekly night is on for New Year's Eve"
-    ]
-  },
-  {
-    "id": "2026-12-31-district-hideaway",
-    "date": "2026-12-31",
-    "startTime": "21:30",
-    "venue": "District, Rockford",
-    "act": "The Hideaway with DJ Nunu",
-    "category": "dj",
-    "missing": [
-      "whether the weekly night is on for New Year's Eve"
-    ]
-  },
-  {
     "id": "2027-01-01-mullarkeys-chris-lewis",
     "date": "2027-01-01",
     "startTime": "13:00",
@@ -229,6 +234,21 @@
     "category": "live-music",
     "missing": [
       "confirm it's at the Lyran Club, 1115 4th Ave (venue lyran-club)"
+    ]
+  },
+  {
+    "id": "2027-02-13-prairie-state-winery-paul-bronson",
+    "date": "2027-02-13",
+    "startTime": "13:30",
+    "endTime": "16:00",
+    "venue": "Prairie State Winery, Genoa",
+    "act": "Paul Bronson",
+    "category": "live-music",
+    "missing": [
+      "your call: is Genoa in the coverage area?"
+    ],
+    "files": [
+      "waiting/2027-02_paul-bronson-prairie-state-winery-genoa.png"
     ]
   },
   {

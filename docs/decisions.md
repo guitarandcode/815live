@@ -2900,3 +2900,34 @@ everything else costs money.
   as the source link and Crossroads' page in `source.also`.
 - The library spells the Feb 6 act "Steven Hull Band"; Crossroads' flyer has
   Stephen Hull Band, which stands.
+
+## 2026-12-28: Inbox run (scheduled)
+
+21 files (weekdays checked against dates).
+
+- **New:** at District, Hip-Hop & R&B Bingo: End of the Year, Wed Dec 30,
+  7-9:30 PM (`bingo`, free entry; DJ and host left out); New Year's Eve Party,
+  Thu Dec 31, doors 9 PM, DJ Hype Em Up and DJ Jay Jefe (new artist) (`dj`; free
+  before 10 PM, later cover unknown, so `cover` is left out); La Primera Fiesta
+  del Año, Sat Jan 2, doors 7 PM, with Banda Empresa Sinaloense, Los de Oro and
+  Los del 608 (new artists) and Los 3 Aces. That post's Eventbrite link is cut
+  off, so there's no ticket link. DJ Cachorro (new artist) at Broadway Joe's, Dec
+  31, 9 PM. New Year's Eve karaoke at Wild Cherries, 8:30 PM. Paul Bronson at
+  Neighbors, Sat Feb 27, 8-11 PM.
+- **District's Thursday karaoke and Hideaway on Dec 31:** treated as replaced by
+  the party, as at Murphy's and Benny's. Both held entries are removed.
+- **Changed:** Shattered Bar's New Year's Eve starts at 7:30 PM, not 7 (its new
+  flyer agrees with Stereotype's event), and is titled NYE Masquerade Party. The
+  Real Deal at Kings moves from 9 PM-1 AM to 8 PM-midnight (the band's event was
+  "at 9pm" and is now "at 8pm"); the allevents.in link still says 9 PM, so it's
+  dropped. Neighbors' New Year's Eve gains Bailey Evert (new artist) and is no
+  longer marked `lineupPartial`.
+- **Re-confirmed, `checked` bumped:** on Dec 31, Emily Wendy at Hard Rock, Dirty
+  Pop at ABC Supply Stadium, DJ Dez at Fozzy's, and karaoke at Hot Rod Nellie's
+  and Rock-A-Bago (midnight end added); JT Wells at Tipsy Hog Jan 1; Pat Pojas at
+  Rock-A-Bago Jan 2 (11 PM end added).
+- **Waiting:** District's Taco Tuesday (no time or date), Wild Cherries' Dec 30
+  bingo (no time), Paul Bronson in Genoa Feb 13 (area call).
+- **Skipped:** Wait, What? at Jimmy D's District, Arlington Heights, Jan 14 (out
+  of area); the celebration of life at CJ's, Dec 27 (past); a basketball event
+  (not a show).

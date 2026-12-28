@@ -1,0 +1,20 @@
+{
+  "date": "2027-01-02",
+  "startTime": "19:00",
+  "venue": "district",
+  "category": "live-music",
+  "title": "La Primera Fiesta del Año",
+  "artists": [
+    "banda-empresa-sinaloense",
+    "los-de-oro",
+    "los-del-608",
+    "los-3-aces"
+  ],
+  "notes": "Doors 7 PM; set times not posted.",
+  "checked": "2026-12-28",
+  "source": {
+    "type": "manual",
+    "kind": "venue",
+    "file": "venues/district/2027-01_banda-empresa-sinaloense-jan-2.png"
+  }
+}
