@@ -1,13 +1,13 @@
 {
-  "https://fozzys.net/events/free-darts/": {
-    "lastmod": "|2026-12-28 All Day Free Darts",
-    "postId": "2996",
+  "https://fozzys.net/events/greys-anatomy-trivia/": {
+    "lastmod": "2025-11-21T00:12:12+00:00|2027-01-19 6:00 pm Grey’s Anatomy Trivia",
+    "postId": "5812",
     "event": {
-      "summary": "Free Darts",
-      "description": "Free Darts",
-      "date": "2026-12-28",
-      "time": "00:00",
-      "url": "https://fozzys.net/events/free-darts/"
+      "summary": "Grey’s Anatomy Trivia",
+      "description": "Real quick… if Meredith Grey walked into Fozzy’s, she’d probably say we’re the perfect place to process your feelings. 😅\nAnd honestly… she wouldn’t be wrong.\nWe’re hosting Grey’s Anatomy Trivia on Tuesday, January 19th from 6–7:30 PM, and yes—there are prizes.\n🥇 $50 Fozzy’s Gift Card OR a Happy Hour Party Package for 10 valued at $120\n🥈 $25 Fozzy’s Gift Card\n🥉 Whichever prize 2nd place doesn’t take — the Happy Hour Party Package or the $25 Gift Card!\nGrab your people and come have some fun.\nBook your table here: https://fozzys.net/reservations",
+      "date": "2027-01-19",
+      "time": "18:00",
+      "url": "https://fozzys.net/events/greys-anatomy-trivia/"
     }
   },
   "https://fozzys.net/events/90s-2000s-hip-hop-music-bingo/": {
@@ -41,6 +41,17 @@
       "date": "2026-12-31",
       "time": "21:00",
       "url": "https://fozzys.net/events/new-years-eve-bash-with-dj-dez/"
+    }
+  },
+  "https://fozzys.net/events/free-darts/": {
+    "lastmod": "|2027-01-04 All Day Free Darts",
+    "postId": "2996",
+    "event": {
+      "summary": "Free Darts",
+      "description": "Free Darts",
+      "date": "2027-01-04",
+      "time": "00:00",
+      "url": "https://fozzys.net/events/free-darts/"
     }
   },
   "https://fozzys.net/events/chance-to-win-3300-6/": {

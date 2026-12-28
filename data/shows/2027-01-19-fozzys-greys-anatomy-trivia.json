@@ -1,0 +1,15 @@
+{
+  "date": "2027-01-19",
+  "startTime": "18:00",
+  "venue": "fozzys-bar-and-grill",
+  "category": "trivia",
+  "title": "Grey’s Anatomy Trivia",
+  "artists": [],
+  "checked": "2026-12-28",
+  "source": {
+    "type": "venue-site",
+    "url": "https://fozzys.net/events/greys-anatomy-trivia/",
+    "kind": "venue",
+    "uid": "fozzys:greys-anatomy-trivia:2027-01-19T18:00"
+  }
+}
