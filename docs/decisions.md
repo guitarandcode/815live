@@ -2931,3 +2931,12 @@ everything else costs money.
 - **Skipped:** Wait, What? at Jimmy D's District, Arlington Heights, Jan 14 (out
   of area); the celebration of life at CJ's, Dec 27 (past); a basketball event
   (not a show).
+
+### Same day, by hand: New Year's Eve check
+
+- Every Dec 31 listing from this run was compared again with its source image.
+  All match. Kings, Broadway Joe's, Wild Cherries, Neighbors and Shattered have
+  no website, and District's own site doesn't mention the night, so the Facebook
+  posts and events stand as the sources.
+- District's Dec 31 and Jan 2 posts give only a door time, so both now use
+  `startIsDoors` ("doors 9 PM", "doors 7 PM") instead of a note.

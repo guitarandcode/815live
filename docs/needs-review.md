@@ -1294,4 +1294,6 @@ listed. The three new Music Box shows are 18+, confirmed on their DICE pages.
 - **The Real Deal at Kings Bar & Grill, Thu Dec 31: moved from 9 PM to 8 PM,
   worth a check.** The band's Facebook event used to be titled "at 9pm"; it now
   says "at 8pm", 8 PM-midnight, so that's what's listed. The band's earlier post
-  and its schedule said 9 PM.
+  and its schedule said 9 PM. Re-checked by hand 2026-12-28: Kings has no
+  website, and web listings still say 9 PM (they look like copies of the old
+  event). 8 PM stands as the band's newest word; ask Kings or the band.

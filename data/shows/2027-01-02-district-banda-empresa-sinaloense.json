@@ -1,6 +1,7 @@
 {
   "date": "2027-01-02",
   "startTime": "19:00",
+  "startIsDoors": true,
   "venue": "district",
   "category": "live-music",
   "title": "La Primera Fiesta del Año",
@@ -10,7 +11,6 @@
     "los-del-608",
     "los-3-aces"
   ],
-  "notes": "Doors 7 PM; set times not posted.",
   "checked": "2026-12-28",
   "source": {
     "type": "manual",

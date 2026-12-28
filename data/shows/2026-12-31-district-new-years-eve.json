@@ -1,6 +1,7 @@
 {
   "date": "2026-12-31",
   "startTime": "21:00",
+  "startIsDoors": true,
   "venue": "district",
   "category": "dj",
   "title": "New Year's Eve Party",
@@ -8,7 +9,7 @@
     "dj-hype-em-up",
     "dj-jay-jefe"
   ],
-  "notes": "Doors 9 PM. 21+. Free before 10 PM.",
+  "notes": "21+. Free before 10 PM.",
   "checked": "2026-12-28",
   "source": {
     "type": "manual",
