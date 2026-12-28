@@ -1291,9 +1291,6 @@ listed. The three new Music Box shows are 18+, confirmed on their DICE pages.
   Home above. If it's in, add the venue (Census coordinates) and the show. In
   `data/held.json`. In `waiting/` as
   `2027-02_paul-bronson-prairie-state-winery-genoa.png`.
-- **The Real Deal at Kings Bar & Grill, Thu Dec 31: moved from 9 PM to 8 PM,
-  worth a check.** The band's Facebook event used to be titled "at 9pm"; it now
-  says "at 8pm", 8 PM-midnight, so that's what's listed. The band's earlier post
-  and its schedule said 9 PM. Re-checked by hand 2026-12-28: Kings has no
-  website, and web listings still say 9 PM (they look like copies of the old
-  event). 8 PM stands as the band's newest word; ask Kings or the band.
+- ~~**The Real Deal at Kings Bar & Grill, Thu Dec 31: 8 or 9 PM.**~~ Resolved
+  2026-12-28 by the user: 9 PM, as in the band's own post and schedule. (The
+  band's Facebook event says 8 PM-midnight; not confirmed with Kings.)

@@ -2940,3 +2940,5 @@ everything else costs money.
   posts and events stand as the sources.
 - District's Dec 31 and Jan 2 posts give only a door time, so both now use
   `startIsDoors` ("doors 9 PM", "doors 7 PM") instead of a note.
+- **The Real Deal at Kings, Dec 31, is back to 9 PM-1 AM** (user's call): the
+  band's post and schedule say 9 PM. Its Facebook event says 8 PM-midnight.

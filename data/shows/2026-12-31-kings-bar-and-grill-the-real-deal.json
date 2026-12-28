@@ -1,7 +1,7 @@
 {
   "date": "2026-12-31",
-  "startTime": "20:00",
-  "endTime": "00:00",
+  "startTime": "21:00",
+  "endTime": "01:00",
   "venue": "kings-bar-and-grill",
   "category": "live-music",
   "title": "New Year's Eve",
@@ -11,7 +11,8 @@
   "checked": "2026-12-28",
   "source": {
     "type": "manual",
+    "url": "https://allevents.in/freeport/new-years-eve-december-31-2026-the-real-deal-will-be-at-kings-bar-and-grill-at-9pm/200029710446223",
     "kind": "artist",
-    "file": "bands/the-real-deal/2026-12_kings-nye-event-8pm.png"
+    "file": "bands/the-real-deal/2026-12_kings-nye-post.png"
   }
 }
