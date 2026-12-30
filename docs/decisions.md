@@ -2942,3 +2942,16 @@ everything else costs money.
   `startIsDoors` ("doors 9 PM", "doors 7 PM") instead of a note.
 - **The Real Deal at Kings, Dec 31, stays 8 PM-midnight** (user's call, after a
   brief switch to 9 PM): go by the band's Facebook event, not its earlier post.
+
+## 2026-12-30: Inbox run (scheduled)
+
+- **Published:** Chris Lewis at Loves Park VFW Post 9759, Thu Dec 31, 9 PM-1 AM,
+  free (the post's own flyer; raffle left out).
+- **Sea Pub karaoke is weekly, every Friday from Jan 8, 2027** (email forwarded
+  by the user), replacing the 2nd and 4th Friday schedule. New rule
+  `sea-pub-karaoke-friday`, 9:30 PM-1:30 AM, free as before; it skips Jan 1. The
+  dated Jan 8 and Jan 22 listings remain because the run couldn't delete them;
+  `checked` bumped (see needs-review).
+- **Past, already listed:** Emilio Salinas at Poison Ivy Pub, Dec 23; filed only.
+- **Waiting:** Best Dam Bar's Dec 29 post names Acoustic Axis for New Year's Eve
+  where we list Rollin' Whiskey; an unnamed act at Pig Minds Jan 30 (cropped).

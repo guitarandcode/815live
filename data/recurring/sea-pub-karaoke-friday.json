@@ -1,0 +1,17 @@
+{
+  "venue": "sea-pub",
+  "category": "karaoke",
+  "title": "Karaoke",
+  "weekday": "friday",
+  "startTime": "21:30",
+  "endTime": "01:30",
+  "cover": null,
+  "skip": [
+    "2027-01-01"
+  ],
+  "checked": "2026-12-30",
+  "source": {
+    "type": "manual",
+    "file": "venues/sea-pub/2027-01_karaoke-weekly-fridays-note.txt"
+  }
+}

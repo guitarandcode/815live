@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-31",
+  "startTime": "21:00",
+  "endTime": "01:00",
+  "venue": "loves-park-vfw-post-9759",
+  "category": "live-music",
+  "title": "New Year's Eve",
+  "artists": [
+    "chris-lewis"
+  ],
+  "cover": null,
+  "checked": "2026-12-30",
+  "source": {
+    "type": "manual",
+    "file": "venues/loves-park-vfw-post-9759/2026-12_chris-lewis-new-years-eve.jpg"
+  }
+}

@@ -1294,3 +1294,26 @@ listed. The three new Music Box shows are 18+, confirmed on their DICE pages.
 - ~~**The Real Deal at Kings Bar & Grill, Thu Dec 31: 8 or 9 PM.**~~ Resolved
   2026-12-28 by the user: 8 PM-midnight, as in the band's Facebook event. (Its
   earlier post and schedule say 9 PM; not confirmed with Kings.)
+
+## Inbox 2026-12-30 (scheduled): held items and questions
+
+- **Best Dam Bar, Thu Dec 31: Rollin' Whiskey or Acoustic Axis?** We list
+  Rollin' Whiskey, 8 PM-midnight (`data/shows/2026-12-31-best-dam-bar.json`,
+  last checked Dec 18). The bar's own post from the evening of Dec 29 names only
+  Acoustic Axis, live music at 9 PM. It's the newer word, so it may well be a
+  replacement, but it doesn't mention Rollin' Whiskey. **Listing not changed.**
+  If it's a swap: new artist `acoustic-axis`, `startTime` 21:00, drop the
+  `endTime` and the allevents link, and move the file to
+  `venues/best-dam-bar/`. In `data/held.json`. In `waiting/` as
+  `2026-12_best-dam-bar-acoustic-axis-nye.jpg`.
+- **Pig Minds Brewing, Sat Jan 30, 6-9 PM: who is playing?** A cropped reel in
+  the same screenshot shows an act's date list with the name cut off (a guitar
+  in the picture). It also has a January date at Mary's Market Roscoe,
+  5:30-7:30 PM, that looks like "Jan. 28", a Thursday, so the weekly live music
+  rule already covers that slot; only the act's name is missing. In
+  `data/held.json`. Same file as above.
+- **Sea Pub karaoke: two leftover dated listings.** Karaoke is weekly from Jan 8
+  (new rule), so `data/shows/2027-01-08-sea-pub-karaoke.json` and
+  `data/shows/2027-01-22-sea-pub-karaoke.json` can be deleted. The scheduled run
+  isn't allowed to delete files. They're harmless: same details, and a dated
+  listing hides the rule's entry that night.

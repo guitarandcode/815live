@@ -113,6 +113,20 @@
     ]
   },
   {
+    "id": "2026-12-31-best-dam-bar-acoustic-axis",
+    "date": "2026-12-31",
+    "startTime": "21:00",
+    "venue": "Best Dam Bar, Davis",
+    "act": "Acoustic Axis",
+    "category": "live-music",
+    "missing": [
+      "whether it replaces Rollin' Whiskey, which we list at 8 PM (the bar's Dec 29 post names only Acoustic Axis)"
+    ],
+    "files": [
+      "waiting/2026-12_best-dam-bar-acoustic-axis-nye.jpg"
+    ]
+  },
+  {
     "id": "2026-12-31-cjs-public-house-nye",
     "date": "2026-12-31",
     "venue": "CJ's Public House, Rockford",
@@ -234,6 +248,21 @@
     "category": "live-music",
     "missing": [
       "confirm it's at the Lyran Club, 1115 4th Ave (venue lyran-club)"
+    ]
+  },
+  {
+    "id": "2027-01-30-pig-minds-brewing-unknown-act",
+    "date": "2027-01-30",
+    "startTime": "18:00",
+    "endTime": "21:00",
+    "venue": "Pig Minds Brewing Company, Machesney Park",
+    "act": "Unknown act (name cropped off the flyer)",
+    "category": "live-music",
+    "missing": [
+      "who is playing"
+    ],
+    "files": [
+      "waiting/2026-12_best-dam-bar-acoustic-axis-nye.jpg"
     ]
   },
   {
