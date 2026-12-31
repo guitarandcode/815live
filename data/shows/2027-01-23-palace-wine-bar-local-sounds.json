@@ -1,0 +1,12 @@
+{
+  "date": "2027-01-23",
+  "startTime": "19:00",
+  "endTime": "21:00",
+  "venue": "palace-wine-bar",
+  "category": "live-music",
+  "title": "Local Sounds",
+  "artists": ["the-lone-canary"],
+  "status": "scheduled",
+  "checked": "2026-12-31",
+  "source": { "type": "submission", "url": "https://www.palacewinebar.com/calendar", "kind": "venue" }
+}
